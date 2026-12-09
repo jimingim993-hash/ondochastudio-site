@@ -307,6 +307,12 @@
     var ogDesc = document.querySelector('meta[property="og:description"]');
     if (ogDesc) ogDesc.setAttribute("content", post.excerpt || "");
 
+    var pageUrl = window.location.origin + window.location.pathname + "?slug=" + encodeURIComponent(post.slug);
+    var ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", pageUrl);
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", pageUrl);
+
     var cat = document.getElementById("postCat");
     cat.textContent = catLabel(post.category);
     cat.href = "blog.html?cat=" + encodeURIComponent(post.category);
