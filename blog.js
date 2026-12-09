@@ -51,6 +51,8 @@
     var url = DATA.site && DATA.site.naverBlogUrl;
     var footer = document.getElementById("footerLinks");
     if (!url || !footer) return;
+    /* 푸터에 이미 같은 주소가 적혀 있으면 하나만 남깁니다. */
+    if (footer.querySelector('a[href="' + url + '"]')) return;
     var a = document.createElement("a");
     a.href = url;
     a.target = "_blank";
