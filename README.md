@@ -1,28 +1,66 @@
-# 온도차스튜디오 — 공식 스토어 (미니멀 자사몰 시안)
+# 온도차스튜디오 — 공식 스토어 · 매거진 (크림 '온도 기록장' 톤)
 
-순백 + 블랙 + 연회색의 모던·미니멀 자사몰 스타일 원페이지 스토어. 정적 파일만으로 동작하며 GitHub Pages에 그대로 올릴 수 있습니다.
+크림 종이(`#F4EFE4`) + 딥그린(`#1F3B2F`) + 명조 제목(Noto Serif KR)의 '온도 기록장' 디자인 위에,
+같은 톤으로 맞춘 매거진(블로그)을 얹은 배포본입니다. 정적 파일만으로 동작하며 GitHub Pages에 그대로 올라갑니다.
 
 ```
-index.html               한 페이지 (헤더 · 히어로 · 스토어 안내 · 상품 그리드 · 푸터)
-styles.css               디자인 시스템 · 반응형 (1440 / 768 / 390)
-script.js                카테고리 필터 · 헤더 상태 (의존성 없음)
+index.html               스토어 (헤더 · 히어로 · 스토어 안내 · 상품 그리드 · 푸터)
+blog.html                매거진 목록 (인트로 · 카테고리 필터 · 글 카드)
+post.html                글 상세 — post.html?slug=<슬러그>
+blog-data.js             글·상품 데이터 (글 추가는 이 파일만 고치면 됩니다)
+blog.js                  목록·상세 렌더링 (의존성 없음)
+styles.css               크림 '온도 기록장' 디자인 시스템 · 스토어 · 공통 헤더/푸터
+blog.css                 매거진 화면 전용 스타일 (styles.css 위에 얹음, 크림 토큰 사용)
+script.js                스토어 카테고리 필터 · 헤더 상태
 assets/                  로고 · 상품 이미지
-preview/                 검수 스크린샷
-tools/render_preview.py  로컬 서버를 띄워 스크린샷 + 진단을 다시 뽑는 스크립트 (Playwright)
-_archive-2026-12-03-cream/  이전 크림·감성 톤 포트폴리오 시안 (폐기본 보관)
+preview/                 검수 스크린샷 (배포 제외)
+tools/render_blog_preview.py   매거진 스크린샷 + 동작 진단 (배포 제외)
 ```
 
 ## 구성
 
-- 상품 3종: 공부메이트(위젯 / 15,000원~ / 판매중) · 마음의 문턱(게임 / 29,000원~ / 펀딩중) · 2027 HSP 마음돌봄 키트(키트 / 13,000원~ / 판매중 — 크몽 #886540)
-- 상단 고정 헤더와 스토어 탭이 같은 필터 상태를 공유합니다(`data-filter`, `aria-pressed`).
-  헤더에서 누르면 필터 + 스토어로 스크롤, 탭에서 누르면 필터만.
-- 모바일(≤760px)은 헤더 메뉴를 숨기고, 스토어 탭바가 헤더 아래에 붙어 가로 스크롤됩니다.
+- 상품 3종: 공부메이트(위젯 / 15,000원~ / 판매중) · 마음의 문턱(게임 / 29,000원~ / 펀딩중) · 2027 HSP 마음돌봄 키트(키트 / 13,000원~ / 판매중)
+- 헤더 우측 `블로그`는 내부 매거진(`blog.html`), `인스타그램`은 `@ondocha.studio`로 연결됩니다.
+- 스토어 상단 필터(전체·위젯·게임·키트)와 스토어 탭이 같은 상태를 공유합니다(`data-filter`, `aria-pressed`).
+- 모바일(≤760px)은 스토어 헤더의 필터 메뉴를 숨기고 사이트 링크만 남깁니다.
+  매거진 화면에서는 `작업 기록장 · 블로그` 메뉴가 남도록 `blog.css`에서 되살립니다.
+
+## 매거진 (블로그)
+
+| 화면 | 주소 | 내용 |
+|---|---|---|
+| 목록 | `blog.html` / `blog.html?cat=guide` | 인트로 · 카테고리 필터(전체 · 만드는 이야기 · 사용 가이드 · 공지·업데이트) · 글 카드 |
+| 상세 | `post.html?slug=studymate-guide` | 제목 · 카테고리/작성일 · 본문 · 관련 상품 카드 · 목록으로 |
+
+- 글 주소는 `post.html?slug=…` 형식이라 GitHub Pages에서 새로고침·직접 공유가 그대로 동작합니다. 없는 슬러그면 "글을 찾을 수 없습니다" 화면이 나옵니다.
+- 글 하단 관련 상품 카드는 글마다 `related: ["studymate", "maeum"]`처럼 상품 키를 적으면 자동으로 붙습니다.
+- HSP 키트는 크몽 승인에 맞춰 `blog-data.js`의 `status: "sale"`로 열어 두었습니다(`https://kmong.com/gig/886540`).
+  다시 닫아야 하면 `"review"`로 바꾸면 버튼이 `크몽 심사 중`(비활성)으로 돌아갑니다.
+- 네이버 블로그 주소는 `blog-data.js`의 `site.naverBlogUrl` 한 곳에서 관리합니다(`https://blog.naver.com/ondocha-studio`).
+  비우면 링크가 나타나지 않고, 넣으면 매거진 푸터에 보조 링크로 붙습니다. 매거진 인트로와 스토어 푸터에도 같은 주소가 들어 있습니다.
+
+### 글 추가하기
+
+`blog-data.js`의 `posts` 배열 맨 앞에 객체 하나를 더합니다. (목록·필터 개수·상세·관련 카드가 모두 자동 반영)
+
+```js
+{
+  slug: "my-new-post",              // 주소에 쓰는 짧은 이름 (중복 금지)
+  category: "making",               // making | guide | notice
+  title: "제목",
+  excerpt: "목록 카드에 보이는 한두 줄 요약",
+  date: "2026-12-20",
+  lead: "상세 화면 제목 아래 큰 설명문 (선택)",
+  thumb: { src: "assets/…jpg", alt: "", fit: "cover" }, // 없으면 글자 표지가 그려집니다
+  related: ["studymate"],
+  body: `<p>본문 HTML — h2 · p · ul · ol · blockquote · strong · a</p>`
+}
+```
 
 ## 로컬에서 보기
 
 ```bash
-cd work-ondochastudio
+cd work-ondochastudio-cream
 python3 -m http.server 8000
 # 브라우저에서 http://localhost:8000
 ```
@@ -30,43 +68,32 @@ python3 -m http.server 8000
 ## 검수 스크린샷 다시 뽑기
 
 ```bash
-cd work-ondochastudio
-python3 tools/render_preview.py
+cd work-ondochastudio-cream
+export LD_LIBRARY_PATH=$HOME/chrome-deps/usr/lib/x86_64-linux-gnu:$LD_LIBRARY_PATH
+python3 tools/render_blog_preview.py
 ```
 
-스크립트가 8765 포트에 로컬 서버를 직접 띄우고(끝나면 종료) Chromium으로 찍습니다.
-`preview/`에 데스크톱(1440) · 태블릿(768) · 모바일(390) 스크린샷과 콘솔 오류·가로 스크롤·필터 동작 진단이 함께 출력됩니다.
+`preview/`에 스크린샷과 콘솔 오류·가로 스크롤·필터/링크 동작 진단이 함께 출력됩니다.
 
 | 파일 | 내용 |
 |---|---|
-| `desktop-01-hero.png` | 헤더 + 히어로 배너 + 스토어 헤드 |
-| `desktop-02-products.png` | 카테고리 탭 + 3열 상품 그리드 |
-| `desktop-03-footer.png` | 푸터 |
-| `mobile-01-hero.png` / `mobile-02-products.png` / `mobile-03-footer.png` | 모바일 |
-| `desktop-full.png` / `mobile-full.png` | 전체 페이지 |
-| `tablet-01-products.png` | 768px 2열 그리드 (참고) |
+| `blog-desktop-list.png` | 매거진 목록 (1440, 전체) |
+| `blog-desktop-post.png` | 글 상세 + 하단 상품 카드 (1440, 전체) |
+| `blog-desktop-post-guide.png` | 사용 가이드 글 상단 (1440, 뷰포트) |
+| `blog-mobile-list.png` | 매거진 목록 (390, 전체) |
+| `blog-mobile-post.png` | 글 상세 하단 상품 카드 (390) |
+| `store-top.png` · `store-footer.png` · `store-footer-mobile.png` | 스토어(크림) 헤더·푸터 확인용 |
 
-## GitHub Pages 배포 (지민 님 컨펌 후)
+## GitHub Pages 배포
 
-1. 새 저장소(예: `ondochastudio-site`)를 만들고 `index.html`, `styles.css`, `script.js`, `assets/`만 올립니다. (`preview/`, `tools/`, `_archive-*`는 올리지 않아도 됩니다.)
-2. Settings → Pages → Source `Deploy from a branch` → Branch `main` / `/ (root)` → Save.
-3. 잠시 뒤 `https://jimingim993-hash.github.io/ondochastudio-site/` 로 열립니다.
-4. 저장소 이름을 `jimingim993-hash.github.io`로 만들면 주소가 `https://jimingim993-hash.github.io/`가 됩니다.
-5. 도메인을 붙일 경우 `og:image`를 절대 주소로 바꿔 주세요(현재는 상대 경로).
-
-## 수록한 실제 자산
-
-| 파일 | 원본 | 설명 |
-|---|---|---|
-| `assets/logo-mark.png` | `downloads/tumblbug/logo-ondocha-3.png`에서 심볼만 크롭 | 헤더·파비콘용 28px 심볼 (딥그린이 남는 유일한 지점) |
-| `assets/logo-ondocha.png` | `downloads/tumblbug/logo-ondocha-3.png` | 11-26에 고른 딥그린 `ONDOCHA` 워드마크 로고 |
-| `assets/maeum-threshold-cover.jpg` | `downloads/tumblbug/cover-1200x1200.png` | 『마음의 문턱』 텀블벅 대표 이미지 |
-| `assets/studymate-widget.png` | 2026-12-03 라이트 모드 실사용 화면 캡처 | 공부메이트 위젯 화면 |
-| `assets/hsp-kit-page.jpg` | HSP 키트 PDF 표지·기록지 | 2027 감정 연력 기록지 |
-| `assets/counseling-room.jpg` | 게임 속 상담실 배경 | 이번 시안에서는 사용하지 않음 |
+1. 저장소 `jimingim993-hash/ondochastudio-site`의 `main` 브랜치 루트에 아래 파일만 올립니다.
+   `index.html`, `blog.html`, `post.html`, `blog-data.js`, `blog.js`, `styles.css`, `blog.css`, `script.js`, `assets/`, `README.md`
+   (`preview/`, `tools/`는 올리지 않습니다.)
+2. Settings → Pages → Source `Deploy from a branch` → Branch `main` / `/ (root)`.
+3. `https://jimingim993-hash.github.io/ondochastudio-site/` 로 열립니다.
 
 ## 표기 원칙
 
 - 스튜디오명 `온도차스튜디오`, 제작자 `감쟈`만 사용합니다. 실명·전화번호·이메일·학교명은 넣지 않았습니다.
-- HSP 키트는 크몽 승인 완료(2026-12-08) → `판매중` + 크몽 구매 링크(https://kmong.com/gig/886540).
 - 결제·구매는 크몽·텀블벅으로 연결되며, 이 사이트에서 직접 결제하지 않습니다.
+- 매거진 글은 확인된 사실만 적습니다. 펀딩 금액·후원자 수처럼 수시로 바뀌는 수치는 글에 넣지 않고 텀블벅 링크로 넘깁니다.

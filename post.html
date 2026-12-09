@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>글 — 온도차스튜디오 매거진</title>
+<meta name="description" content="온도차스튜디오 매거진.">
+<meta name="theme-color" content="#F4EFE4">
+<meta property="og:type" content="article">
+<meta property="og:title" content="온도차스튜디오 매거진">
+<meta property="og:description" content="만드는 이야기 · 사용 가이드 · 공지·업데이트.">
+<meta property="og:image" content="https://jimingim993-hash.github.io/ondochastudio-site/assets/maeum-threshold-cover.jpg">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body class="is-blog">
+<a class="skip" href="#top">본문으로 건너뛰기</a>
+
+<header class="header" id="siteHeader">
+  <div class="wrap header__inner">
+    <a class="brand" href="index.html" aria-label="온도차스튜디오 홈">
+      <img class="brand__mark" src="assets/logo-mark.png" alt="" width="30" height="30">
+      <span class="brand__name">온도차스튜디오</span>
+    </a>
+
+    <nav class="gnb" aria-label="사이트 메뉴">
+      <a class="gnb__link" href="index.html">작업 기록장</a>
+      <a class="gnb__link is-active" href="blog.html" aria-current="page">블로그</a>
+    </nav>
+
+    <div class="header__links">
+      <a href="https://blog.naver.com/ondocha-studio" target="_blank" rel="noopener">네이버 블로그</a>
+      <a href="https://www.instagram.com/ondocha.studio/" target="_blank" rel="noopener">인스타그램</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ── 글 상세 ───────────────────────────────────────── -->
+  <article class="post" id="postArticle" hidden>
+    <div class="wrap post__wrap">
+      <div class="post__inner">
+        <header class="post__head">
+          <p class="post__meta">
+            <a class="post__cat" id="postCat" href="blog.html"></a>
+            <span class="post__dot" aria-hidden="true">·</span>
+            <time class="post__date" id="postDate"></time>
+          </p>
+          <h1 class="post__title" id="postTitle"></h1>
+          <p class="post__lead" id="postLead"></p>
+        </header>
+
+        <div class="post__body" id="postBody"></div>
+
+        <section class="related" id="postRelated" aria-labelledby="relatedTitle" hidden>
+          <h2 class="related__title" id="relatedTitle">이 글과 함께 보면 좋은 것</h2>
+          <div class="related__list" id="relatedList"></div>
+        </section>
+
+        <footer class="post__foot">
+          <a class="post__back" href="blog.html"><span aria-hidden="true">←</span> 목록으로</a>
+          <a class="post__store" href="index.html">작업 기록장 보기 <span aria-hidden="true">→</span></a>
+        </footer>
+      </div>
+    </div>
+  </article>
+
+  <!-- ── 글을 찾지 못했을 때 ───────────────────────────── -->
+  <section class="notfound" id="postNotFound" hidden>
+    <div class="wrap notfound__inner">
+      <p class="eyebrow">NOT FOUND</p>
+      <h1 class="notfound__title">글을 찾을 수 없습니다</h1>
+      <p class="notfound__text">주소가 바뀌었거나 지워진 글일 수 있습니다. 목록에서 다시 골라 주세요.</p>
+      <a class="btn btn--primary" href="blog.html">블로그 목록으로</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <img src="assets/logo-mark.png" alt="" width="36" height="36">
+      <div>
+        <p class="footer__name">온도차스튜디오</p>
+        <p class="footer__line">같은 하루도 사람마다 다른 온도로 지나갑니다. · 제작자 감쟈</p>
+      </div>
+    </div>
+    <nav class="footer__links" aria-label="스튜디오 링크" id="footerLinks">
+      <a href="index.html">작업 기록장</a>
+      <a href="blog.html">블로그</a>
+      <a href="https://kmong.com/gig/885615" target="_blank" rel="noopener">크몽</a>
+      <a href="https://tumblbug.com/maeum-threshold" target="_blank" rel="noopener">텀블벅</a>
+    </nav>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>© 2026 온도차스튜디오</p>
+    <p>이 페이지의 이미지는 온도차스튜디오의 프로젝트에서 가져왔습니다.</p>
+  </div>
+</footer>
+
+<script src="blog-data.js"></script>
+<script src="blog.js" defer></script>
+</body>
+</html>

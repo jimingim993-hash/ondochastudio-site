@@ -1,0 +1,504 @@
+/* ==========================================================================
+   온도차스튜디오 매거진 — 블로그 화면 전용 스타일 (크림 '온도 기록장' 톤)
+   styles.css 의 색(--paper · --card · --ink · --green · --warm)과
+   명조 제목(--serif), 헤더/푸터 규격을 그대로 이어받습니다.
+   ========================================================================== */
+
+.is-blog { --reading: 720px; }
+
+/* ── 매거진 인트로 ──────────────────────────────────────── */
+
+.mag {
+  padding: 72px 0 46px;
+  border-bottom: 1px solid var(--line);
+}
+.mag__inner { max-width: 1180px; }
+.mag__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 3.4vw, 42px);
+  line-height: 1.32;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.mag__sub {
+  margin-top: 16px;
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+.mag__channel { margin-top: 22px; font-size: 12.5px; }
+.mag__channel a {
+  color: var(--green-2);
+  border-bottom: 1px solid rgba(46, 82, 66, 0.35);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.mag__channel a:hover { color: var(--green); border-bottom-color: var(--green); }
+
+/* ── 목록 ───────────────────────────────────────────────── */
+
+.feed { padding: 44px 0 112px; }
+.feed__head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.feed__title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 23px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.feed__count { font-size: 13px; color: var(--mute); }
+
+.feed__tabs {
+  position: sticky;
+  top: calc(var(--header-h) + 8px);
+  z-index: 30;
+  display: flex;
+  gap: 2px;
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 38px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.feed__tabs::-webkit-scrollbar { display: none; }
+.feed__tabs .tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.feed__tabs .tab.is-active { background: var(--card); }
+
+.feed__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.feed__empty {
+  padding: 64px 0;
+  font-size: 14px;
+  color: var(--mute);
+  text-align: center;
+}
+
+/* ── 글 카드 ────────────────────────────────────────────── */
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.post-card[hidden] { display: none; }
+.post-card:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -28px rgba(42, 42, 37, 0.4); }
+/* 카드 위쪽 온도 띠 (스토어 카드와 같은 규격) */
+.post-card::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 4px;
+  background: var(--tone, var(--green-2));
+  z-index: 2;
+}
+.post-card[data-cat="notice"] { --tone: #8E9BB3; }
+.post-card[data-cat="guide"] { --tone: #C9714F; }
+.post-card[data-cat="making"] { --tone: #5E7F70; }
+
+.post-card__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.post-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.post-card__img.is-contain { object-fit: contain; padding: 22px; }
+.post-card__media:hover .post-card__img { transform: scale(1.025); }
+
+/* 사진이 없는 글은 글자 표지로 */
+.post-card__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(160deg, #EFE7D8, #E6DCC8);
+}
+.post-card__coverTop {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: var(--mute);
+}
+.post-card__coverMain {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--green);
+}
+
+.post-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+  padding: 20px 22px 22px;
+}
+.post-card__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+.post-card__cat { color: var(--tone, var(--warm)); font-weight: 600; }
+.post-card__sep { color: var(--line); }
+.post-card__date { color: var(--mute); }
+
+.post-card__title {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.46;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.post-card__title a { transition: color 0.2s ease; }
+.post-card__title a:hover { color: var(--green-2); }
+
+.post-card__excerpt {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.68;
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.post-card__more {
+  margin-top: auto;
+  padding-top: 16px;
+  align-self: flex-start;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--green-2);
+  transition: color 0.2s ease;
+}
+.post-card__more:hover { color: var(--green); }
+
+/* ── 글 상세 ────────────────────────────────────────────── */
+
+.post__wrap { padding-top: 68px; padding-bottom: 104px; }
+.post__inner { max-width: var(--reading); margin: 0 auto; }
+
+.post__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--mute);
+}
+.post__cat {
+  color: var(--warm);
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+.post__cat:hover { border-bottom-color: var(--warm); }
+.post__dot { color: var(--line); }
+
+.post__title {
+  margin-top: 16px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.post__lead {
+  margin-top: 20px;
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+
+.post__body {
+  margin-top: 40px;
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+  font-size: 16.5px;
+  line-height: 1.92;
+  color: var(--ink);
+  letter-spacing: -0.004em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.post__body p { margin: 0 0 22px; }
+.post__body > p:last-child { margin-bottom: 0; }
+
+.post__body h2 {
+  margin: 46px 0 14px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.post__body > h2:first-child { margin-top: 0; }
+
+.post__body ul,
+.post__body ol { margin: 0 0 22px; padding-left: 20px; }
+.post__body li { margin-bottom: 7px; }
+.post__body li:last-child { margin-bottom: 0; }
+.post__body li::marker { color: var(--warm); }
+
+.post__body strong { font-weight: 600; color: var(--ink); }
+.post__body a {
+  color: var(--green-2);
+  border-bottom: 1px solid rgba(46, 82, 66, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.post__body a:hover { color: var(--green); border-bottom-color: var(--green); }
+
+.post__body blockquote {
+  margin: 28px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 2px solid var(--green-2);
+  font-family: var(--serif);
+  font-size: 16.5px;
+  color: var(--ink-2);
+}
+
+/* ── 관련 상품 ──────────────────────────────────────────── */
+
+.related {
+  margin-top: 56px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.related__title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.related__list { margin-top: 16px; }
+
+.pcard {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.pcard + .pcard { margin-top: 10px; }
+.pcard:hover { border-color: rgba(31, 59, 47, 0.28); box-shadow: 0 16px 32px -26px rgba(42, 42, 37, 0.5); }
+
+.pcard__thumb {
+  display: block;
+  width: 92px;
+  height: 92px;
+  background: var(--paper-2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.pcard__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pcard__thumb img.is-contain { object-fit: contain; padding: 8px; }
+.pcard__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #EFE7D8, #E6DCC8);
+}
+.pcard__tileTop {
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--mute);
+}
+.pcard__tileMain {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.pcard__body { min-width: 0; }
+.pcard__k {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--warm);
+}
+.pcard__name {
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.pcard__desc { margin-top: 4px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.pcard__price { margin-top: 7px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.pcard__note { font-weight: 400; color: var(--mute); }
+
+.pcard__action { white-space: nowrap; }
+.pcard__link {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--green-2);
+  padding: 7px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.pcard__link:hover { border-color: var(--green-2); background: rgba(251, 248, 241, 0.9); }
+.pcard__link.is-off { color: var(--mute); border-style: dashed; cursor: default; }
+.pcard__link.is-off:hover { border-color: var(--line); background: none; }
+
+/* ── 글 하단 ────────────────────────────────────────────── */
+
+.post__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.post__back,
+.post__store { color: var(--ink-2); transition: color 0.2s ease; }
+.post__back:hover,
+.post__store:hover { color: var(--green); }
+
+/* ── 글 없음 ────────────────────────────────────────────── */
+
+.notfound { padding: 120px 0 150px; }
+.notfound__inner { max-width: 560px; }
+.notfound__title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.notfound__text {
+  margin-top: 12px;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.notfound .btn { margin-top: 28px; }
+
+/* ── 반응형 ─────────────────────────────────────────────── */
+
+@media (max-width: 1080px) {
+  .feed__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 880px) {
+  .pcard { grid-template-columns: 80px minmax(0, 1fr) auto; gap: 16px; }
+  .pcard__thumb { width: 80px; height: 80px; }
+}
+
+@media (max-width: 760px) {
+  /* 크림 스토어 헤더는 모바일에서 gnb 를 숨기므로, 블로그에선 사이트 메뉴를 남깁니다. */
+  .is-blog .gnb { display: flex; gap: 2px; }
+  .is-blog .gnb__link { padding: 6px 11px; font-size: 12.5px; }
+  .is-blog .header__links { display: none; }
+
+  .mag { padding: 38px 0 30px; }
+  .mag__title { font-size: clamp(25px, 7vw, 31px); }
+  .mag__sub { margin-top: 12px; font-size: 13.5px; line-height: 1.72; }
+  .mag__channel { margin-top: 16px; font-size: 12px; }
+  .mag .eyebrow { margin-bottom: 8px; }
+
+  .feed { padding: 28px 0 76px; }
+  .feed__head { margin-bottom: 16px; }
+  .feed__title { font-size: 19px; }
+  .feed__count { font-size: 12px; }
+  .feed__tabs { margin-bottom: 26px; gap: 0; }
+  .feed__tabs .tab { font-size: 12px; padding: 7px 10px; letter-spacing: -0.01em; }
+
+  .feed__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .post-card__body { padding: 18px 18px 20px; }
+  .post-card__title { font-size: 17.5px; }
+  .post-card__coverMain { font-size: 23px; }
+
+  .post__wrap { padding-top: 36px; padding-bottom: 76px; }
+  .post__title { margin-top: 12px; font-size: 24px; line-height: 1.42; }
+  .post__lead { margin-top: 14px; font-size: 15px; line-height: 1.78; }
+  .post__body {
+    margin-top: 30px;
+    padding-top: 26px;
+    font-size: 15.5px;
+    line-height: 1.9;
+  }
+  .post__body h2 { margin: 38px 0 12px; font-size: 19.5px; }
+  .post__body p { margin-bottom: 20px; }
+  .post__body blockquote { margin: 24px 0; font-size: 15.5px; padding-left: 16px; }
+
+  .related { margin-top: 44px; padding-top: 24px; }
+  .related__title { font-size: 16px; }
+  .pcard {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px 14px;
+    padding: 14px;
+  }
+  .pcard__thumb { width: 64px; height: 64px; grid-row: span 2; }
+  .pcard__name { margin-top: 4px; font-size: 15px; }
+  .pcard__desc { display: none; }
+  .pcard__action { grid-column: 2; white-space: normal; }
+  .pcard__link { font-size: 12px; padding: 6px 11px; }
+
+  .post__foot { margin-top: 38px; font-size: 12.5px; }
+  .notfound { padding: 70px 0 100px; }
+  .notfound__title { font-size: 23px; }
+}
