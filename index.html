@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>온도차스튜디오 — 일상에 닿는 작은 디지털 도구</title>
-<meta name="description" content="온도차스튜디오 공식 스토어. 데스크톱 공부 위젯 '공부메이트', 상담센터 운영 비주얼노벨 '마음의 문턱', 2027 HSP 마음돌봄 기록 키트를 만듭니다.">
-<meta name="theme-color" content="#FFFFFF">
+<title>온도차스튜디오 — 같은 하루도 다른 온도로</title>
+<meta name="description" content="같은 하루도 사람마다 다른 온도로 지나갑니다. 그 온도차를 기록하는 1인 창작 스튜디오. 공부메이트 위젯 · 마음의 문턱 · 2027 HSP 마음돌봄 키트.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="온도차스튜디오 — 일상에 닿는 작은 디지털 도구">
-<meta property="og:description" content="공부메이트 위젯 · 마음의 문턱 · 2027 HSP 마음돌봄 키트. 온도차스튜디오 공식 스토어.">
-<meta property="og:image" content="assets/maeum-threshold-cover.jpg">
+<meta property="og:title" content="온도차스튜디오 — 같은 하루도 다른 온도로">
+<meta property="og:description" content="그 온도차를 기록하는 1인 창작 스튜디오. 마음 돌봄 PDF · 맞춤 위젯 · 비주얼노벨.">
+<meta property="og:image" content="https://jimingim993-hash.github.io/ondochastudio-site/assets/maeum-threshold-cover.jpg">
+<meta name="theme-color" content="#F4EFE4">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
-<noscript><style>.card[hidden]{display:block}</style></noscript>
+<noscript><style>.card[hidden]{display:flex}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#shop">본문으로 건너뛰기</a>
@@ -22,138 +25,131 @@
 <header class="header" id="siteHeader">
   <div class="wrap header__inner">
     <a class="brand" href="#top" aria-label="온도차스튜디오 홈">
-      <img class="brand__mark" src="assets/logo-mark.png" alt="" width="28" height="28">
+      <img class="brand__mark" src="assets/logo-mark.png" alt="" width="30" height="30">
       <span class="brand__name">온도차스튜디오</span>
     </a>
-
     <nav class="gnb" aria-label="상품 카테고리">
-      <button type="button" class="gnb__link is-active" data-filter="all" data-scroll="true" aria-pressed="true">ALL</button>
+      <button type="button" class="gnb__link is-active" data-filter="all" data-scroll="true" aria-pressed="true">전체</button>
       <button type="button" class="gnb__link" data-filter="widget" data-scroll="true" aria-pressed="false">위젯</button>
       <button type="button" class="gnb__link" data-filter="game" data-scroll="true" aria-pressed="false">게임</button>
       <button type="button" class="gnb__link" data-filter="kit" data-scroll="true" aria-pressed="false">키트</button>
     </nav>
-
-    <a class="header__blog" href="https://blog.naver.com/jimin-0809" target="_blank" rel="noopener">블로그 <span aria-hidden="true">↗</span></a>
+    <div class="header__links">
+      <a href="https://blog.naver.com/jimin-0809" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.instagram.com/ondocha.studio/" target="_blank" rel="noopener">인스타그램</a>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
-  <!-- ── HERO ─────────────────────────────────────────── -->
+  <!-- HERO -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="wrap hero__inner">
       <div class="hero__copy">
-        <p class="hero__eyebrow">ONDOCHA STUDIO</p>
-        <h1 class="hero__title" id="heroTitle">일상에 닿는<br>작은 디지털 도구</h1>
-        <p class="hero__sub">온도차스튜디오 공식 스토어</p>
-        <a class="btn btn--primary" href="#shop">상품 보기</a>
+        <p class="hero__eyebrow"><span class="dot" aria-hidden="true"></span>ONDOCHA STUDIO · 하루의 기록</p>
+        <h1 class="hero__title" id="heroTitle">같은 하루도<br>사람마다 다른 <em>온도</em>로<br>지나갑니다.</h1>
+        <p class="hero__sub">그 온도차를 기록하는 1인 창작 스튜디오.<br>마음 돌봄 PDF · 맞춤 위젯 · 비주얼노벨을 만듭니다.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#shop">작업 보기</a>
+          <a class="btn btn--ghost" href="https://www.instagram.com/ondocha.studio/" target="_blank" rel="noopener">@ondocha.studio</a>
+        </div>
       </div>
 
-      <div class="hero__visual">
-        <a class="shot" href="https://tumblbug.com/maeum-threshold" target="_blank" rel="noopener">
-          <img src="assets/maeum-threshold-cover.jpg" alt="비주얼노벨 『마음의 문턱』 대표 이미지" width="1000" height="1000">
-        </a>
-        <a class="shot shot--contain" href="https://kmong.com/gig/885615" target="_blank" rel="noopener">
-          <img src="assets/studymate-widget.png" alt="공부메이트 위젯 화면" width="422" height="712">
-        </a>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="thermo">
+          <img class="thermo__mark" src="assets/logo-mark.png" alt="" width="120" height="120">
+          <div class="thermo__bar"><i></i></div>
+          <div class="thermo__scale"><span>차가운 날</span><span>따뜻한 날</span></div>
+        </div>
+        <figure class="polaroid polaroid--a">
+          <img src="assets/maeum-threshold-cover.jpg" alt="" width="1000" height="1000">
+          <figcaption>마음의 문턱</figcaption>
+        </figure>
+        <figure class="polaroid polaroid--b">
+          <img src="assets/studymate-widget.png" alt="" width="422" height="712">
+          <figcaption>공부메이트</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- ── STORE NOTES ──────────────────────────────────── -->
+  <!-- NOTES -->
   <section class="notes" aria-label="스토어 안내">
     <div class="wrap notes__inner">
-      <div class="note">
-        <span class="note__k">DIGITAL</span>
-        <p>디지털 상품 · 배송 없이 바로 사용</p>
-      </div>
-      <div class="note">
-        <span class="note__k">PAYMENT</span>
-        <p>결제는 크몽·텀블벅에서 진행됩니다</p>
-      </div>
-      <div class="note">
-        <span class="note__k">CONTACT</span>
-        <p>문의는 크몽·텀블벅 메시지로 주세요</p>
-      </div>
+      <p><b>디지털 상품</b> 배송 없이 바로 써요</p>
+      <p><b>결제</b> 크몽 · 텀블벅에서 진행돼요</p>
+      <p><b>문의</b> 크몽 · 텀블벅 메시지로 주세요</p>
     </div>
   </section>
 
-  <!-- ── SHOP ─────────────────────────────────────────── -->
+  <!-- SHOP -->
   <section class="shop" id="shop" aria-labelledby="shopTitle">
     <div class="wrap">
       <div class="shop__head">
-        <p class="eyebrow">SHOP</p>
-        <div class="shop__titlerow">
-          <h2 class="shop__title" id="shopTitle">ALL PRODUCTS</h2>
+        <div>
+          <p class="eyebrow">작업 기록장</p>
+          <h2 class="shop__title" id="shopTitle">온도차의 작업들</h2>
+        </div>
+        <div class="shop__side">
+          <div class="shop__tabs" role="group" aria-label="상품 카테고리 필터">
+            <button type="button" class="tab is-active" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" class="tab" data-filter="widget" aria-pressed="false">위젯</button>
+            <button type="button" class="tab" data-filter="game" aria-pressed="false">게임</button>
+            <button type="button" class="tab" data-filter="kit" aria-pressed="false">키트</button>
+          </div>
           <p class="shop__count" id="shopCount" aria-live="polite">전체 3개</p>
         </div>
-        <p class="shop__hint">온도차스튜디오의 디지털 상품</p>
-      </div>
-
-      <div class="shop__tabs" role="group" aria-label="상품 카테고리 필터">
-        <button type="button" class="tab is-active" data-filter="all" aria-pressed="true">ALL <span class="tab__n">(3)</span></button>
-        <button type="button" class="tab" data-filter="widget" aria-pressed="false">위젯</button>
-        <button type="button" class="tab" data-filter="game" aria-pressed="false">게임</button>
-        <button type="button" class="tab" data-filter="kit" aria-pressed="false">키트</button>
       </div>
 
       <div class="grid" id="productGrid">
 
-        <!-- 01 공부메이트 -->
-        <article class="card" data-category="widget">
-          <a class="card__media" href="https://kmong.com/gig/885615" target="_blank" rel="noopener" aria-label="공부메이트 — 크몽에서 구매">
-            <span class="badge">판매중</span>
-            <img class="card__img card__img--contain" src="assets/studymate-widget.png" alt="공부메이트 위젯 화면 — 공부 시간, 오늘 번은 돈, 이번 달 달력" width="422" height="712">
+        <article class="card" data-category="widget" style="--tone:#C98B5B">
+          <a class="card__media card__media--screen" href="https://kmong.com/gig/885615" target="_blank" rel="noopener" aria-label="공부메이트 — 크몽에서 구매">
+            <span class="badge badge--on">판매중</span>
+            <img class="card__img" src="assets/studymate-widget.png" alt="공부메이트 위젯 화면 — 공부 시간, 오늘 번 돈, 이번 달 달력" width="422" height="712">
           </a>
           <div class="card__body">
-            <p class="card__cat">위젯</p>
+            <p class="card__no">No.01 · 위젯</p>
             <h3 class="card__title">공부메이트</h3>
             <p class="card__desc">화면 끝에 붙이는 데스크톱 공부·타이머 위젯</p>
-            <div class="card__pricerow">
-              <p class="card__price">15,000원 <span aria-hidden="true">~</span></p>
-              <a class="card__link" href="https://jimingim993-hash.github.io/studymate-widget/" target="_blank" rel="noopener">무료 체험 <span aria-hidden="true">↗</span></a>
+            <div class="card__foot">
+              <p class="card__price">15,000원<span>~</span></p>
+              <a class="card__link" href="https://jimingim993-hash.github.io/studymate-widget/" target="_blank" rel="noopener">무료 체험 ↗</a>
             </div>
-            <div class="card__actions">
-              <a class="btn btn--card" href="https://kmong.com/gig/885615" target="_blank" rel="noopener">크몽에서 구매 <span aria-hidden="true">↗</span></a>
-            </div>
+            <a class="btn btn--card" href="https://kmong.com/gig/885615" target="_blank" rel="noopener">크몽에서 구매 ↗</a>
           </div>
         </article>
 
-        <!-- 02 마음의 문턱 -->
-        <article class="card" data-category="game">
+        <article class="card" data-category="game" style="--tone:#5E7F70">
           <a class="card__media" href="https://tumblbug.com/maeum-threshold" target="_blank" rel="noopener" aria-label="마음의 문턱 — 텀블벅에서 후원">
-            <span class="badge">펀딩중</span>
-            <img class="card__img" src="assets/maeum-threshold-cover.jpg" alt="비주얼노벨 『마음의 문턱』 대표 이미지" width="1000" height="1000" loading="lazy">
+            <span class="badge badge--fund">펀딩중</span>
+            <img class="card__img card__img--cover" src="assets/maeum-threshold-cover.jpg" alt="비주얼노벨 『마음의 문턱』 대표 이미지" width="1000" height="1000" loading="lazy">
           </a>
           <div class="card__body">
-            <p class="card__cat">게임</p>
+            <p class="card__no">No.02 · 게임</p>
             <h3 class="card__title">마음의 문턱</h3>
             <p class="card__desc">상담센터 운영 2D 비주얼노벨 · 8명의 내담자</p>
-            <div class="card__pricerow">
-              <p class="card__price">29,000원 <span aria-hidden="true">~</span></p>
+            <div class="card__foot">
+              <p class="card__price">29,000원<span>~</span></p>
             </div>
-            <div class="card__actions">
-              <a class="btn btn--card" href="https://tumblbug.com/maeum-threshold" target="_blank" rel="noopener">텀블벅 후원하기 <span aria-hidden="true">↗</span></a>
-            </div>
+            <a class="btn btn--card" href="https://tumblbug.com/maeum-threshold" target="_blank" rel="noopener">텀블벅 후원하기 ↗</a>
           </div>
         </article>
 
-        <!-- 03 HSP 키트 -->
-        <article class="card" data-category="kit">
-          <a class="card__media" href="https://kmong.com/gig/886540" target="_blank" rel="noopener" aria-label="2027 HSP 마음돌봄 키트 — 크몽에서 구매">
-            <span class="badge">판매중</span>
-            <img class="card__img card__img--top" src="assets/hsp-kit-page.jpg" alt="2027 감정 연력 기록지 — 1년 달력과 오늘의 감정 색칠 칸" width="1000" height="1413" loading="lazy">
+        <article class="card" data-category="kit" style="--tone:#8E9BB3">
+          <a class="card__media card__media--paper" href="https://kmong.com/gig/886540" target="_blank" rel="noopener" aria-label="2027 HSP 마음돌봄 키트 — 크몽에서 구매">
+            <span class="badge badge--on">판매중</span>
+            <img class="card__img" src="assets/hsp-kit-page.jpg" alt="2027 감정 연력 기록지 — 1년 달력과 오늘의 감정 색칠 칸" width="1000" height="1413" loading="lazy">
           </a>
           <div class="card__body">
-            <p class="card__cat">키트</p>
+            <p class="card__no">No.03 · 키트</p>
             <h3 class="card__title">2027 HSP 마음돌봄 키트</h3>
             <p class="card__desc">감정 기록지 · 굿노트 PDF 55쪽</p>
-            <div class="card__pricerow">
-              <p class="card__price">13,000원 <span aria-hidden="true">~</span></p>
+            <div class="card__foot">
+              <p class="card__price">13,000원<span>~</span></p>
             </div>
-            <div class="card__actions">
-              <a class="btn btn--card" href="https://kmong.com/gig/886540" target="_blank" rel="noopener">크몽에서 구매 <span aria-hidden="true">↗</span></a>
-            </div>
+            <a class="btn btn--card" href="https://kmong.com/gig/886540" target="_blank" rel="noopener">크몽에서 구매 ↗</a>
           </div>
         </article>
 
@@ -166,14 +162,17 @@
 <footer class="footer">
   <div class="wrap footer__inner">
     <div class="footer__brand">
-      <p class="footer__name">온도차스튜디오 <span class="footer__sep" aria-hidden="true">·</span> <span>ONDOCHA STUDIO</span></p>
-      <p class="footer__maker">제작자 감쟈</p>
+      <img src="assets/logo-mark.png" alt="" width="36" height="36">
+      <div>
+        <p class="footer__name">온도차스튜디오</p>
+        <p class="footer__line">같은 하루도 사람마다 다른 온도로 지나갑니다. · 제작자 감쟈</p>
+      </div>
     </div>
     <nav class="footer__links" aria-label="스튜디오 링크">
-      <a href="https://kmong.com/gig/885615" target="_blank" rel="noopener">크몽 <span aria-hidden="true">↗</span></a>
-      <a href="https://tumblbug.com/maeum-threshold" target="_blank" rel="noopener">텀블벅 <span aria-hidden="true">↗</span></a>
-      <a href="https://blog.naver.com/jimin-0809" target="_blank" rel="noopener">블로그 <span aria-hidden="true">↗</span></a>
-      <a href="https://www.instagram.com/ondocha.studio/" target="_blank" rel="noopener">인스타그램 <span aria-hidden="true">↗</span></a>
+      <a href="https://kmong.com/gig/885615" target="_blank" rel="noopener">크몽</a>
+      <a href="https://tumblbug.com/maeum-threshold" target="_blank" rel="noopener">텀블벅</a>
+      <a href="https://blog.naver.com/jimin-0809" target="_blank" rel="noopener">블로그</a>
+      <a href="https://www.instagram.com/ondocha.studio/" target="_blank" rel="noopener">인스타그램</a>
     </nav>
   </div>
   <div class="wrap footer__bottom">
