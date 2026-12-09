@@ -69,4 +69,80 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // ── 문의 폼 (FormSubmit AJAX) ──
+  var form = document.getElementById("contactForm");
+  if (form) {
+    var statusEl = document.getElementById("contactStatus");
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var endpoint = "https://formsubmit.co/ajax/ondocha.studio@gmail.com";
+    var mailFallback =
+      '전송이 잘 안 됐어요. <a href="mailto:ondocha.studio@gmail.com">ondocha.studio@gmail.com</a>으로 메일 주시면 바로 확인할게요.';
+
+    var setStatus = function (html, kind) {
+      if (!statusEl) return;
+      statusEl.innerHTML = html;
+      statusEl.classList.toggle("is-ok", kind === "ok");
+      statusEl.classList.toggle("is-error", kind === "error");
+    };
+
+    var isEmail = function (v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    };
+
+    var markInvalid = function (el) {
+      el.classList.add("is-invalid");
+      el.focus();
+    };
+    Array.prototype.forEach.call(form.querySelectorAll(".field input, .field textarea"), function (el) {
+      el.addEventListener("input", function () { el.classList.remove("is-invalid"); });
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var name = form.elements.name.value.trim();
+      var email = form.elements.email.value.trim();
+      var message = form.elements.message.value.trim();
+
+      if (!name) { setStatus("불러 드릴 이름(닉네임)을 적어 주세요.", "error"); markInvalid(form.elements.name); return; }
+      if (!isEmail(email)) { setStatus("답변받을 이메일 주소를 다시 확인해 주세요.", "error"); markInvalid(form.elements.email); return; }
+      if (!message) { setStatus("문의 내용을 적어 주세요.", "error"); markInvalid(form.elements.message); return; }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "보내는 중…";
+      setStatus("", null);
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          message: message,
+          _subject: "[온도차스튜디오] 홈페이지 문의 — " + name,
+          _template: "table",
+          _captcha: "false"
+        })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json().catch(function () { return {}; });
+        })
+        .then(function () {
+          form.reset();
+          setStatus("문의가 접수되었어요. 빠르게 확인하고 답변드릴게요.", "ok");
+        })
+        .catch(function () {
+          setStatus(mailFallback, "error");
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "문의 보내기";
+        });
+    });
+  }
 })();

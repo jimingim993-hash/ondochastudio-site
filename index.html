@@ -84,7 +84,7 @@
     <div class="wrap notes__inner">
       <p><b>디지털 상품</b> 배송 없이 바로 써요</p>
       <p><b>결제</b> 크몽 · 텀블벅에서 진행돼요</p>
-      <p><b>문의</b> 크몽 · 텀블벅 메시지로 주세요</p>
+      <p><b>문의</b> <a href="#contact">아래 문의 폼</a>으로 주세요</p>
     </div>
   </section>
 
@@ -103,7 +103,7 @@
             <button type="button" class="tab" data-filter="game" aria-pressed="false">게임</button>
             <button type="button" class="tab" data-filter="kit" aria-pressed="false">키트</button>
           </div>
-          <p class="shop__count" id="shopCount" aria-live="polite">전체 3개</p>
+          <p class="shop__count" id="shopCount" aria-live="polite">전체 4개</p>
         </div>
       </div>
 
@@ -158,6 +158,54 @@
           </div>
         </article>
 
+        <article class="card" data-category="widget" style="--tone:#7D8C7A">
+          <a class="card__media card__media--shot" href="https://jimingim993-hash.github.io/typing-widget-open/" target="_blank" rel="noopener" aria-label="온기 타자 — 무료로 바로 써보기">
+            <span class="badge badge--free">무료</span>
+            <img class="card__img" src="assets/studytype-widget-card.png" alt="온기 타자 화면 — 오늘의 추천 문장, 목표 타수, 타수·정확도 기록" width="1200" height="1500" loading="lazy">
+          </a>
+          <div class="card__body">
+            <p class="card__no">No.04 · 위젯</p>
+            <h3 class="card__title">온기 타자</h3>
+            <p class="card__desc">하루의 문장을 치며 가상 원고료를 쌓는 감성 타자 위젯 <span class="card__latin">WarmType</span></p>
+            <div class="card__foot">
+              <p class="card__price">무료</p>
+            </div>
+            <a class="btn btn--card" href="https://jimingim993-hash.github.io/typing-widget-open/" target="_blank" rel="noopener">바로 써보기 ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="contact__card">
+        <div class="contact__head">
+          <p class="eyebrow">함께하기</p>
+          <h2 class="contact__title" id="contactTitle">작업·협업 문의</h2>
+          <p class="contact__sub">맞춤 위젯 제작, 협업, 이용 중 궁금한 점을 편하게 남겨 주세요.</p>
+          <p class="contact__alt">바로 닿는 곳<br><a href="mailto:ondocha.studio@gmail.com">ondocha.studio@gmail.com</a><br><a href="https://www.instagram.com/ondocha.studio/" target="_blank" rel="noopener">인스타그램 DM @ondocha.studio</a></p>
+        </div>
+        <form class="contact__form" id="contactForm" novalidate>
+          <div class="field">
+            <label for="cfName">이름 / 닉네임</label>
+            <input id="cfName" name="name" type="text" autocomplete="name" placeholder="어떻게 불러 드릴까요?" required>
+          </div>
+          <div class="field">
+            <label for="cfEmail">답변받을 이메일</label>
+            <input id="cfEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+          </div>
+          <div class="field field--full">
+            <label for="cfMessage">문의 내용</label>
+            <textarea id="cfMessage" name="message" rows="5" placeholder="궁금한 점이나 함께 하고 싶은 일을 적어 주세요." required></textarea>
+          </div>
+          <div class="contact__actions">
+            <button class="btn btn--primary" type="submit">문의 보내기</button>
+            <p class="contact__status" id="contactStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
     </div>
   </section>
