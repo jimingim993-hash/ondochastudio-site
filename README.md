@@ -8,6 +8,9 @@ index.html               스토어 (헤더 · 히어로 · 스토어 안내 · �
 signal/index.html        마음 신호등 — 3분 감정 체크인 웹앱 (단일 파일 · 저장 없음)
 ondo/index.html          오늘 내 마음 몇 도? — 8문항 마음 온도 체크 웹앱 (결과 카드 PNG 저장)
 boundary/index.html      다정한 선 긋기 사전 — 거절·경계 문장 72개 웹 사전 (필터 · 원클릭 복사)
+laundry/                 밤 11시의 감정 세탁소 — 감정 세탁 단편 게임 PWA (index · guests.json · manifest · sw · 아이콘)
+greenhouse/              마음의 온실 — 5일 식물 키우기 게임 PWA
+word-temp/               말의 온도 — 거절·선 긋기 대화 시뮬레이션 PWA
 blog.html                매거진 목록 (인트로 · 카테고리 필터 · 글 카드)
 post.html                글 상세 — post.html?slug=<슬러그>
 blog-data.js             글·상품 데이터 (글 추가는 이 파일만 고치면 됩니다)
@@ -22,7 +25,7 @@ tools/render_blog_preview.py   매거진 스크린샷 + 동작 진단 (배포 �
 
 ## 구성
 
-- 상품 7종: 공부메이트(위젯 / 15,000원~ / 판매중) · 마음의 문턱(게임 / 29,000원~ / 펀딩중) · 2027 HSP 마음돌봄 키트(키트 / 13,000원~ / 판매중) · 온기 타자(위젯 / 무료) · 마음 신호등(키트 / 무료 — `signal/`) · 오늘 내 마음 몇 도?(키트 / 무료 — `ondo/`) · 다정한 선 긋기 사전(키트 / 무료 — `boundary/`)
+- 상품 10종: 공부메이트(위젯 / 15,000원~ / 판매중) · 마음의 문턱(게임 / 29,000원~ / 펀딩중) · 2027 HSP 마음돌봄 키트(키트 / 13,000원~ / 판매중) · 온기 타자(위젯 / 무료) · 마음 신호등(키트 / 무료 — `signal/`) · 오늘 내 마음 몇 도?(키트 / 무료 — `ondo/`) · 다정한 선 긋기 사전(키트 / 무료 — `boundary/`) · 밤 11시의 감정 세탁소(게임 / 무료 — `laundry/`) · 마음의 온실(게임 / 무료 — `greenhouse/`) · 말의 온도(게임 / 무료 — `word-temp/`)
 - 헤더 우측 `블로그`는 내부 매거진(`blog.html`), `인스타그램`은 `@ondocha.studio`로 연결됩니다.
 - 스토어 상단 필터(전체·위젯·게임·키트)와 스토어 탭이 같은 상태를 공유합니다(`data-filter`, `aria-pressed`).
 - 모바일(≤760px)은 스토어 헤더의 필터 메뉴를 숨기고 사이트 링크만 남깁니다.
@@ -41,6 +44,22 @@ tools/render_blog_preview.py   매거진 스크린샷 + 동작 진단 (배포 �
 
 - `ondo/`의 「한계 온도」 결과에는 자살예방상담 109 안내 한 줄이 함께 나옵니다.
 - `boundary/` 문장은 모두 창작 문장이고, 실제 인물·상담 내용과 무관합니다.
+
+## 무료 웹 게임 — 설치형 PWA (`laundry/` · `greenhouse/` · `word-temp/`)
+
+세 게임 모두 단일 HTML + `manifest.webmanifest` + `sw.js`로 이루어진 설치형 웹앱(PWA)입니다.
+브라우저에서 한 번 열면 홈 화면에 설치해 앱처럼 열 수 있고, `sw.js`가 앱 셸을 캐시해 오프라인에서도 열립니다.
+
+| 주소 | 게임 | 안에서 되는 일 |
+|---|---|---|
+| `laundry/` | 밤 11시의 감정 세탁소 | 손님 12명 · 도감 12칸 · 영수증 PNG 저장 |
+| `greenhouse/` | 마음의 온실 | 식물 6종×3결=18종 도감 · 편지 · 카드 SVG 저장 |
+| `word-temp/` | 말의 온도 | 거절·선 긋기 대화 6장면 · 대화 온도 리포트 저장 |
+
+- 게임 기록은 브라우저 안(localStorage)에만 남고 서버로 보내지 않습니다.
+- `laundry/guests.json`은 매주 월요일 새 손님이 추가되는 명부입니다. 서비스 워커가 이 파일만 **network-first**로 처리해 캐시에 막히지 않고 새 손님이 바로 반영됩니다(오프라인일 때만 캐시 사용).
+- 아이콘은 게임별 `icon-192.png` · `icon-512.png` · `icon-512-maskable.png` 세 장이고, manifest의 `theme_color`/`background_color`는 각 게임 배경색과 맞췄습니다.
+- 게임 파일을 고친 뒤에는 `sw.js`의 `CACHE` 이름(`ondocha-<게임>-v1`)의 버전을 올려 주세요. 그래야 이미 설치한 사람에게 새 버전이 내려갑니다.
 
 ## 매거진 (블로그)
 
@@ -104,7 +123,7 @@ python3 tools/render_blog_preview.py
 ## GitHub Pages 배포
 
 1. 저장소 `jimingim993-hash/ondochastudio-site`의 `main` 브랜치 루트에 아래 파일만 올립니다.
-   `index.html`, `blog.html`, `post.html`, `blog-data.js`, `blog.js`, `styles.css`, `blog.css`, `script.js`, `assets/`, `signal/`, `ondo/`, `boundary/`, `README.md`, `sitemap.xml`, `robots.txt`
+   `index.html`, `blog.html`, `post.html`, `blog-data.js`, `blog.js`, `styles.css`, `blog.css`, `script.js`, `assets/`, `signal/`, `ondo/`, `boundary/`, `laundry/`, `greenhouse/`, `word-temp/`, `README.md`, `sitemap.xml`, `robots.txt`
    (`preview/`, `tools/`는 올리지 않습니다.)
 2. Settings → Pages → Source `Deploy from a branch` → Branch `main` / `/ (root)`.
 3. `https://jimingim993-hash.github.io/ondochastudio-site/` 로 열립니다.

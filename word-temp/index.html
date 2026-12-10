@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>말의 온도 — 온도차 스튜디오</title>
+<meta name="description" content="거절이 어려운 부탁, 선 넘는 질문, 늦은 밤 연락. 여섯 번의 대화에서 내가 건넬 말의 온도를 고르는 5분 대화 시뮬레이션. 온도차 스튜디오.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%231F3B2F'/%3E%3Crect x='20' y='17' width='24' height='15' rx='7.5' fill='%23F4EFE4'/%3E%3Crect x='24' y='34' width='16' height='12' rx='6' fill='%23C9714F'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   💬 말의 온도 — 온도차 스튜디오 (시안 v1)
+   단일 파일 · 외부 요청 0건 · 기록은 브라우저 안에서만.
+   ============================================================ */
+:root{
+  --paper:#F4EFE4;
+  --paper-2:#EDE6D7;
+  --card:#FBF8F1;
+  --white:#FFFDF9;
+  --ink:#2A2A25;
+  --ink-2:#5B574D;
+  --mute:#8C8577;
+  --line:#E2DACA;
+  --line-2:#EDE6D6;
+  --green:#1F3B2F;
+  --green-2:#2E5242;
+  --green-3:#3E6553;
+  --cool:#8E9BB3;
+  --sage:#7D8C7A;
+  --warm:#C9714F;
+  --brass:#C08A4E;
+  --serif:"Noto Serif CJK KR","Noto Serif KR","Nanum Myeongjo",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:#0A1310;color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.55;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;overflow:hidden;
+}
+h1,h2,h3,p,figure{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit;text-align:left}
+::selection{background:rgba(201,113,79,.22)}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px;border-radius:10px}
+
+.app{
+  position:relative;width:100%;max-width:430px;margin:0 auto;
+  height:100vh;height:100svh;overflow:hidden;background:var(--paper);
+  display:flex;flex-direction:column;isolation:isolate;
+}
+@media (min-width:520px){
+  body{display:flex;align-items:center;justify-content:center;background:#0A1310}
+  .app{height:min(880px,100svh);border-radius:28px;box-shadow:0 44px 100px -44px rgba(0,0,0,.7),0 0 0 1px rgba(244,239,228,.07)}
+}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;min-height:0}
+.screen.is-active{display:flex}
+.screen.is-in{animation:fadeIn .45s var(--ease) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes popIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:none}}
+
+/* ============================================================
+   TITLE
+   ============================================================ */
+.title{background:var(--paper);overflow:hidden}
+.title::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 55% at 104% -6%, rgba(201,113,79,.13), transparent 62%),
+    radial-gradient(95% 45% at -12% 42%, rgba(142,155,179,.16), transparent 64%);
+}
+.title__inner{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;
+  padding:max(18px,env(safe-area-inset-top)) 22px calc(16px + env(safe-area-inset-bottom));}
+.brand{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.13em;color:var(--mute);flex:none}
+.brand b{color:var(--green);font-weight:600;letter-spacing:.1em}
+.brand__dot{width:5px;height:5px;border-radius:50%;background:var(--warm);display:block;flex:none;box-shadow:0 0 0 3px rgba(201,113,79,.14)}
+.brand__sep{color:#C9C0AE}
+
+.title__main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:34px}
+
+.mock{
+  width:min(302px,88%);margin:0 auto 22px;background:var(--card);
+  border:1px solid var(--line);border-radius:18px;padding:11px 12px 13px;
+  box-shadow:0 26px 50px -34px rgba(46,38,26,.55), 0 1px 0 rgba(255,255,255,.7) inset;
+  position:relative;animation:popIn .7s var(--ease) both;
+}
+
+.mock__bar{display:flex;align-items:center;gap:7px;padding-bottom:9px;margin-bottom:9px;border-bottom:1px solid var(--line-2)}
+.mock__bar b{font-size:11.5px;font-weight:600;color:var(--green)}
+.mock__bar i{font-size:9px;font-style:normal;color:var(--mute);margin-left:auto}
+.avatar{width:34px;height:34px;flex:none;border-radius:50%;background:var(--paper-2);overflow:hidden;display:grid;place-items:center}
+.avatar svg{width:100%;height:100%;display:block}
+.avatar--s{width:22px;height:22px}
+.mock__body{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.mock .bubble{padding:7px 10px;border-radius:12px;font-size:12px;line-height:1.45;max-width:88%}
+.mock .bubble.them{background:var(--white);border:1px solid var(--line);border-top-left-radius:4px;color:var(--ink)}
+.mock .bubble.me{align-self:flex-end;background:var(--green);border-top-right-radius:4px;padding:9px 12px}
+
+.title__kicker{font-size:9.5px;letter-spacing:.26em;color:var(--warm);margin-bottom:9px;text-transform:uppercase}
+.title__h{font-family:var(--serif);font-weight:600;font-size:45px;line-height:1.06;letter-spacing:-.035em;color:var(--green)}
+.title__h em{font-style:normal;color:var(--warm)}
+.title__sub{margin-top:13px;font-size:13.5px;line-height:1.65;color:var(--ink-2);max-width:296px;word-break:keep-all}
+.title__sub b{font-weight:600;color:var(--green);background:linear-gradient(transparent 62%,rgba(201,113,79,.18) 62%)}
+.title__chips{margin-top:17px;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;max-width:304px}
+.title__chipalb{width:100%;font-size:9px;letter-spacing:.03em;color:#9C9484;margin-bottom:2px}
+.title__chips span{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;color:var(--ink-2);
+  padding:4px 9px;border-radius:99px;border:1px solid var(--line);background:rgba(255,253,249,.72)}
+.title__chips span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--tone);display:block}
+
+.strip{width:206px;margin:22px auto 0;position:relative}
+.strip__bar{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--cool) 0%,#A9B3AF 28%,#D9C9A3 62%,var(--warm) 100%);
+  box-shadow:inset 0 0 0 1px rgba(46,38,26,.06)}
+.strip__labels{display:flex;justify-content:space-between;margin-top:7px;font-size:9px;color:var(--mute);letter-spacing:.02em}
+.strip__mark{position:absolute;top:-5px;left:50%;width:2px;height:16px;border-radius:2px;background:var(--green);transform:translateX(-50%);
+  box-shadow:0 0 0 3px rgba(244,239,228,.9);transition:left .6s var(--ease)}
+
+.title__foot{margin-top:auto;flex:none;width:100%}
+.cta{
+  width:100%;height:55px;border-radius:16px;background:var(--green);color:var(--paper);
+  display:flex;align-items:center;justify-content:center;gap:9px;font-size:15.5px;font-weight:600;letter-spacing:-.01em;
+  box-shadow:0 20px 34px -22px rgba(31,59,47,.85), inset 0 1px 0 rgba(255,255,255,.09);
+  transition:transform .16s var(--ease), background .2s;
+}
+.cta:active{transform:scale(.985);background:var(--green-2)}
+.cta i{font-style:normal;font-size:15px;transition:transform .22s var(--ease)}
+.cta:active i{transform:translateX(3px)}
+.title__note{margin-top:11px;text-align:center;font-size:9.5px;color:var(--mute);letter-spacing:.01em}
+
+/* ============================================================
+   GAME — HUD
+   ============================================================ */
+.game{background:var(--paper)}
+.hud{
+  flex:none;z-index:5;padding:9px 14px 9px;
+  background:rgba(251,248,241,.95);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.hud__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hud__who{display:flex;align-items:center;gap:8px;min-width:0}
+.hud__name{display:flex;flex-direction:column;line-height:1.16;min-width:0}
+.hud__name b{font-size:14px;font-weight:600;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud__name i{font-size:9.5px;font-style:normal;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hud__emo{
+  font-size:9px;font-weight:600;color:var(--warm);white-space:nowrap;
+  border:1px solid rgba(201,113,79,.32);background:rgba(201,113,79,.09);
+  padding:2px 6px;border-radius:99px;opacity:0;transform:translateY(3px);transition:opacity .25s,transform .25s;
+}
+.hud__emo.is-on{opacity:1;transform:none}
+.hud__prog{display:flex;align-items:center;gap:7px;flex:none}
+.hud__prog b{font-size:9.5px;font-weight:600;color:var(--mute);letter-spacing:.04em}
+.dots{display:flex;gap:3px}
+.dots i{width:4px;height:4px;border-radius:50%;background:#D6CCB9;display:block;transition:background .3s,transform .3s}
+.dots i.is-done{background:var(--green-3)}
+.dots i.is-now{background:var(--warm);transform:scale(1.5)}
+
+.hud__bars{display:flex;align-items:center;gap:10px;margin-top:8px}
+.meter{display:flex;align-items:center;gap:5px;flex:1;min-width:0;position:relative}
+.meter+.meter{padding-left:10px;border-left:1px solid var(--line)}
+.meter__label{display:flex;align-items:center;gap:4px;font-size:9px;color:var(--mute);letter-spacing:.01em;flex:none;white-space:nowrap}
+.meter__label::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--green-2);display:block;flex:none}
+.meter--rel .meter__label::before{background:var(--warm)}
+.meter__track{display:block;flex:1;height:6px;min-width:20px;border-radius:99px;background:#E8E0D0;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(46,38,26,.035)}
+.meter__track i{display:block;height:100%;width:100%;border-radius:99px;background:var(--green-2);
+  transition:width .55s var(--ease),background .45s}
+.meter--rel .meter__track i{background:var(--warm)}
+.meter__val{font-size:9.5px;font-weight:600;color:var(--ink-2);min-width:26px;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.meter__delta{
+  position:absolute;right:0;top:-3px;font-size:9.5px;font-weight:700;pointer-events:none;
+  animation:deltaUp 1.15s var(--ease) forwards;white-space:nowrap;
+}
+.meter__delta.plus{color:var(--green-3)}
+.meter__delta.minus{color:var(--warm)}
+@keyframes deltaUp{
+  0%{opacity:0;transform:translateY(4px)}
+  25%{opacity:1;transform:translateY(-2px)}
+  70%{opacity:1;transform:translateY(-4px)}
+  100%{opacity:0;transform:translateY(-13px)}
+}
+
+/* ---------- chat ---------- */
+.chat{
+  flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  padding:10px 14px 12px;display:flex;flex-direction:column;gap:9px;
+  background:
+    radial-gradient(120% 46% at 50% -6%, rgba(201,113,79,.075), transparent 62%),
+    radial-gradient(85% 38% at 100% 18%, rgba(142,155,179,.06), transparent 60%),
+    var(--paper);
+}
+.chat::-webkit-scrollbar{width:0;height:0}
+.msg{display:flex;flex-direction:column;max-width:83%;animation:popIn .34s var(--ease) both;min-width:0}
+.msg--them{align-self:flex-start;align-items:flex-start}
+.msg--me{align-self:flex-end;align-items:flex-end}
+.msg__name{font-size:9.5px;color:var(--mute);margin:0 0 3px 3px}
+.bubble{
+  padding:9px 12px;border-radius:15px;font-size:14px;line-height:1.52;
+  word-break:keep-all;overflow-wrap:anywhere;white-space:pre-wrap;max-width:100%;
+}
+.msg--them .bubble{
+  background:var(--white);border:1px solid var(--line);border-top-left-radius:5px;color:var(--ink);
+  box-shadow:0 1px 1px rgba(60,50,35,.04);
+}
+.msg--me .bubble{
+  background:var(--green);color:#F7F2E6;border-top-right-radius:5px;
+  box-shadow:0 10px 20px -16px rgba(31,59,47,.95);
+}
+.msg--them .bubble.is-warm{border-color:rgba(201,113,79,.34);background:#FFFBF6}
+.msg--them .bubble.is-cold{background:#F8F7F2}
+.msg__meta{font-size:9px;color:#A29A88;margin-top:3px;padding:0 2px;letter-spacing:.01em}
+.msg--me .msg__meta{color:#A9A392}
+
+.sys{display:flex;justify-content:center;padding:2px 0;animation:fadeIn .4s both}
+.sys span{
+  font-size:10.5px;color:#8A8272;background:rgba(237,230,215,.75);
+  padding:4px 11px;border-radius:99px;text-align:center;line-height:1.5;max-width:90%;word-break:keep-all;
+}
+.sys--date{padding:0}
+.sys--date span{background:rgba(237,230,215,.6);font-size:9.5px;letter-spacing:.04em;padding:3px 11px}
+.sys--note span{
+  background:none;font-family:var(--serif);font-size:11.5px;color:#8E8674;
+  padding:2px 6px;line-height:1.7;letter-spacing:.005em;
+}
+
+.typing{
+  display:inline-flex;align-items:center;gap:4px;padding:11px 13px;
+  background:var(--white);border:1px solid var(--line);border-radius:15px;border-top-left-radius:5px;
+}
+.typing i{width:5px;height:5px;border-radius:50%;background:#C0B7A6;display:block;animation:blink 1.15s infinite}
+.typing i:nth-child(2){animation-delay:.16s}
+.typing i:nth-child(3){animation-delay:.32s}
+@keyframes blink{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-2px)}}
+.typing--mini{padding:0;background:none;border:0;gap:3px}
+.typing--mini i{background:var(--mute);width:4px;height:4px}
+
+/* ---------- dock ---------- */
+.dock{
+  flex:none;position:relative;z-index:4;background:var(--card);
+  border-top:1px solid var(--line);padding:9px 12px calc(12px + env(safe-area-inset-bottom));
+  box-shadow:0 -16px 34px -28px rgba(46,38,26,.6);
+}
+.dock__head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;min-height:14px}
+.dock__title{font-size:10.5px;font-weight:600;color:var(--green);letter-spacing:.01em;display:flex;align-items:center;gap:5px}
+.dock__title::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--warm);display:block}
+.dock__hint{font-size:9px;color:var(--mute)}
+.opts{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow-y:auto;overscroll-behavior:contain}
+.opts::-webkit-scrollbar{width:0}
+.opt{
+  position:relative;width:100%;display:flex;flex-direction:column;gap:2px;
+  padding:7px 10px 8px 12px;background:var(--white);border:1px solid var(--line);border-radius:12px;
+  transition:transform .14s var(--ease),border-color .2s,background .2s,box-shadow .2s;
+  animation:popIn .3s var(--ease) both;
+}
+.opt:nth-child(2){animation-delay:.04s}
+.opt:nth-child(3){animation-delay:.08s}
+.opt:nth-child(4){animation-delay:.12s}
+.opt::before{
+  content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--tone);
+  opacity:.85;transition:opacity .2s;
+}
+.opt:active{transform:scale(.992);background:#F8F3E8;border-color:#D9CEB9}
+.opt__tag{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:600;letter-spacing:.02em;color:var(--tone)}
+.opt__tag i{width:4px;height:4px;border-radius:50%;background:var(--tone);display:block}
+.opt__text{font-size:13px;line-height:1.44;color:var(--ink);word-break:keep-all}
+
+.picknote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 11px;border-radius:12px;background:var(--paper);border:1px solid var(--line-2);animation:fadeIn .3s both}
+.picknote__tag{font-size:10px;font-weight:600;color:var(--tone)}
+.picknote__delta{font-size:10px;color:var(--ink-2);margin-left:auto;font-variant-numeric:tabular-nums}
+.picknote__delta b{font-weight:600;color:var(--green-3)}
+.picknote__delta b.dn{color:var(--warm)}
+
+.btn-next{
+  width:100%;height:49px;border-radius:14px;background:var(--green);color:var(--paper);
+  display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;
+  box-shadow:0 16px 28px -20px rgba(31,59,47,.9);transition:transform .16s var(--ease),background .2s;
+  animation:popIn .3s var(--ease) both;
+}
+.btn-next:active{transform:scale(.988);background:var(--green-2)}
+.btn-next span{transition:transform .2s var(--ease)}
+.btn-next:active span{transform:translateX(3px)}
+
+.veil{
+  position:absolute;inset:0;z-index:9;background:var(--green);color:var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:32px;opacity:0;pointer-events:none;transition:opacity .42s var(--ease);
+}
+.veil.is-on{opacity:1;pointer-events:auto}
+.veil__no{font-size:9.5px;letter-spacing:.3em;color:rgba(244,239,228,.55);margin-bottom:14px}
+.veil__t{font-family:var(--serif);font-size:27px;line-height:1.35;font-weight:600;letter-spacing:-.03em;color:#F6F1E4}
+.veil__s{margin-top:11px;font-size:12px;color:rgba(244,239,228,.62);letter-spacing:.01em}
+.veil__line{width:38px;height:1px;background:rgba(244,239,228,.28);margin:20px auto 0}
+.veil__skip{position:absolute;bottom:max(24px,env(safe-area-inset-bottom));font-size:9.5px;color:rgba(244,239,228,.35);letter-spacing:.06em}
+
+/* ============================================================
+   RESULT
+   ============================================================ */
+.result{background:var(--paper);overflow:hidden}
+.result__head{
+  flex:none;display:flex;align-items:center;justify-content:space-between;
+  padding:max(14px,env(safe-area-inset-top)) 18px 10px;border-bottom:1px solid var(--line-2);
+}
+.result__head p{font-size:9.5px;letter-spacing:.2em;color:var(--mute)}
+.result__head b{font-size:10.5px;font-weight:600;color:var(--green);letter-spacing:.02em}
+.result__scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 16px 18px;
+  background:radial-gradient(90% 40% at 100% 0,rgba(201,113,79,.09),transparent 60%)}
+.result__scroll::-webkit-scrollbar{width:0}
+
+.hero{
+  position:relative;background:var(--green);color:var(--paper);border-radius:22px;
+  padding:17px 17px 15px;overflow:hidden;
+  box-shadow:0 26px 50px -34px rgba(31,59,47,.9);
+  animation:popIn .5s var(--ease) both;
+}
+.hero::after{
+  content:"";position:absolute;right:-38px;top:-52px;width:158px;height:158px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,113,79,.34),transparent 66%);
+}
+.hero__eyebrow{font-size:9px;letter-spacing:.22em;color:rgba(244,239,228,.55);position:relative}
+.hero__type{font-family:var(--serif);font-size:31px;line-height:1.22;letter-spacing:-.035em;font-weight:600;margin-top:7px;color:#F8F3E6;position:relative}
+.hero__tag{margin-top:6px;font-size:11.5px;color:rgba(244,239,228,.66);position:relative;letter-spacing:.01em}
+.hero__desc{margin-top:10px;font-size:12px;line-height:1.68;color:rgba(244,239,228,.8);position:relative;word-break:keep-all}
+.hero__temp{margin-top:14px;position:relative}
+.hero__tempbar{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--cool) 0%,#A9B3AF 30%,#D9C9A3 64%,var(--warm) 100%);opacity:.92;position:relative}
+.hero__tempbar i{
+  position:absolute;top:-5px;width:2px;height:16px;border-radius:2px;background:#F8F3E6;
+  box-shadow:0 0 0 3px rgba(31,59,47,.9);transition:left 1s var(--ease);
+}
+.hero__tempfoot{display:flex;align-items:baseline;justify-content:space-between;margin-top:9px}
+.hero__tempfoot span{font-size:9.5px;color:rgba(244,239,228,.55)}
+.hero__tempfoot b{font-size:15px;font-weight:600;color:#F8F3E6;font-variant-numeric:tabular-nums}
+.hero__stats{display:flex;gap:8px;margin-top:14px;position:relative}
+.stat{flex:1;background:rgba(244,239,228,.08);border:1px solid rgba(244,239,228,.1);border-radius:11px;padding:7px 10px}
+.stat span{display:block;font-size:8.5px;letter-spacing:.06em;color:rgba(244,239,228,.55)}
+.stat b{font-size:14px;font-weight:600;color:#F8F3E6;font-variant-numeric:tabular-nums}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 13px;margin-top:11px;
+  box-shadow:0 16px 34px -34px rgba(46,38,26,.6);animation:popIn .5s var(--ease) both}
+.card__head{margin-bottom:11px}
+.card--chart{padding:12px 14px 11px}
+.card__head--row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.card__title{font-size:11.5px;font-weight:600;color:var(--green);letter-spacing:.01em}
+.card__sub{font-size:9px;color:var(--mute);margin-top:3px;letter-spacing:.01em}
+
+.bars{display:flex;flex-direction:column;gap:9px}
+.brow{display:grid;grid-template-columns:78px 1fr 30px;align-items:center;gap:8px}
+.brow__name{font-size:10.5px;color:var(--ink-2);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.brow__name i{width:5px;height:5px;border-radius:50%;background:var(--tone);display:block;flex:none}
+.brow__track{display:block;height:7px;border-radius:99px;background:#EAE3D4;overflow:hidden}
+.brow__fill{display:block;height:100%;border-radius:99px;background:var(--tone);width:0;transition:width .8s var(--ease)}
+.brow__val{font-size:10.5px;font-weight:600;color:var(--ink-2);text-align:right;font-variant-numeric:tabular-nums}
+.brow__val small{font-size:8.5px;color:var(--mute);font-weight:400}
+
+.moment+.moment{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+.moment p{font-size:9px;letter-spacing:.06em;color:var(--mute);margin-bottom:4px}
+.moment blockquote{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.moment cite{display:block;margin-top:5px;font-size:9.5px;font-style:normal;color:var(--warm)}
+
+.legend{display:flex;gap:9px;align-items:center}
+.legend span{display:inline-flex;align-items:center;gap:4px;font-size:8.5px;color:var(--mute);letter-spacing:.01em}
+.legend span::before{content:"";width:7px;height:2px;border-radius:2px;background:var(--c);display:block}
+.chart{display:block;width:100%;height:auto;margin-top:2px;overflow:visible}
+.chart .grid{stroke:#E4DBC9;stroke-width:1;stroke-dasharray:2 4}
+.chart .axis{font-size:8px;fill:#A79F8E;font-family:var(--sans)}
+.chart .lbl{font-size:7px;fill:#B3AA98;font-family:var(--sans)}
+
+.quote{
+  margin-top:12px;background:linear-gradient(180deg,#FFFDF7,#F6F0E2);
+  border:1px solid #E4D9C4;border-radius:18px;padding:16px 15px;
+  text-align:center;position:relative;box-shadow:0 18px 36px -34px rgba(46,38,26,.6);
+}
+.quote__label{font-size:9px;letter-spacing:.22em;color:var(--mute)}
+.quote__line{font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--green);margin-top:9px;letter-spacing:-.02em;word-break:keep-all}
+.quote__foot{font-size:10px;color:var(--mute);margin-top:10px;line-height:1.6;word-break:keep-all}
+
+.result__note{margin:13px 4px 4px;font-size:9.5px;line-height:1.65;color:#9A9282;text-align:center;word-break:keep-all}
+.result__foot{
+  position:relative;flex:none;display:flex;gap:8px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  background:var(--card);border-top:1px solid var(--line);
+}
+.result__foot::before{
+  content:"";position:absolute;left:0;right:0;top:-26px;height:26px;pointer-events:none;
+  background:linear-gradient(to top,rgba(251,248,241,.95),rgba(251,248,241,0));
+}
+.btn-ghost,.btn-solid{
+  flex:1;height:47px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:13px;font-weight:600;transition:transform .15s var(--ease),background .2s;
+}
+.btn-solid{background:var(--green);color:var(--paper);box-shadow:0 16px 26px -20px rgba(31,59,47,.9)}
+.btn-ghost{background:var(--paper);color:var(--green);border:1px solid var(--line);flex:0 0 40%}
+.btn-solid:active,.btn-ghost:active{transform:scale(.985)}
+.btn-ghost:active{background:var(--paper-2)}
+
+.toast{
+  position:absolute;left:50%;bottom:92px;transform:translate(-50%,10px);z-index:20;
+  background:var(--green);color:var(--paper);font-size:11px;padding:8px 14px;border-radius:99px;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap;
+  box-shadow:0 14px 28px -16px rgba(0,0,0,.5);
+}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-height:700px){
+  .title__h{font-size:38px}
+  .mock{margin-bottom:16px}
+  .strip{margin-top:16px}
+  .bubble{font-size:13.5px}
+  .opt__text{font-size:12.5px}
+  .chat{padding:10px 12px 12px;gap:7px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#1F3B2F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="말의 온도">
+<link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ===================== TITLE ===================== -->
+  <section class="screen title is-active" id="scrTitle" aria-label="말의 온도 시작 화면">
+    <div class="title__inner">
+      <div class="brand"><span class="brand__dot"></span><b>온도차 스튜디오</b><span class="brand__sep">·</span><span>게임 03 시안</span></div>
+
+      <div class="title__main">
+        <div class="mock" aria-hidden="true">
+          <div class="mock__bar">
+            <span class="avatar avatar--s" id="mockFace"></span>
+            <b>지훈</b><i>오전 9:12</i>
+          </div>
+          <div class="mock__body">
+            <div class="bubble them">나 이번 주말에 이사하는데…</div>
+            <div class="bubble them">두 시간만 도와줄 수 있어?</div>
+            <div class="bubble me"><span class="typing typing--mini"><i></i><i></i><i></i></span></div>
+          </div>
+        </div>
+
+        <p class="title__kicker">여섯 번의 대화</p>
+        <h1 class="title__h">말의 <em>온도</em></h1>
+        <p class="title__sub">거절이 어려운 부탁, 선 넘는 질문, 늦은 밤 연락.<br>여섯 번의 대화 끝에 <b>내 말의 온도</b>가 보입니다.</p>
+
+        <div class="strip" aria-hidden="true">
+          <div class="strip__bar"></div>
+          <div class="strip__mark"></div>
+          <div class="strip__labels"><span>차갑게</span><span>담백하게</span><span>따뜻하게</span></div>
+        </div>
+
+        <div class="title__chips">
+          <p class="title__chipalb">답장은 이 네 가지 온도 중에서 고르게 돼요</p>
+          <span style="--tone:#C9714F">따뜻한 거절</span>
+          <span style="--tone:#7D8C7A">담백한 거리두기</span>
+          <span style="--tone:#2E5242">단호한 선 긋기</span>
+          <span style="--tone:#8E9BB3">눈치 보며 수락</span>
+        </div>
+      </div>
+
+      <div class="title__foot">
+        <button class="cta" id="btnStart" type="button">대화 시작하기 <i>→</i></button>
+        <p class="title__note">5분 · 6개 장면 · 고른 답장은 저장되지 않아요</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GAME ===================== -->
+  <section class="screen game" id="scrGame" aria-label="대화 장면">
+    <header class="hud">
+      <div class="hud__top">
+        <div class="hud__who">
+          <span class="avatar" id="hudFace"></span>
+          <span class="hud__name"><b id="hudName">서연</b><i id="hudRole">친한 친구</i></span>
+          <span class="hud__emo" id="hudEmo">서운함</span>
+        </div>
+        <div class="hud__prog">
+          <b id="hudProg">1 / 6</b>
+          <span class="dots" id="hudDots" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="hud__bars">
+        <div class="meter meter--hp">
+          <span class="meter__label">내 마음</span>
+          <span class="meter__track"><i id="hpFill"></i></span>
+          <span class="meter__val" id="hpVal">100</span>
+        </div>
+        <div class="meter meter--rel">
+          <span class="meter__label">관계 온도</span>
+          <span class="meter__track"><i id="relFill"></i></span>
+          <span class="meter__val" id="relVal">55°</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="chat" id="chat" aria-live="polite" aria-label="대화 내용"></div>
+    <div class="dock" id="dock"></div>
+
+    <div class="veil" id="veil" aria-hidden="true">
+      <p class="veil__no" id="veilNo">SCENE 01</p>
+      <h2 class="veil__t" id="veilTitle">밤 11시 42분</h2>
+      <p class="veil__s" id="veilSub">친한 친구 · 서연</p>
+      <div class="veil__line"></div>
+      <p class="veil__skip">화면을 탭하면 넘어가요</p>
+    </div>
+  </section>
+
+  <!-- ===================== RESULT ===================== -->
+  <section class="screen result" id="scrResult" aria-label="결과">
+    <div class="result__head">
+      <p>RESULT</p>
+      <b>6개의 장면을 지나왔어요</b>
+    </div>
+    <div class="result__scroll" id="resultScroll"></div>
+    <div class="result__foot">
+      <button class="btn-ghost" id="btnCopy" type="button">결과 복사</button>
+      <button class="btn-solid" id="btnAgain" type="button">다시 해보기</button>
+    </div>
+    <div class="toast" id="toast">복사했어요</div>
+  </section>
+
+</div>
+<script>
+/* ============================================================
+   💬 말의 온도 — 게임 엔진
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var sleep = function(ms){ return new Promise(function(res){ setTimeout(res, ms); }); };
+  var clamp = function(v){ return Math.max(0, Math.min(100, v)); };
+  var pad2 = function(n){ return String(n).length < 2 ? '0' + n : String(n); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); };
+
+  /* ---------- 표정 ---------- */
+  var EMO_LABEL = { calm:'차분함', happy:'웃음', sad:'서운함', annoyed:'불편함', awkward:'난처함' };
+  var EMO_BUBBLE = { calm:'', happy:'is-warm', sad:'is-cold', annoyed:'is-warm', awkward:'' };
+
+  function faceSVG(face, hair, bg){
+    hair = hair || '#332E28';
+    bg = bg || '#EDE6D7';
+    var eyes = {
+      calm:'<g fill="#3A332B"><circle cx="14.9" cy="17.9" r=".95"/><circle cx="21.1" cy="17.9" r=".95"/></g>',
+      happy:'<g fill="none" stroke="#3A332B" stroke-width="1.45" stroke-linecap="round"><path d="M13.6 18.5q1.3-1.7 2.6 0"/><path d="M19.8 18.5q1.3-1.7 2.6 0"/></g>',
+      sad:'<g fill="none" stroke="#3A332B" stroke-width="1.3" stroke-linecap="round"><path d="M13.7 18.1q1.2-.9 2.4-.2"/><path d="M19.9 17.9q1.2-.7 2.4.2"/></g>',
+      annoyed:'<g fill="none" stroke="#3A332B" stroke-width="1.5" stroke-linecap="round"><path d="M13.4 16.9l2.9 1"/><path d="M22.6 16.9l-2.9 1"/></g>',
+      awkward:'<g fill="none" stroke="#3A332B" stroke-width="1.3" stroke-linecap="round"><path d="M13.7 17.5q1.2.9 2.4 0"/><path d="M19.9 17.5q1.2.9 2.4 0"/></g>'
+    }[face] || '';
+    var mouth = {
+      calm:'<path d="M16 21.7q2 1.2 4 0" fill="none" stroke="#8B5F4C" stroke-width="1.35" stroke-linecap="round"/>',
+      happy:'<path d="M15.4 21.3q2.6 3 5.2 0z" fill="#9A5F4C"/>',
+      sad:'<path d="M15.9 22.7q2.1-1.5 4.2 0" fill="none" stroke="#8B5F4C" stroke-width="1.35" stroke-linecap="round"/>',
+      annoyed:'<path d="M15.9 22.2h4.2" fill="none" stroke="#8B5F4C" stroke-width="1.35" stroke-linecap="round"/>',
+      awkward:'<ellipse cx="18" cy="22" rx="1.5" ry="1.9" fill="#9A5F4C"/>'
+    }[face] || '';
+    var blush = (face === 'happy' || face === 'awkward')
+      ? '<g fill="#DFA091" opacity=".38"><circle cx="13.3" cy="20.5" r="1.7"/><circle cx="22.7" cy="20.5" r="1.7"/></g>'
+      : '';
+    return '<svg viewBox="0 0 36 36" aria-hidden="true">' +
+      '<rect width="36" height="36" fill="' + bg + '"/>' +
+      '<path d="M5 36c1.5-4.5 6-6.7 13-6.7s11.5 2.2 13 6.7z" fill="#DCD2C1"/>' +
+      '<circle cx="18" cy="18" r="9.2" fill="#F2DCC7"/>' +
+      '<path d="M18 8.4c-5.2 0-9.4 4.2-9.4 9.4 0 .6.1 1.2.2 1.7 1-4.3 4.5-6.6 9.2-6.6s8.2 2.3 9.2 6.6c.1-.5.2-1.1.2-1.7 0-5.2-4.2-9.4-9.4-9.4z" fill="' + hair + '"/>' +
+      eyes + mouth + blush +
+    '</svg>';
+  }
+
+  /* ---------- 스타일 ---------- */
+  var STYLE = {
+    warm:  { name:'따뜻한 거절',     tone:'#C9714F' },
+    plain: { name:'담백한 거리두기', tone:'#7D8C7A' },
+    firm:  { name:'단호한 선 긋기',  tone:'#2E5242' },
+    yield: { name:'눈치 보며 수락',  tone:'#8E9BB3' }
+  };
+  var ORDER = ['warm','plain','firm','yield'];
+
+  /* ---------- 장면 데이터 ---------- */
+  var EP = [
+    {
+      no:1, title:'밤 11시 42분', sub:'친한 친구 · 서연', time:'오후 11:42', date:'12월 9일 수요일',
+      who:{ name:'서연', role:'친한 친구', hair:'#3B2F29', bg:'#E8E3D6' },
+      prelude:[
+        { t:'오늘 발표 어땠어?' },
+        { me:true, t:'생각보다 잘 봤어 ㅋㅋ 교수님이 웃으셨음' },
+        { t:'역시 너밖에 없다 진짜' }
+      ],
+      intro:'이번 달 네 번째 늦은 밤 연락이다.',
+      msgs:[
+        { t:'자니?' },
+        { t:'잠깐만 통화 안 될까? 진짜 10분만.' },
+        { t:'나 오늘 진짜 힘든 일 있었어…' }
+      ],
+      choices:[
+        { style:'warm', text:'서연아, 나 지금은 잠이 너무 필요해서 못 들어줄 것 같아. 내일 아침에 커피 사 갈게, 그때 다 들려줘.',
+          hp:-4, rel:5, temp:36.4,
+          reply:[{ e:'sad', t:'…알겠어. 미안, 자꾸 이래서.' }, { e:'sad', t:'잘 자 ㅎㅎ' }],
+          after:'다음 날 아침, 서연은 아무 일 없던 것처럼 웃으며 커피를 받았다.' },
+        { style:'plain', text:'오늘은 통화 어려워. 내일 낮에 연락할게.',
+          hp:2, rel:-2, temp:22.0,
+          reply:[{ e:'calm', t:'어… 응. 알겠어. 잘 자.' }],
+          after:'답장은 그게 전부였다. 읽음 표시만 오래 남아 있었다.' },
+        { style:'firm', text:'이 시간엔 전화 안 받아. 다음부터 급한 거 아니면 낮에 연락해 줘.',
+          hp:6, rel:-6, temp:12.0,
+          reply:[{ e:'annoyed', t:'…ㅇㅇ. 갑자기 미안.' }],
+          after:'한참 뒤, 서연이 ‘미안’이라고만 적힌 메시지를 보냈다.' },
+        { style:'yield', text:'어어 자, 통화할까. 잠깐만 기다려 봐.',
+          hp:-12, rel:4, temp:41.0,
+          reply:[{ e:'happy', t:'고마워ㅠㅠ 진짜 너밖에 없다.' }],
+          after:'‘10분만’이라던 통화는 47분 만에 끝났다. 다음 날 알람을 세 개 놓쳤다.' }
+      ]
+    },
+    {
+      no:2, title:'토요일 오전 9시 12분', sub:'같은 과 동기 · 지훈', time:'오전 9:12', date:'12월 12일 토요일',
+      who:{ name:'지훈', role:'같은 과 동기', hair:'#2C2A26', bg:'#E4E7E1' },
+      prelude:[
+        { t:'나 이번 주말에 이사해!' },
+        { me:true, t:'오 축하해 ㅋㅋ 짐 다 쌌어?' },
+        { t:'그게 문제야…' }
+      ],
+      intro:'‘조금만’이 조금이었던 적은 없다.',
+      msgs:[
+        { t:'나 이번 주말에 이사하는데' },
+        { t:'혹시 토요일 두 시간만 도와줄 수 있어? 짐 별로 없어!' },
+        { t:'이삿짐센터 부르면 25만원이래 ㅠㅠ 점심은 내가 살게!' }
+      ],
+      choices:[
+        { style:'warm', text:'토요일엔 선약이 있어서 못 가. 대신 이삿짐센터 싼 곳 알아봐 줄게, 지난번에 쓴 데 있어.',
+          hp:-3, rel:6, temp:36.0,
+          reply:[{ e:'happy', t:'아 그래? 그거 알려주면 진짜 좋지. 고마워~' }],
+          after:'센터 견적을 보내자, 지훈은 ‘이게 더 싸다’며 바로 예약했다.' },
+        { style:'plain', text:'이번 주말은 어려워. 다른 일이면 다음에 말해 줘.',
+          hp:2, rel:-2, temp:24.0,
+          reply:[{ e:'calm', t:'ㅇㅇ 알겠어. 다른 애들한테 물어볼게.' }],
+          after:'그 주말, 지훈은 다섯 명에게 같은 메시지를 보냈다.' },
+        { style:'firm', text:'미안, 못 도와줘. 부탁은 미리 말해 주면 좋겠어.',
+          hp:5, rel:-7, temp:11.0,
+          reply:[{ e:'annoyed', t:'…그래. 바쁜데 미안.' }],
+          after:'지훈은 그 말을 ‘거절’이 아니라 ‘퇴짜’로 들었다. 한동안 조별과제에서 말수가 줄었다.' },
+        { style:'yield', text:'그래, 두 시간이면 되지? 몇 시에 가면 돼?',
+          hp:-13, rel:3, temp:41.0,
+          reply:[{ e:'happy', t:'진짜? 너 최고다!! 아홉 시까지 와 줄 수 있어?' }],
+          after:'그날 ‘두 시간’은 여섯 시간이 됐다. 저녁에 지훈이 보낸 건 ‘고마워’ 세 글자였다.' }
+      ]
+    },
+    {
+      no:3, title:'일요일 오후 1시 20분', sub:'가족 모임 · 이모', time:'오후 1:20', date:'12월 13일 일요일',
+      who:{ name:'이모', role:'가족 모임', hair:'#4A3B33', bg:'#EDE3D8' },
+      prelude:[
+        { t:'지민이 왔니~ 얼굴 좀 보자' },
+        { me:true, t:'이모 안녕하세요! 오랜만이에요' },
+        { t:'우리 지민이 또 예뻐졌네~' }
+      ],
+      intro:'숟가락이 멈췄다. 다들 이 대답을 기다린다.',
+      msgs:[
+        { t:'지민이 요즘 뭐 하니? 취업은 언제 할 거야?' },
+        { t:'그리고 남자친구는? 우리 지민이 이쁜데 왜 아직 없어~' },
+        { t:'엄마가 늘 걱정하더라' }
+      ],
+      choices:[
+        { style:'warm', text:'이모, 그건 제가 제일 고민하는 거라서 오늘은 그냥 맛있는 거 먹으러 왔어요.',
+          hp:-3, rel:5, temp:36.2,
+          reply:[{ e:'awkward', t:'아이고, 이모가 또 실수했네. 그래그래, 많이 먹어.' }],
+          after:'이모가 내 접시에 전을 하나 더 올려 주었다. 더는 아무것도 묻지 않았다.' },
+        { style:'plain', text:'천천히 준비 중이에요. 잘 되면 제일 먼저 알려드릴게요.',
+          hp:2, rel:1, temp:24.2,
+          reply:[{ e:'calm', t:'그래, 기다릴게. 우리 지민이 잘할 거야.' }],
+          after:'‘제일 먼저’라는 말에, 이모는 고개를 두 번 끄덕였다.' },
+        { style:'firm', text:'이모, 그건 제가 정할 문제예요. 물어보시는 게 좀 불편해요.',
+          hp:4, rel:-8, temp:10.5,
+          reply:[{ e:'annoyed', t:'…아이구. 요즘 애들은 참. 알았다, 안 물을게.' }],
+          after:'식탁이 잠깐 조용해졌다. 엄마가 물컵을 든 채로 나를 봤다.' },
+        { style:'yield', text:'아직이요 하하… 취업은 내년에 준비하려고요.',
+          hp:-11, rel:2, temp:40.5,
+          reply:[{ e:'happy', t:'내년? 벌써 늦었는데~ 빨리 준비해야지!' }],
+          after:'그날 오후 내내, 나는 ‘내년 계획’을 세 번 더 설명했다. 아무도 듣고 있지 않았다.' }
+      ]
+    },
+    {
+      no:4, title:'화요일 밤 10시 58분', sub:'조별과제 팀원 · 수아', time:'오후 10:58', date:'12월 15일 화요일',
+      who:{ name:'수아', role:'조별과제 팀원', hair:'#5A4331', bg:'#E6E2D8' },
+      prelude:[
+        { t:'우리 발표 순서 3번이래' },
+        { me:true, t:'오 다행이다, 첫 순서 아니네' },
+        { t:'그치ㅠㅠ 근데…' }
+      ],
+      intro:'발표는 이틀 뒤. 수아의 ‘다음엔’은 이번 학기 세 번째다.',
+      msgs:[
+        { t:'진짜 미안한데ㅠㅠ 나 이번 주 알바가 갑자기 늘었어' },
+        { t:'내 파트 PPT만 대신 만들어 줄 수 있어? 다음엔 내가 두 배로 할게!!' },
+        { t:'근무표 보면 진짜 5일 연속이야ㅠㅠ' }
+      ],
+      choices:[
+        { style:'warm', text:'대신 만드는 건 어려워. 대신에 네 파트 목차랑 순서는 같이 잡아 줄게.',
+          hp:-5, rel:4, temp:35.0,
+          reply:[{ e:'calm', t:'아… 그 정도만이라도 진짜 고마워ㅠㅠ 그럼 지금 잠깐만 통화 가능?' }],
+          after:'통화는 20분. 목차를 잡아 주고 나니, 내 파트는 밤 2시에 시작됐다.' },
+        { style:'plain', text:'대신 만드는 건 어려워. 네 파트는 네가 해야 발표도 자연스러워.',
+          hp:3, rel:-1, temp:23.0,
+          reply:[{ e:'sad', t:'하… 알겠어. 어떻게든 해 볼게.' }],
+          after:'발표 전날, 수아의 슬라이드는 여전히 비어 있었다. 하지만 그건 수아의 몫이었다.' },
+        { style:'firm', text:'이번이 세 번째야. 이번엔 내가 안 해. 교수님께 말할 거면 나도 같이 말할게.',
+          hp:6, rel:-6, temp:9.5,
+          reply:[{ e:'annoyed', t:'야, 그건 좀 아니지 않아… 알겠어, 내가 할게.' }],
+          after:'수아는 그날 밤 슬라이드 12장을 만들었다. 발표는 무사히 끝났다.' },
+        { style:'yield', text:'…알겠어. PPT는 내가 만들게. 대본은 네가 준비해.',
+          hp:-14, rel:2, temp:42.0,
+          reply:[{ e:'happy', t:'진짜 미안!! 진짜 다음엔 내가 두 배로 할게ㅠㅠ' }],
+          after:'발표 당일, 수아는 대본도 준비하지 못했다. 내가 만든 슬라이드를 읽으며 웃었다.' }
+      ]
+    },
+    {
+      no:5, title:'목요일 저녁 7시 40분', sub:'오랜 친구 · 하준', time:'오후 7:40', date:'12월 17일 목요일',
+      who:{ name:'하준', role:'오랜 친구', hair:'#2F2B27', bg:'#E3E5E0' },
+      prelude:[
+        { t:'뭐 해?' },
+        { me:true, t:'그냥 기숙사에 있어. 왜?' },
+        { t:'급한데…' }
+      ],
+      intro:'세 번 전에도 ‘금요일’이라고 했다.',
+      msgs:[
+        { t:'나 급한데 3만원만 빌려줄 수 있어?' },
+        { t:'금요일에 무조건 갚을게 진짜' },
+        { t:'이번 달 카드값이랑 겹쳐서, 이것만 넘기면 돼 ㅠ' }
+      ],
+      choices:[
+        { style:'warm', text:'이번엔 어려워. 나도 이번 달 빠듯하거든. 다음엔 미리 말해 주면 같이 방법 찾아보자.',
+          hp:-3, rel:4, temp:36.0,
+          reply:[{ e:'sad', t:'아.. 그래. 미안. 다른 데 알아볼게.' }],
+          after:'하준은 다음 날, 아무 일도 없던 것처럼 웃으며 점심을 먹자고 했다.' },
+        { style:'plain', text:'돈은 안 빌려줄 거야. 이번에도 그렇게 말할 것 같아서.',
+          hp:2, rel:-3, temp:22.0,
+          reply:[{ e:'sad', t:'…알겠어. 그렇게 말할 줄 알았어.' }],
+          after:'그 말은 사실이었고, 그래서 더 오래 남았다.' },
+        { style:'firm', text:'지난번 3만원도 아직 안 갚았어. 갚고 나서 얘기하자.',
+          hp:7, rel:-5, temp:8.5,
+          reply:[{ e:'annoyed', t:'야, 3만원 가지고… 알겠어 알겠어.' }],
+          after:'이틀 뒤, 계좌에 3만원이 들어왔다. 메시지는 없었다.' },
+        { style:'yield', text:'응, 계좌 불러 줘. 금요일엔 꼭 갚아 줘.',
+          hp:-12, rel:2, temp:41.5,
+          reply:[{ e:'happy', t:'고마워!! 진짜 금요일에 무조건 갚을게' }],
+          after:'금요일, 하준은 아무 말도 하지 않았다. 토요일에도.' }
+      ]
+    },
+    {
+      no:6, title:'금요일 밤 9시 58분', sub:'단톡방 · 친구 5명', time:'오후 9:58', date:'12월 18일 금요일',
+      who:{ name:'태오', role:'단톡방 · 친구 5명', hair:'#33302A', bg:'#E9E3D4' },
+      prelude:[
+        { t:'다들 과제 다 냈어?' },
+        { name:'민지', t:'난 어제 냈어' },
+        { t:'우와 민지 갓생이네' }
+      ],
+      intro:'알림이 열두 개 쌓였다. 방에는 다섯 명이 있다.',
+      msgs:[
+        { t:'너 또 과제 늦게 냈대매 ㅋㅋㅋ' },
+        { t:'진짜 대학생 맞냐 ㅋㅋㅋㅋ' },
+        { name:'민지', t:'ㅋㅋㅋㅋㅋ' }
+      ],
+      choices:[
+        { style:'warm', text:'태오야, 이 얘기 여기서 웃고 넘기면 나는 좀 상처야. 나중에 따로 말할게.',
+          hp:-5, rel:5, temp:36.5,
+          reply:[{ e:'awkward', t:'어… 미안 미안. 그런 뜻은 아니었는데.' }],
+          after:'단톡방은 금방 다른 얘기로 넘어갔다. 태오는 다음 날 아침 ‘어제 미안’이라고 보냈다.' },
+        { style:'plain', text:'ㅇㅇ 늦게 냈어. 다음부턴 안 그럴게.',
+          hp:1, rel:-2, temp:23.5,
+          reply:[{ e:'calm', t:'어? ㅋㅋ 알겠어' }],
+          after:'아무도 더는 얘기하지 않았다. 그런데 방을 나가지는 못했다.' },
+        { style:'firm', text:'사람들 앞에서 그렇게 말하는 건 좀 그렇다. 나 웃긴 거 아니야.',
+          hp:5, rel:-6, temp:9.0,
+          reply:[{ e:'annoyed', t:'야 농담인데… 예민하네.' }, { e:'annoyed', name:'민지', t:'ㅋㅋㅋㅋ' }],
+          after:'방이 싸해졌다. 대신, 다음 주부터 그런 말은 올라오지 않았다.' },
+        { style:'yield', text:'ㅋㅋㅋㅋ 아 진짜 창피해 죽겠네',
+          hp:-13, rel:3, temp:40.0,
+          reply:[{ e:'happy', t:'ㅋㅋㅋㅋㅋㅋ' }],
+          after:'알림은 열두 개에서 스물세 개가 됐다. 나는 그 밤에 답장을 세 번 고쳐 썼다.' }
+      ]
+    }
+  ];
+
+  /* ---------- 유형 카드 ---------- */
+  var TYPES = {
+    warm: {
+      name:'다정한 방패형', tag:'부드럽게, 그러나 지킬 건 지킨다',
+      desc:'거절도 다정하게, 대신 내 몫은 조용히 지켜낸다. 다정함이 약해서가 아니라, 다정한 방식으로 선을 긋기 때문이다.',
+      line:'다정하게 말해도, 거절은 거절이야.'
+    },
+    plain: {
+      name:'담백한 온도 조절자', tag:'필요한 만큼만, 정확하게',
+      desc:'감정을 과하게 싣지 않고 필요한 말만 한다. 미안해하지 않으면서도 무례하지 않은, 가장 적은 온도로 가장 정확하게.',
+      line:'필요한 말만, 필요한 만큼.'
+    },
+    firm: {
+      name:'단호한 평화주의자', tag:'그 자리에서, 짧게',
+      desc:'돌려 말하지 않는다. 싸우고 싶어서가 아니라, 나중에 더 크게 다치지 않으려고 그 자리에서 선을 긋는다.',
+      line:'그 자리에서 말하는 게, 나중에 덜 아파.'
+    },
+    yield: {
+      name:'눈치 피로형', tag:'관계는 뜨겁고, 나는 식어 간다',
+      desc:'상대의 기분을 먼저 읽느라 내 온도는 늘 한 칸 낮다. 관계는 따뜻한데, 정작 내 마음은 식어 간다.',
+      line:'오늘은, 내 기분을 먼저 물어보기.'
+    },
+    mixed: {
+      name:'균형 잡힌 경계선', tag:'날마다 온도를 바꾸는 사람',
+      desc:'어떤 날은 다정하게, 어떤 날은 단호하게. 한 가지 온도로만 말하지 않는다는 건, 그때그때 나와 상대를 함께 살피고 있다는 뜻이다.',
+      line:'오늘은, 어느 온도가 필요할까.'
+    }
+  };
+
+  /* ---------- 상태 ---------- */
+  var S = { i:0, hp:100, rel:55, picks:[], busy:false, cur:null, emoTimer:0 };
+
+  var scrTitle = $('#scrTitle'), scrGame = $('#scrGame'), scrResult = $('#scrResult');
+  var chat = $('#chat'), dock = $('#dock'), veil = $('#veil');
+  var hpFill = $('#hpFill'), hpVal = $('#hpVal'), relFill = $('#relFill'), relVal = $('#relVal');
+  var hudFace = $('#hudFace'), hudName = $('#hudName'), hudRole = $('#hudRole'), hudEmo = $('#hudEmo');
+  var hudProg = $('#hudProg'), hudDots = $('#hudDots');
+  var veilNo = $('#veilNo'), veilTitle = $('#veilTitle'), veilSub = $('#veilSub');
+  var resultScroll = $('#resultScroll'), toast = $('#toast');
+
+  /* ---------- HUD ---------- */
+  function initDots(){
+    var h = '';
+    for (var k = 0; k < EP.length; k++) h += '<i></i>';
+    hudDots.innerHTML = h;
+  }
+  function updateProg(){
+    hudProg.textContent = (S.i + 1) + ' / ' + EP.length;
+    var ds = hudDots.children;
+    for (var k = 0; k < ds.length; k++){
+      ds[k].className = k < S.i ? 'is-done' : (k === S.i ? 'is-now' : '');
+    }
+  }
+  function setFace(face){
+    var ep = S.cur || EP[0];
+    hudFace.innerHTML = faceSVG(face, ep.who.hair, ep.who.bg);
+  }
+  function flashEmo(face){
+    var label = EMO_LABEL[face];
+    if (!label) return;
+    window.clearTimeout(S.emoTimer);
+    hudEmo.textContent = label;
+    hudEmo.classList.add('is-on');
+    S.emoTimer = window.setTimeout(function(){ hudEmo.classList.remove('is-on'); }, 2100);
+  }
+  function renderMeters(){
+    hpFill.style.width = S.hp + '%';
+    hpFill.style.background = S.hp < 35 ? '#C9714F' : '#2E5242';
+    hpVal.textContent = Math.round(S.hp);
+    relFill.style.width = S.rel + '%';
+    relVal.textContent = Math.round(S.rel) + '°';
+  }
+  function floatDelta(meter, v){
+    if (!v) return;
+    var sp = document.createElement('span');
+    sp.className = 'meter__delta ' + (v > 0 ? 'plus' : 'minus');
+    sp.textContent = (v > 0 ? '+' : '-') + Math.abs(v);
+    meter.appendChild(sp);
+    window.setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 1200);
+  }
+  function applyStats(c){
+    S.hp = clamp(S.hp + c.hp);
+    S.rel = clamp(S.rel + c.rel);
+    renderMeters();
+    floatDelta($('.meter--hp'), c.hp);
+    floatDelta($('.meter--rel'), c.rel);
+  }
+
+  /* ---------- 말풍선 ---------- */
+  function tickScroll(){
+    requestAnimationFrame(function(){ chat.scrollTop = chat.scrollHeight + 400; });
+  }
+  function append(node){ chat.appendChild(node); tickScroll(); }
+
+  function addThem(msg){
+    var wrap = document.createElement('div');
+    wrap.className = 'msg msg--them';
+    var html = '';
+    if (msg.name) html += '<span class="msg__name">' + esc(msg.name) + '</span>';
+    var tint = msg.e ? (EMO_BUBBLE[msg.e] || '') : '';
+    html += '<div class="bubble ' + tint + '">' + esc(msg.t) + '</div>';
+    html += '<span class="msg__meta">' + esc((S.cur && S.cur.time) || '') + '</span>';
+    wrap.innerHTML = html;
+    append(wrap);
+  }
+  function addMine(text){
+    var wrap = document.createElement('div');
+    wrap.className = 'msg msg--me';
+    wrap.innerHTML = '<div class="bubble">' + esc(text) + '</div><span class="msg__meta">' + esc((S.cur && S.cur.time) || '') + ' · 읽음</span>';
+    append(wrap);
+  }
+  function addDate(text){
+    var wrap = document.createElement('div');
+    wrap.className = 'sys sys--date';
+    wrap.innerHTML = '<span>' + esc(text) + '</span>';
+    append(wrap);
+  }
+  function addSys(text, note){
+    var wrap = document.createElement('div');
+    wrap.className = 'sys' + (note ? ' sys--note' : '');
+    wrap.innerHTML = '<span>' + esc(text) + '</span>';
+    append(wrap);
+  }
+  async function sayMsg(msg){
+    if (msg.me){
+      await sleep(420);
+      addMine(msg.t);
+      await sleep(520);
+      return;
+    }
+    await themSay(msg);
+  }
+  async function themSay(msg){
+    var ty = document.createElement('div');
+    ty.className = 'msg msg--them';
+    ty.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+    append(ty);
+    var wait = Math.min(1250, 520 + String(msg.t).length * 15);
+    await sleep(wait);
+    if (ty.parentNode) ty.parentNode.removeChild(ty);
+    if (msg.e){ setFace(msg.e); }
+    addThem(msg);
+    await sleep(340);
+  }
+
+  /* ---------- 장면 ---------- */
+  function showVeil(ep){
+    return new Promise(function(resolve){
+      veilNo.textContent = 'SCENE ' + pad2(ep.no);
+      veilTitle.textContent = ep.title;
+      veilSub.textContent = ep.sub;
+      veil.classList.add('is-on');
+      var done = false;
+      function finish(){
+        if (done) return;
+        done = true;
+        veil.classList.remove('is-on');
+        veil.removeEventListener('click', finish);
+        setTimeout(resolve, 400);
+      }
+      veil.addEventListener('click', finish);
+      setTimeout(finish, 1150);
+    });
+  }
+
+  function showChoices(){
+    var ep = S.cur;
+    var head = '<div class="dock__head"><span class="dock__title">뭐라고 답할까?</span><span class="dock__hint">말의 온도를 고르세요</span></div>';
+    var opts = '<div class="opts">';
+    for (var k = 0; k < ep.choices.length; k++){
+      var c = ep.choices[k];
+      opts += '<button type="button" class="opt" data-style="' + c.style + '" data-idx="' + k + '" style="--tone:' + STYLE[c.style].tone + '">' +
+        '<span class="opt__tag"><i></i>' + STYLE[c.style].name + '</span>' +
+        '<span class="opt__text">' + esc(c.text) + '</span></button>';
+    }
+    opts += '</div>';
+    dock.innerHTML = head + opts;
+    tickScroll();
+    var btns = dock.querySelectorAll('.opt');
+    for (var b = 0; b < btns.length; b++){
+      btns[b].addEventListener('click', function(){ choose(parseInt(this.getAttribute('data-idx'), 10)); });
+    }
+  }
+
+  function deltaText(v){ return (v > 0 ? '+' : (v < 0 ? '-' : '±')) + Math.abs(v); }
+
+  async function choose(idx){
+    if (S.busy) return;
+    S.busy = true;
+    var ep = S.cur, c = ep.choices[idx];
+    S.picks.push({ ep:S.i, style:c.style, text:c.text, hp:c.hp, rel:c.rel, temp:c.temp });
+
+    dock.innerHTML = '<div class="picknote" style="--tone:' + STYLE[c.style].tone + '">' +
+      '<span class="picknote__tag">' + STYLE[c.style].name + '</span>' +
+      '<span class="picknote__delta">마음 <b class="' + (c.hp < 0 ? 'dn' : '') + '">' + deltaText(c.hp) + '</b> · 관계 <b class="' + (c.rel < 0 ? 'dn' : '') + '">' + deltaText(c.rel) + '</b></span></div>';
+
+    addMine(c.text);
+    await sleep(300);
+    applyStats(c);
+    await sleep(560);
+
+    for (var k = 0; k < c.reply.length; k++){
+      var r = c.reply[k];
+      if (r.e){ flashEmo(r.e); }
+      await themSay(r);
+    }
+    if (c.after){
+      await sleep(240);
+      addSys(c.after, true);
+      await sleep(400);
+    }
+    tickScroll();
+
+    S.busy = false;
+    var last = S.i === EP.length - 1;
+    dock.innerHTML = '<button type="button" class="btn-next" id="btnNext">' + (last ? '결과 보기' : '다음 장면') + ' <span>→</span></button>';
+    tickScroll();
+    $('#btnNext').addEventListener('click', function(){
+      if (last) showResult();
+      else { S.i++; runEpisode(); }
+    });
+  }
+
+  async function runEpisode(){
+    var ep = EP[S.i];
+    S.cur = ep;
+    hudName.textContent = ep.who.name;
+    hudRole.textContent = ep.who.role;
+    hudEmo.classList.remove('is-on');
+    setFace('calm');
+    updateProg();
+    chat.innerHTML = '';
+    dock.innerHTML = '';
+    S.busy = true;
+    await showVeil(ep);
+    if (ep.date) addDate(ep.date);
+    if (ep.prelude){ for (var q = 0; q < ep.prelude.length; q++){ await sayMsg(ep.prelude[q]); } }
+    addSys(ep.intro, true);
+    await sleep(430);
+    for (var k = 0; k < ep.msgs.length; k++){ await themSay(ep.msgs[k]); }
+    await sleep(180);
+    tickScroll();
+    await sleep(120);
+    S.busy = false;
+    showChoices();
+  }
+
+  /* ---------- 결과 ---------- */
+  function computeResult(){
+    var counts = { warm:0, plain:0, firm:0, yield:0 };
+    for (var k = 0; k < S.picks.length; k++) counts[S.picks[k].style]++;
+    var dom = ORDER[0];
+    for (var o = 0; o < ORDER.length; o++){ if (counts[ORDER[o]] > counts[dom]) dom = ORDER[o]; }
+    var second = ORDER.filter(function(k2){ return k2 !== dom; }).sort(function(a, b){ return counts[b] - counts[a]; })[0];
+    if (counts[second] === counts[dom]) dom = 'mixed';
+    var sum = 0;
+    for (var p = 0; p < S.picks.length; p++) sum += S.picks[p].temp;
+    var avg = S.picks.length ? sum / S.picks.length : 0;
+    var byHp = S.picks.slice().sort(function(a, b){ return b.hp - a.hp; });
+    return {
+      counts:counts, dom:dom, second:second, avg:avg,
+      best:byHp[0], worst:byHp[byHp.length - 1], total:S.picks.length
+    };
+  }
+
+  function renderResult(){
+    var r = computeResult();
+    var t = TYPES[r.dom];
+    var mark = Math.max(2, Math.min(98, (r.avg / 45) * 100));
+    var mix = ORDER.filter(function(k){ return r.counts[k] > 0; })
+      .sort(function(a, b){ return r.counts[b] - r.counts[a]; })
+      .map(function(k){ return STYLE[k].name + ' ' + r.counts[k]; }).join(' · ');
+
+    var bars = '';
+    for (var k = 0; k < ORDER.length; k++){
+      var key = ORDER[k], n = r.counts[key];
+      bars += '<div class="brow" style="--tone:' + STYLE[key].tone + '">' +
+        '<span class="brow__name"><i></i>' + STYLE[key].name + '</span>' +
+        '<span class="brow__track"><i class="brow__fill" data-n="' + n + '"></i></span>' +
+        '<span class="brow__val">' + n + '<small>회</small></span></div>';
+    }
+
+    function chartSVG(){
+      var hpS = [100], relS = [55];
+      for (var i = 0; i < S.picks.length; i++){
+        hpS.push(clamp(hpS[hpS.length - 1] + S.picks[i].hp));
+        relS.push(clamp(relS[relS.length - 1] + S.picks[i].rel));
+      }
+      var W = 300, H = 66, PL = 6, PR = 6, PT = 7, PB = 14;
+      var n = hpS.length;
+      function X(i){ return PL + (W - PL - PR) * i / (n - 1); }
+      function Y(v){ return PT + (H - PT - PB) * (1 - v / 100); }
+      function line(arr){
+        var d = '';
+        for (var i = 0; i < arr.length; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(arr[i]).toFixed(1) + ' ';
+        return d;
+      }
+      function area(arr){
+        return line(arr) + 'L' + X(n - 1).toFixed(1) + ' ' + (H - PB) + ' L' + X(0).toFixed(1) + ' ' + (H - PB) + ' Z';
+      }
+      function dots(arr, color){
+        var out = '';
+        for (var i = 0; i < arr.length; i++){
+          out += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(arr[i]).toFixed(1) + '" r="2.1" fill="#FBF8F1" stroke="' + color + '" stroke-width="1.6"/>';
+        }
+        return out;
+      }
+      var grid = '', labels = '';
+      [25, 50, 75].forEach(function(v){
+        grid += '<line class="grid" x1="' + PL + '" y1="' + Y(v).toFixed(1) + '" x2="' + (W - PR) + '" y2="' + Y(v).toFixed(1) + '"/>';
+      });
+      for (var i = 0; i < n; i++){
+        labels += '<text class="lbl" x="' + X(i).toFixed(1) + '" y="' + (H - 3) + '" text-anchor="middle">' + i + '</text>';
+      }
+      return '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="장면별 마음 에너지와 관계 온도 변화">' +
+        '<defs><linearGradient id="gRel" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#C9714F" stop-opacity=".16"/><stop offset="1" stop-color="#C9714F" stop-opacity="0"/>' +
+        '</linearGradient></defs>' +
+        grid +
+        '<path d="' + area(relS) + '" fill="url(#gRel)"/>' +
+        '<path d="' + line(relS) + '" fill="none" stroke="#C9714F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>' +
+        '<path d="' + line(hpS) + '" fill="none" stroke="#2E5242" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>' +
+        dots(relS, '#C9714F') + dots(hpS, '#2E5242') + labels +
+      '</svg>';
+    }
+
+    function moment(label, pick, cls){
+      if (!pick) return '';
+      var ep = EP[pick.ep];
+      return '<div class="moment"><p>' + label + '</p><blockquote>“' + esc(pick.text) + '”</blockquote>' +
+        '<cite>' + ep.no + ' · ' + ep.title + ' · ' + ep.who.name + '</cite></div>';
+    }
+
+    resultScroll.innerHTML =
+      '<div class="hero">' +
+        '<p class="hero__eyebrow">당신의 대화 유형</p>' +
+        '<h2 class="hero__type">' + t.name + '</h2>' +
+        '<p class="hero__tag">' + t.tag + '</p>' +
+        '<p class="hero__desc">' + t.desc + '</p>' +
+        '<div class="hero__temp">' +
+          '<div class="hero__tempbar"><i style="left:' + mark.toFixed(1) + '%"></i></div>' +
+          '<div class="hero__tempfoot"><span>이번 여섯 번의 대화, 평균 온도</span><b>' + r.avg.toFixed(1) + '℃</b></div>' +
+        '</div>' +
+        '<div class="hero__stats">' +
+          '<div class="stat"><span>남은 마음 에너지</span><b>' + Math.round(S.hp) + '</b></div>' +
+          '<div class="stat"><span>관계 온도</span><b>' + Math.round(S.rel) + '°</b></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="card__head"><p class="card__title">여섯 번의 선택</p><p class="card__sub">' + esc(mix) + '</p></div>' +
+        '<div class="bars">' + bars + '</div>' +
+      '</div>' +
+      '<div class="card card--chart">' +
+        '<div class="card__head card__head--row"><p class="card__title">장면마다 달라진 온도</p>' +
+          '<div class="legend"><span style="--c:#2E5242">마음 에너지</span><span style="--c:#C9714F">관계 온도</span></div></div>' +
+        chartSVG() +
+      '</div>' +
+      '<div class="quote">' +
+        '<p class="quote__label">오늘의 말 한마디</p>' +
+        '<p class="quote__line">“' + t.line + '”</p>' +
+        '<p class="quote__foot">말의 온도는 타고나는 게 아니라, 한 번씩 연습되는 거니까.</p>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="card__head"><p class="card__title">기억에 남는 두 순간</p></div>' +
+        moment('마음이 가장 편했던 장면', r.best) +
+        moment('마음이 가장 닳았던 장면', r.worst) +
+      '</div>' +
+      '<p class="result__note">이 결과는 게임 속 여섯 번의 선택으로 만든 거예요.<br>나를 진단하는 검사는 아니에요.</p>';
+
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        var fills = resultScroll.querySelectorAll('.brow__fill');
+        for (var f = 0; f < fills.length; f++){
+          var n2 = parseInt(fills[f].getAttribute('data-n'), 10) || 0;
+          fills[f].style.width = Math.max(n2 > 0 ? 6 : 0, (n2 / EP.length) * 100) + '%';
+        }
+      });
+    });
+
+    return r;
+  }
+
+  function copyText(){
+    var r = computeResult();
+    var t = TYPES[r.dom];
+    var lines = [
+      '[말의 온도] 나의 대화 유형 — ' + t.name,
+      '평균 대화 온도 ' + r.avg.toFixed(1) + '℃ · 마음 에너지 ' + Math.round(S.hp) + ' · 관계 온도 ' + Math.round(S.rel) + '°',
+      '따뜻한 거절 ' + r.counts.warm + ' · 담백한 거리두기 ' + r.counts.plain + ' · 단호한 선 긋기 ' + r.counts.firm + ' · 눈치 보며 수락 ' + r.counts.yield,
+      '오늘의 말 한마디: “' + t.line + '”',
+      '(게임 속 선택으로 만든 결과예요. 진단이 아니에요.)',
+      '— 온도차 스튜디오, 말의 온도'
+    ].join('\n');
+
+    function ok(){ showToast('복사했어요'); }
+    function fail(){ showToast('길게 눌러 복사해 주세요'); }
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(lines).then(ok, function(){
+          if (legacyCopy(lines)) ok(); else fail();
+        });
+        return;
+      }
+    } catch (e) { /* clipboard 미지원 */ }
+    if (legacyCopy(lines)) ok(); else fail();
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var done = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return done;
+    } catch (e) { return false; }
+  }
+  var toastTimer = 0;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('is-on');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ toast.classList.remove('is-on'); }, 1700);
+  }
+
+  function showResult(){
+    renderResult();
+    scrGame.classList.remove('is-active');
+    scrResult.classList.add('is-active', 'is-in');
+    resultScroll.scrollTop = 0;
+  }
+
+  /* ---------- 시작 ---------- */
+  function startGame(){
+    S.i = 0; S.hp = 100; S.rel = 55; S.picks = []; S.busy = false; S.cur = EP[0];
+    renderMeters();
+    scrResult.classList.remove('is-active', 'is-in');
+    scrTitle.classList.remove('is-active');
+    scrGame.classList.add('is-active', 'is-in');
+    runEpisode();
+  }
+
+  /* ---------- 초기화 ---------- */
+  $('#mockFace').innerHTML = faceSVG('calm', '#2C2A26', '#E4E7E1');
+  initDots();
+  renderMeters();
+  S.cur = EP[0];
+  setFace('calm');
+  updateProg();
+  $('#btnStart').addEventListener('click', startGame);
+  $('#btnAgain').addEventListener('click', startGame);
+  $('#btnCopy').addEventListener('click', copyText);
+})();
+</script>
+
+<script>
+/* PWA — 홈 화면에 설치해서 앱처럼 열기 */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { /* 미지원·차단 시 조용히 넘어감 */ });
+  });
+})();
+</script>
+</body>
+</html>

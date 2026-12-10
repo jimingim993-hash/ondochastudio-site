@@ -1,0 +1,42 @@
+{
+  "name": "말의 온도 — 온도차 스튜디오",
+  "short_name": "말의 온도",
+  "description": "거절이 어려운 부탁, 선 넘는 질문, 늦은 밤 연락. 여섯 번의 대화에서 내가 건넬 말의 온도를 고르는 5분 대화 시뮬레이션.",
+  "id": "./",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "categories": [
+    "games",
+    "lifestyle"
+  ],
+  "background_color": "#1F3B2F",
+  "theme_color": "#1F3B2F",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

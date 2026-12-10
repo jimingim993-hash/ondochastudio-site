@@ -1,0 +1,42 @@
+{
+  "name": "마음의 온실 — 온도차 스튜디오",
+  "short_name": "마음의 온실",
+  "description": "지친 하루 끝, 내 마음에 이름을 붙이고 작은 돌봄을 건네면 온실 속 식물이 자라는 차분한 키우기 게임.",
+  "id": "./",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "categories": [
+    "games",
+    "lifestyle"
+  ],
+  "background_color": "#F4EFE4",
+  "theme_color": "#F4EFE4",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

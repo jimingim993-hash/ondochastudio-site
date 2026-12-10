@@ -1,0 +1,2470 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🕯️ 밤 11시의 감정 세탁소 — 온도차 스튜디오</title>
+<meta name="description" content="늦은 밤 문을 여는 작은 감정 세탁소. 오늘 하루 묻은 마음을 씻어 드리는 5분 힐링 단편 게임. 온도차 스튜디오.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3B2F'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23F4EFE4' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23C9714F'/%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   🕯️ 밤 11시의 감정 세탁소 — 온도차 스튜디오 (시안 v1)
+   단일 파일 · 외부 요청 0건 · 모든 기록은 브라우저 안에서만.
+   ============================================================ */
+:root{
+  --paper:#F4EFE4;
+  --paper-2:#EDE6D7;
+  --card:#FBF8F1;
+  --white:#FFFDF9;
+  --ink:#2A2A25;
+  --ink-2:#5B574D;
+  --mute:#8C8577;
+  --line:#E2DACA;
+  --line-2:#EDE6D6;
+  --green:#1F3B2F;
+  --green-2:#2E5242;
+  --night:#0E1A15;
+  --night-2:#16281F;
+  --night-3:#1E352B;
+  --cool:#8E9BB3;
+  --warm:#C9714F;
+  --brass:#C08A4E;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  --sans:Pretendard,"Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+  --shadow-s:0 1px 2px rgba(60,50,35,.05), 0 10px 24px -18px rgba(60,50,35,.35);
+  --shadow-m:0 26px 56px -36px rgba(46,38,26,.6);
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --hud-h:56px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.62;
+  letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;
+  background:var(--night);
+  overflow:hidden;
+}
+h1,h2,h3,p,ul,li,figure{margin:0}
+ul{list-style:none;padding:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit;text-align:left}
+a{color:inherit}
+::selection{background:rgba(201,113,79,.22)}
+
+/* ---------- 앱 셸 ---------- */
+.app{
+  position:relative;
+  width:100%;
+  height:100vh;
+  height:100svh;
+  max-width:430px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  background:var(--paper);
+  isolation:isolate;
+}
+@media (min-width:520px){
+  body{background:#0B1410;display:flex;align-items:center;justify-content:center}
+  .app{height:min(880px,100svh);border-radius:26px;box-shadow:0 40px 90px -40px rgba(0,0,0,.65),0 0 0 1px rgba(244,239,228,.08)}
+}
+.screen{
+  position:absolute;inset:0;
+  display:none;flex-direction:column;min-height:0;
+}
+.screen.is-active{display:flex}
+.screen.is-in{animation:screenIn .5s var(--ease) both}
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
+:focus-visible{outline:2px solid var(--warm);outline-offset:3px;border-radius:8px}
+
+/* ============================================================
+   타이틀 — 밤의 가게
+   ============================================================ */
+.title{color:var(--paper);background:var(--night);overflow:hidden}
+.title__bg{position:absolute;inset:0;z-index:0}
+.title__bg svg{width:100%;height:100%;display:block}
+.rain line{animation:rainFall 1.9s linear infinite}
+@keyframes rainFall{from{transform:translateY(-80px)}to{transform:translateY(900px)}}
+.title__glow{position:absolute;left:50%;bottom:0;width:130%;height:62%;transform:translateX(-50%);
+  background:radial-gradient(60% 70% at 50% 100%, rgba(244,239,228,.20), rgba(244,239,228,0) 70%);pointer-events:none}
+.title__inner{
+  position:relative;z-index:2;
+  flex:1;min-height:0;
+  display:flex;flex-direction:column;
+  padding:max(20px,env(safe-area-inset-top)) 26px calc(18px + env(safe-area-inset-bottom));
+}
+.title__top{display:flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8FA697}
+.title__top i{width:5px;height:5px;border-radius:50%;background:var(--warm);display:block;animation:neon 3.4s ease-in-out infinite}
+@keyframes neon{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(201,113,79,.5)}50%{opacity:.55;box-shadow:0 0 12px 2px rgba(201,113,79,.35)}}
+.title__main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:0;padding-bottom:14px}
+
+.sign{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:22px}
+.sign__chains{display:block;width:150px;height:16px;position:relative}
+.sign__chains::before,.sign__chains::after{content:"";position:absolute;top:0;width:1px;height:16px;background:linear-gradient(180deg,rgba(192,138,78,0),rgba(192,138,78,.75))}
+.sign__chains::before{left:22px}
+.sign__chains::after{right:22px}
+.sign__board{
+  position:relative;
+  padding:20px 26px 18px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#FBF5E7,#F0E7D3);
+  box-shadow:0 24px 44px -28px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.6);
+  border:1px solid #D9CDB4;
+}
+.sign__board::after{content:"";position:absolute;inset:6px;border:1px solid rgba(192,138,78,.5);border-radius:11px;pointer-events:none}
+.sign__open{display:flex;align-items:center;justify-content:center;gap:6px;font-size:9.5px;letter-spacing:.17em;color:#9A7B52;text-transform:uppercase}
+.sign__open i{width:4px;height:4px;border-radius:50%;background:var(--warm);box-shadow:0 0 6px 1px rgba(201,113,79,.7);animation:neon 2.6s ease-in-out infinite}
+.sign__title{font-family:var(--serif);font-weight:600;font-size:38px;line-height:1.18;letter-spacing:-.03em;color:var(--green);margin:6px 0 4px}
+.sign__en{font-size:9px;letter-spacing:.34em;color:#A0917A;text-transform:uppercase}
+.title__sub{font-family:var(--serif);font-size:16.5px;line-height:1.85;color:#DCE3DA;letter-spacing:-.01em}
+.title__sub b{font-weight:500;color:#F4EFE4}
+.title__cta{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:300px}
+.title__note{font-size:11px;line-height:1.6;color:#7E9488;letter-spacing:0}
+
+/* 기본 버튼 */
+.btn{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;
+  min-height:56px;
+  padding:0 20px;
+  border-radius:14px;
+  font-size:15.5px;font-weight:600;letter-spacing:-.01em;
+  transition:transform .16s var(--ease), box-shadow .2s, background .2s, color .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.975)}
+.btn--primary{background:var(--green);color:#F7F1E3;box-shadow:0 16px 30px -18px rgba(31,59,47,.9), inset 0 1px 0 rgba(255,255,255,.12)}
+.btn--primary:hover{background:var(--green-2)}
+.btn--ghost{background:rgba(244,239,228,.06);color:#D8E1D9;border:1px solid rgba(244,239,228,.2)}
+.btn--ghost:hover{background:rgba(244,239,228,.12)}
+.btn--paper{background:var(--card);color:var(--green);border:1px solid var(--line);box-shadow:var(--shadow-s)}
+.btn--paper:hover{border-color:#CFC3AC}
+.btn--line{background:transparent;color:var(--ink-2);border:1px dashed #D3C7B1}
+.btn small{font-size:11.5px;font-weight:500;opacity:.7;letter-spacing:0}
+.btn__icon{width:17px;height:17px;flex:none}
+
+/* ============================================================
+   플레이 — HUD + 스테이지 + 독
+   ============================================================ */
+.play{background:var(--paper)}
+.play::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 54% at 50% -10%, #FDFAF3 0%, rgba(253,250,243,0) 60%),
+    radial-gradient(70% 40% at 108% 104%, rgba(201,113,79,.1), rgba(201,113,79,0) 70%),
+    radial-gradient(60% 38% at -10% 88%, rgba(46,82,66,.07), rgba(46,82,66,0) 70%);
+}
+.hud{
+  position:relative;z-index:3;flex:none;
+  height:var(--hud-h);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:0 18px;
+  padding-top:env(safe-area-inset-top);
+  box-sizing:content-box;
+  background:rgba(244,239,228,.9);
+  backdrop-filter:blur(10px) saturate(1.1);
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);
+  border-bottom:1px solid rgba(226,218,202,.85);
+}
+.hud--night{background:rgba(14,26,21,.86);border-bottom-color:rgba(244,239,228,.1);color:#E6ECE3}
+.hud__brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:14px;font-weight:600;color:var(--green);letter-spacing:-.01em}
+.hud--night .hud__brand{color:#F0EADB}
+.hud__brand svg{width:19px;height:19px;flex:none}
+.hud__right{display:flex;align-items:center;gap:10px}
+.hud__clock{font-size:12px;font-variant-numeric:tabular-nums;letter-spacing:.06em;color:var(--ink-2);font-weight:600}
+.hud--night .hud__clock{color:#A8BDB0}
+.hud__queue{display:flex;gap:5px;align-items:center}
+.hud__queue i{width:6px;height:6px;border-radius:50%;background:#D6CDBB;transition:background .3s,transform .3s}
+.hud__queue i.is-done{background:var(--green-2);opacity:.55}
+.hud__queue i.is-now{background:var(--warm);transform:scale(1.5);box-shadow:0 0 0 3px rgba(201,113,79,.16)}
+.hud__mute{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);border:1px solid rgba(226,218,202,.9);background:rgba(255,253,249,.5)}
+.hud__mute:hover{color:var(--green)}
+.hud__mute svg{width:15px;height:15px}
+
+.stage{
+  position:relative;z-index:1;
+  flex:1;min-height:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:14px 20px 8px;
+  display:flex;flex-direction:column;
+  scrollbar-width:none;
+}
+.stage::-webkit-scrollbar{display:none}
+.view{
+  flex:1;min-height:0;
+  display:flex;flex-direction:column;
+  animation:viewIn .42s var(--ease) both;
+}
+@keyframes viewIn{from{opacity:0;transform:scale(.986)}to{opacity:1;transform:none}}
+.dock{
+  position:relative;z-index:2;flex:none;
+  padding:12px 20px calc(14px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(244,239,228,0),rgba(244,239,228,.94) 26%);
+  display:flex;flex-direction:column;gap:9px;
+}
+.dock__hint{font-size:11.5px;color:var(--mute);text-align:center;letter-spacing:.01em}
+.dock__ask{font-family:var(--serif);font-size:14px;font-weight:600;color:var(--green);text-align:center;letter-spacing:-.02em;padding-bottom:1px}
+
+/* ---------- 손님 ---------- */
+.arrive{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--mute);letter-spacing:.02em;padding:2px 0 10px}
+.arrive span{font-variant-numeric:tabular-nums;color:var(--brass);font-weight:600;letter-spacing:.04em}
+.arrive::before{content:"";width:14px;height:1px;background:var(--line);display:block}
+.guest{display:flex;align-items:center;gap:14px;padding-bottom:14px}
+.guest__frame{
+  position:relative;flex:none;width:88px;height:88px;border-radius:50%;
+  background:radial-gradient(60% 60% at 50% 38%, #FBF6EA, #EFE6D4);
+  box-shadow:inset 0 0 0 1px rgba(226,218,202,.9), 0 10px 22px -18px rgba(60,50,35,.7);
+  overflow:hidden;display:grid;place-items:center;
+}
+.guest__frame svg{width:100%;height:100%;display:block}
+.guest__frame--sm{width:44px;height:44px}
+.guest__meta{min-width:0;flex:1}
+.guest__name{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--green);letter-spacing:-.02em;display:flex;align-items:baseline;gap:6px}
+.guest__name span{font-family:var(--sans);font-size:11.5px;font-weight:500;color:var(--mute);letter-spacing:0}
+.guest__role{font-size:11.5px;color:var(--mute);margin-top:1px}
+.stain-tag{
+  display:inline-flex;align-items:center;gap:6px;margin-top:8px;
+  padding:4px 10px 4px 8px;border-radius:8px;
+  font-size:11.5px;color:var(--ink-2);
+  background:rgba(255,253,249,.72);
+  border:1px dashed #D8CCB6;
+}
+.stain-tag i{width:8px;height:8px;border-radius:50% 50% 45% 55%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.6)}
+
+.bubble{
+  position:relative;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px 17px;
+  box-shadow:var(--shadow-s);
+  flex:none;
+}
+.bubble--tall{min-height:118px}
+.bubble + .bubble{margin-top:10px}
+.bubble__text{
+  font-family:var(--serif);
+  font-size:15.5px;line-height:1.85;color:#33322C;letter-spacing:-.005em;
+  min-height:1.85em;
+}
+.bubble__text .dim{color:var(--mute)}
+.bubble--owner{background:linear-gradient(180deg,#F8F2E5,#F2EADB);border-color:#E4D9C2}
+.bubble--owner .bubble__text{font-family:var(--sans);font-size:14px;color:var(--ink-2);line-height:1.8}
+.bubble__caret{display:inline-block;width:6px;height:15px;background:var(--brass);vertical-align:-2px;margin-left:2px;animation:caret 1s steps(2) infinite;border-radius:1px}
+@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+.bubble__who{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.bubble__who::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--brass)}
+
+/* ---------- 세탁기 ---------- */
+.drumwrap{display:grid;place-items:center;margin:4px 0 0;position:relative}
+.drumwrap svg{width:min(60vw,236px);height:auto;display:block;overflow:visible}
+.drumwrap--sm svg{width:min(38vw,124px)}
+.drumwrap--wash svg{width:min(72vw,282px)}
+.drumwrap--wash{margin:2px 0 0}
+.wash-bubbles{position:absolute;inset:-8% -2%;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.is-washing .wash-bubbles{opacity:1}
+.wash-bubbles i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%, #FFFDF9, rgba(244,239,228,.55));box-shadow:inset 0 0 0 1px rgba(226,218,202,.8), 0 2px 6px rgba(90,75,50,.08);opacity:0;animation:floatUp 2.6s ease-in-out infinite}
+@keyframes floatUp{0%{opacity:0;transform:translateY(12px) scale(.5)}28%{opacity:.95}100%{opacity:0;transform:translateY(-78px) scale(1.05)}}
+.drumwrap--sm{margin:-2px 0 12px}
+.view--center{justify-content:center;padding-bottom:2px}
+.view--vn{justify-content:flex-end}
+.vn-art{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0 16px}
+.vn-art::before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 46%, rgba(201,113,79,.09), rgba(201,113,79,0) 68%)}
+.vn-art .guest__name{font-size:23px;justify-content:center}
+.vn-art .guest__role{text-align:center}
+.vn-art .stain-tag{margin-top:9px}
+.vn-head{display:flex;align-items:center;gap:10px;padding:2px 0 10px;flex:none}
+.vn-fill{flex:1;min-height:14px}
+.guest__frame--lg{width:168px;height:168px;margin-bottom:12px}
+.guest__frame--md{width:112px;height:112px}
+.result-art{position:relative;flex:1 1 auto;min-height:126px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;padding:4px 0 12px}
+.result-art::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 50% 44%, rgba(46,82,66,.08), rgba(46,82,66,0) 68%)}
+.result-note{font-size:11.5px;color:var(--mute);letter-spacing:.01em}
+.vn-lamp{position:absolute;left:50%;top:0;width:1px;height:24px;background:linear-gradient(180deg,rgba(201,169,119,0),#C9A977);transform:translateX(-50%)}
+.vn-lamp::after{content:"";position:absolute;left:50%;top:24px;width:8px;height:8px;border-radius:50%;background:#F5DCAF;transform:translateX(-50%);box-shadow:0 0 30px 12px rgba(243,216,166,.38)}
+.vn-art::after{content:"";position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:186px;height:13px;border-radius:50%;background:radial-gradient(ellipse at center, rgba(90,75,50,.10), rgba(90,75,50,0) 72%)}
+.bubble--vn{min-height:146px}
+.quote{font-family:var(--serif);font-size:12.5px;line-height:1.7;color:#8A8477;text-align:center;padding:2px 15px 10px;letter-spacing:-.01em}
+.guest--mini{padding-bottom:10px;align-items:center}
+.guest--mini .guest__name{font-size:16px}
+.guest--mini .stain-tag{margin-top:6px}
+.drum-outer{filter:drop-shadow(0 18px 26px rgba(24,38,30,.22))}
+.drum-face{fill:#12211B}
+.drum-ring{fill:none;stroke:#2E5242;stroke-width:9}
+.drum-ring-in{fill:none;stroke:rgba(244,239,228,.34);stroke-width:2.5}
+.drum-water{fill:rgba(154,174,196,.24);transform:translateY(96px);transition:transform 1.3s var(--ease)}
+.is-washing .drum-water{transform:translateY(0)}
+.water-group{opacity:0;transition:opacity .45s ease}
+.is-washing .water-group{opacity:1}
+.drum-spin{transform-origin:110px 110px}
+.is-washing .drum-spin{animation:tumble 1.35s linear infinite}
+@keyframes tumble{
+  0%{transform:rotate(-9deg) translateY(0)}
+  25%{transform:rotate(9deg) translateY(-5px)}
+  50%{transform:rotate(-9deg) translateY(0)}
+  75%{transform:rotate(9deg) translateY(5px)}
+  100%{transform:rotate(-9deg) translateY(0)}
+}
+.cloth{fill:#F3EAD9}
+.cloth-fold{fill:none;stroke:#E2D6C0;stroke-width:2;stroke-linecap:round}
+.stain-wrap{transform-box:fill-box;transform-origin:center;transition:opacity .5s ease}
+.is-washing .stain-wrap{animation:stainOut 2.9s var(--ease) forwards}
+@keyframes stainOut{
+  0%{opacity:1;transform:scale(1)}
+  35%{opacity:.9;transform:scale(.86)}
+  70%{opacity:.45;transform:scale(.6)}
+  100%{opacity:.06;transform:scale(.42)}
+}
+.is-clean .stain-wrap{opacity:0}
+.bubble-pop{fill:rgba(244,239,228,.55);opacity:0}
+.is-washing .bubble-pop{animation:pop 1.8s ease-in-out infinite}
+.is-washing .bubble-pop:nth-of-type(2){animation-delay:.5s}
+.is-washing .bubble-pop:nth-of-type(3){animation-delay:.95s}
+.is-washing .bubble-pop:nth-of-type(4){animation-delay:1.35s}
+@keyframes pop{0%{opacity:0;transform:translateY(6px)}40%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
+.ring-progress{fill:none;stroke:var(--warm);stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:653;stroke-dashoffset:653;transform:rotate(-90deg);transform-origin:110px 110px;opacity:0;transition:opacity .3s}
+.is-washing .ring-progress{opacity:.95;animation:ringFill 2.9s linear forwards}
+@keyframes ringFill{from{stroke-dashoffset:653}to{stroke-dashoffset:0}}
+.drum-led{fill:#5E7F70;transition:fill .3s}
+.is-washing .drum-led{fill:var(--warm);animation:ledBlink 1.1s steps(2) infinite}
+@keyframes ledBlink{50%{opacity:.35}}
+.wash-stamp{
+  position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+  opacity:0;transform:scale(.86) rotate(-8deg);transition:opacity .22s ease,transform .42s var(--ease);
+}
+.is-clean .wash-stamp{opacity:1;transform:scale(1) rotate(-8deg)}
+.wash-stamp span{
+  font-family:var(--serif);font-size:15px;font-weight:600;color:var(--warm);
+  border:2px solid var(--warm);border-radius:50%;
+  width:78px;height:78px;display:grid;place-items:center;letter-spacing:.02em;
+  background:rgba(251,248,241,.86);
+}
+.drumwrap--sm .wash-stamp span{width:52px;height:52px;font-size:10px;border-width:1.5px}
+
+/* ---------- 온도 고르기 ---------- */
+.ask{margin-top:14px;text-align:center}
+.ask__q{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--green);letter-spacing:-.02em;line-height:1.45}
+.ask__sub{font-size:11.5px;color:var(--mute);margin-top:5px}
+.ask__note{margin-top:11px;font-size:10.5px;color:#AFA796;letter-spacing:.04em}
+.tempbtn{
+  display:flex;align-items:center;gap:12px;
+  width:100%;min-height:60px;padding:10px 14px;
+  border-radius:14px;background:var(--card);border:1px solid var(--line);
+  box-shadow:var(--shadow-s);
+  transition:transform .15s var(--ease), border-color .2s, background .2s;
+}
+.tempbtn:active{transform:scale(.98)}
+.tempbtn:hover{border-color:#CFC3AC}
+.tempbtn__ic{
+  flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--paper-2);color:var(--green);
+}
+.tempbtn__ic svg{width:17px;height:17px}
+.tempbtn__body{min-width:0;flex:1}
+.tempbtn__t{display:block;font-size:14.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.tempbtn__d{display:block;font-size:11.5px;color:var(--mute);margin-top:1px}
+.tempbtn__c{flex:none;font-size:11px;font-variant-numeric:tabular-nums;color:var(--brass);font-weight:600;letter-spacing:.02em}
+.tempbtn[data-temp="cool"] .tempbtn__ic{background:#E7EAF1;color:#55688A}
+.tempbtn[data-temp="mild"] .tempbtn__ic{background:#EBE6DA;color:#8A7A52}
+.tempbtn[data-temp="warm"] .tempbtn__ic{background:#F6E3DA;color:#B9603F}
+
+/* ---------- 한마디 고르기 ---------- */
+.prompt{display:flex;align-items:baseline;gap:8px;margin:10px 0 2px}
+.prompt__no{font-size:10px;letter-spacing:.16em;color:var(--brass);font-weight:600}
+.prompt__t{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--green)}
+.wordbtn{
+  display:block;width:100%;padding:13px 15px;border-radius:13px;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s);
+  font-size:13.5px;line-height:1.6;color:#3B3A33;text-align:left;letter-spacing:-.005em;
+  transition:transform .15s var(--ease),border-color .2s;
+}
+.wordbtn:active{transform:scale(.985)}
+.wordbtn:hover{border-color:#CFC3AC}
+.wordbtn b{color:var(--green);font-weight:600}
+.wordbtn__k{display:block;font-size:10px;letter-spacing:.14em;color:var(--mute);margin-bottom:3px;text-transform:uppercase}
+
+/* ---------- 반응 & 영수증 ---------- */
+.reactGuest{display:flex;align-items:center;gap:9px;padding-bottom:10px}
+.reactGuest__name{font-size:12.5px;color:var(--ink-2);font-weight:600}
+.reactGuest__tag{font-size:11px;color:var(--mute)}
+.reply{animation:viewIn .45s var(--ease) both}
+
+.slip{
+  position:relative;
+  margin-top:14px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:5px;
+  padding:12px 14px 13px;
+  box-shadow:0 14px 26px -22px rgba(60,50,35,.8);
+  overflow:hidden;
+  animation:slipIn .5s var(--ease) both .1s;
+}
+@keyframes slipIn{from{opacity:0;transform:translateY(10px) rotate(-.6deg)}to{opacity:1;transform:none}}
+.slip__top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.slip__no{font-size:9.5px;letter-spacing:.16em;color:var(--mute)}
+.slip__stamp{
+  font-size:9.5px;font-weight:600;letter-spacing:.1em;color:var(--warm);
+  border:1.5px solid var(--warm);border-radius:4px;padding:2px 6px;transform:rotate(-6deg);
+  animation:stampIn .4s var(--ease) both .55s;
+}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.7) rotate(-14deg)}70%{opacity:1;transform:scale(.94) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(-6deg)}}
+.slip__stain{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--green);margin-top:5px;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+.slip__stain i{width:9px;height:9px;border-radius:50% 50% 45% 55%;flex:none}
+.slip__detail{font-size:11px;color:var(--ink-2);margin-top:3px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.slip__line{font-size:10.5px;color:var(--mute);margin-top:7px;border-top:1px dashed var(--line);padding-top:6px}
+
+/* ============================================================
+   엔딩 — 오늘의 영수증
+   ============================================================ */
+.ending{background:var(--night-2);color:var(--paper);overflow:hidden}
+.ending::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(80% 40% at 50% 0%, rgba(244,239,228,.14), rgba(244,239,228,0) 70%),
+    radial-gradient(60% 40% at 50% 108%, rgba(201,113,79,.16), rgba(201,113,79,0) 70%);
+}
+.ending__stage{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;padding:13px 18px 4px;scrollbar-width:none}
+.ending__stage::-webkit-scrollbar{display:none}
+.ending__eyebrow{display:flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#94AC9D}
+.ending__eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--warm);flex:none}
+.ending__title{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.03em;color:#F6F0E1;margin:6px 0 9px;line-height:1.3}
+.receipt{
+  position:relative;
+  background:linear-gradient(180deg,#FCF8EE,#F5EEDD);
+  color:var(--ink);
+  border-radius:6px;
+  padding:13px 14px 12px;
+  box-shadow:0 26px 50px -30px rgba(0,0,0,.8);
+  animation:receiptIn .65s var(--ease) both .12s;
+}
+@keyframes receiptIn{from{opacity:0;transform:translateY(18px) rotate(-.8deg)}to{opacity:1;transform:none}}
+.receipt__head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:9px}
+.receipt__shop{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--green);letter-spacing:-.02em}
+.receipt__meta{font-size:9.5px;line-height:1.65;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.receipt__rows{border-top:1px dashed #D9CDB5;border-bottom:1px dashed #D9CDB5;padding:7px 0}
+.receipt__row{display:flex;align-items:center;gap:7px;padding:3.4px 0;font-size:11.5px}
+.receipt__row i{width:7px;height:7px;border-radius:50% 50% 45% 55%;flex:none}
+.receipt__row .r-name{flex:1;min-width:0;color:var(--ink);font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.receipt__row .r-sub{color:var(--mute);font-size:10.5px;flex:none;font-variant-numeric:tabular-nums}
+.receipt__row .r-ok{color:var(--green-2);font-size:9.5px;font-weight:600;letter-spacing:.05em;flex:none;border:1px solid rgba(46,82,66,.35);border-radius:3px;padding:0 4px}
+.receipt__sum{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;padding:8px 0;font-size:11px;color:var(--ink-2)}
+.receipt__sum dt{color:var(--mute);font-size:10px;letter-spacing:.06em}
+.receipt__sum dd{margin:0;text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.receipt__own{
+  margin-top:3px;padding:8px 11px;border-radius:8px;
+  background:linear-gradient(180deg,rgba(46,82,66,.075),rgba(46,82,66,.035));
+  border:1px solid rgba(46,82,66,.16);
+  display:flex;align-items:center;gap:12px;
+}
+.receipt__ownmain{flex:1;min-width:0}
+.receipt__k{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#7C8B7F}
+.receipt__type{font-family:var(--serif);font-size:13.5px;font-weight:600;color:var(--green);letter-spacing:-.02em;margin-top:2px;line-height:1.4}
+.receipt__temp{flex:none;font-family:var(--serif);font-weight:600;color:var(--green);font-size:33px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.receipt__temp span{font-size:14px;margin-left:1px;color:#7C8B7F;letter-spacing:0;vertical-align:2px}
+.receipt__line{
+  font-family:var(--serif);font-size:12.5px;line-height:1.72;color:#4C4A42;
+  margin-top:8px;padding-top:7px;border-top:1px dashed #D9CDB5;letter-spacing:-.005em;
+}
+.receipt__closing{font-family:var(--serif);font-size:11.5px;line-height:1.7;color:#6B6459;margin-top:6px;letter-spacing:-.005em}
+.receipt__sign{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.receipt__stamp{
+  font-size:9px;font-weight:600;letter-spacing:.14em;color:var(--warm);
+  border:1.5px solid var(--warm);border-radius:50%;width:46px;height:46px;
+  display:grid;place-items:center;transform:rotate(-9deg);opacity:.9;
+}
+.receipt__foot{font-size:9px;color:#9C927E;letter-spacing:.03em;text-align:right;line-height:1.6}
+.ending__dock{padding:10px 18px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;position:relative;z-index:2}
+.ending__dock .btn{min-height:52px}
+.ending__dock .btn--paper{background:#F6EFE0;border-color:rgba(244,239,228,.2)}
+.ending__dock .btn--ghost{border-color:rgba(244,239,228,.22)}
+.ending__note{font-size:10px;color:#7E9488;text-align:center;line-height:1.5}
+
+/* ============================================================
+   손님 도감 — 모은 손님을 다시 꺼내 보는 서랍
+   ============================================================ */
+.hud__dex{display:flex;align-items:center;gap:5px;height:30px;padding:0 9px;border-radius:999px;
+  border:1px solid rgba(226,218,202,.9);background:rgba(255,253,249,.55);
+  font-size:11px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:0;
+  transition:color .2s,border-color .2s,background .2s}
+.hud__dex:hover{color:var(--green);border-color:#CFC3AC}
+.hud__dex svg{width:13px;height:13px;flex:none}
+.hud__dex.is-full{color:var(--brass);border-color:rgba(192,138,78,.5);background:rgba(192,138,78,.09)}
+.hud--night .hud__dex{color:#C9D6CB;border-color:rgba(244,239,228,.22);background:rgba(244,239,228,.06)}
+.hud--night .hud__dex:hover{color:#F0EADB}
+.hud--night .hud__dex.is-full{color:#E3C089;border-color:rgba(227,192,137,.45);background:rgba(227,192,137,.08)}
+
+.title__cta .btn--ledger{min-height:46px;font-size:13.5px;font-weight:600;color:#CFDBD2;
+  border:1px solid rgba(244,239,228,.24);background:rgba(244,239,228,.05);gap:7px}
+.title__cta .btn--ledger:hover{background:rgba(244,239,228,.11);border-color:rgba(244,239,228,.36)}
+.title__cta .btn--ledger b{font-weight:600;color:#F4EFE4;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.title__cta .btn--ledger .btn__icon{width:15px;height:15px;opacity:.8}
+
+.dex{position:absolute;inset:0;z-index:60;display:none}
+.dex.is-open{display:block}
+.dex__scrim{position:absolute;inset:0;background:rgba(11,20,16,.55);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:dexFade .28s ease both}
+@keyframes dexFade{from{opacity:0}to{opacity:1}}
+.dex__sheet{position:absolute;left:0;right:0;bottom:0;top:max(26px,env(safe-area-inset-top));
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--paper);border-radius:22px 22px 0 0;
+  box-shadow:0 -30px 70px -30px rgba(0,0,0,.6);
+  animation:sheetUp .42s var(--ease) both}
+@keyframes sheetUp{from{transform:translateY(28px);opacity:.5}to{transform:none;opacity:1}}
+.dex__head{position:relative;flex:none;padding:16px 20px 12px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#FBF8F1,rgba(244,239,228,.4))}
+.dex__kicker{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:600}
+.dex__title{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--green);letter-spacing:-.03em;
+  display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.dex__title span{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--mute);letter-spacing:.03em;
+  font-variant-numeric:tabular-nums}
+.dex__close{position:absolute;right:14px;top:15px;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;color:var(--ink-2);border:1px solid var(--line);background:var(--card)}
+.dex__close:hover{color:var(--green);border-color:#CFC3AC}
+.dex__close svg{width:14px;height:14px}
+.dex__bar{margin-top:9px;height:4px;border-radius:2px;background:var(--paper-2);overflow:hidden}
+.dex__bar i{display:block;height:100%;width:0;border-radius:2px;
+  background:linear-gradient(90deg,var(--green-2),var(--brass));transition:width .6s var(--ease)}
+.dex__lede{font-size:11px;line-height:1.6;color:var(--mute);margin-top:7px;letter-spacing:-.005em}
+.dex__scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 16px;scrollbar-width:none}
+.dex__scroll::-webkit-scrollbar{display:none}
+.dex__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-content:start}
+.dexcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;
+  height:146px;padding:10px 7px 8px;border-radius:12px;text-align:center;
+  background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s);
+  transition:transform .16s var(--ease),border-color .2s,box-shadow .2s}
+.dexcard[data-dex]{cursor:pointer}
+.dexcard[data-dex]:hover{border-color:#CFC3AC;transform:translateY(-1px)}
+.dexcard[data-dex]:active{transform:scale(.985)}
+.dexcard.is-locked{background:linear-gradient(180deg,#F1EBDD,#EDE6D7);border-style:dashed;border-color:#D8CFBC;box-shadow:none}
+.dexcard__p{width:50px;height:50px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(60% 60% at 50% 38%,#FBF6EA,#EFE6D4);box-shadow:inset 0 0 0 1px rgba(226,218,202,.9)}
+.dexcard__p svg{width:100%;height:100%;display:block}
+.dexcard.is-locked .dexcard__p{background:#E7DFCE;box-shadow:inset 0 0 0 1px rgba(216,207,188,.7)}
+.dexcard__n{display:block;font-family:var(--serif);font-size:13px;font-weight:600;color:var(--green);
+  letter-spacing:-.02em;line-height:1.25}
+.dexcard__n em{font-family:var(--sans);font-style:normal;font-size:9px;font-weight:500;color:var(--mute);margin-left:2px}
+.dexcard.is-locked .dexcard__n{color:#A59C8B;letter-spacing:.06em}
+.dexcard__s{display:block;font-size:9.8px;line-height:1.35;color:var(--ink-2);min-height:26px;letter-spacing:-.01em;padding:0 1px}
+.dexcard__s i{display:inline-block;width:6px;height:6px;border-radius:50% 50% 45% 55%;margin-right:3px}
+.dexcard.is-locked .dexcard__s{color:#B3AA99}
+.dexcard__t{display:block;width:100%;margin-top:auto;padding-top:4px;font-size:9.2px;color:var(--mute);
+  border-top:1px dashed var(--line-2);font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dexcard__t b{color:var(--green-2);font-weight:600}
+.dex__detail{flex:none;min-height:66px;display:flex;align-items:center;gap:10px;
+  padding:10px 18px calc(11px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(244,239,228,.5),#EDE6D7)}
+.dex__detail .dexcard__p{width:38px;height:38px}
+.dex__hint{font-size:11px;color:var(--mute);line-height:1.55}
+.dex__detailmain{min-width:0;flex:1}
+.dex__detailn{font-family:var(--serif);font-size:12.5px;font-weight:600;color:var(--green);letter-spacing:-.01em}
+.dex__detailq{font-size:11px;line-height:1.5;color:var(--ink-2);margin-top:2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- 유틸 ---------- */
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.fade-out{animation:fadeOut .32s var(--ease) both}
+@keyframes fadeOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important}
+}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#16281F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="감정 세탁소">
+<link rel="apple-touch-icon" href="./icon-192.png">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ═══ 01. 타이틀 ═══ -->
+  <section class="screen title is-active is-in" id="screenTitle" aria-label="감정 세탁소 시작 화면">
+    <div class="title__bg" aria-hidden="true">
+      <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0B1511"/>
+            <stop offset="46%" stop-color="#16281F"/>
+            <stop offset="100%" stop-color="#1E352B"/>
+          </linearGradient>
+          <linearGradient id="winG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F8EACD"/>
+            <stop offset="100%" stop-color="#E7C79B"/>
+          </linearGradient>
+          <radialGradient id="lampG" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#FFE6B8" stop-opacity=".95"/>
+            <stop offset="55%" stop-color="#F2C98C" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#F2C98C" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="awningG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#B9603F"/>
+            <stop offset="1" stop-color="#C9714F"/>
+          </linearGradient>
+          <linearGradient id="reflG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F3DDB4" stop-opacity=".5"/>
+            <stop offset="100%" stop-color="#F3DDB4" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="moonG" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#F7F2E7" stop-opacity=".3"/>
+            <stop offset="42%" stop-color="#F7F2E7" stop-opacity=".08"/>
+            <stop offset="100%" stop-color="#F7F2E7" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="windowClip"><rect x="34" y="40" width="228" height="132" rx="4"/></clipPath>
+          <clipPath id="awningClip"><path d="M8 0h374v26c-12 12-26 12-38 0-12 12-26 12-38 0-12 12-26 12-38 0-12 12-26 12-38 0-12 12-26 12-38 0-12 12-26 12-38 0-12 12-26 12-38 0z"/></clipPath>
+        </defs>
+
+        <rect width="390" height="844" fill="url(#skyG)"/>
+        <!-- 별 -->
+        <g fill="#F4EFE4" opacity=".5">
+          <circle cx="52" cy="74" r="1.1"/><circle cx="118" cy="46" r=".9"/><circle cx="196" cy="88" r="1"/>
+          <circle cx="262" cy="52" r=".8"/><circle cx="338" cy="132" r="1.1"/><circle cx="86" cy="152" r=".8"/>
+          <circle cx="300" cy="196" r=".9"/><circle cx="30" cy="212" r=".7"/>
+        </g>
+        <!-- 달 -->
+        <circle cx="316" cy="104" r="48" fill="url(#moonG)"/>
+        <circle cx="316" cy="104" r="13" fill="#F2E5C6" opacity=".32"/>
+
+        <!-- 빗줄기 -->
+        <g class="rain" stroke="#CFE0D4" stroke-width="1" opacity=".16" stroke-linecap="round">
+          <line x1="34" y1="-60" x2="28" y2="34" style="animation-delay:0s"/>
+          <line x1="86" y1="-60" x2="80" y2="34" style="animation-delay:-.5s"/>
+          <line x1="140" y1="-60" x2="134" y2="34" style="animation-delay:-1.1s"/>
+          <line x1="188" y1="-60" x2="182" y2="34" style="animation-delay:-.25s"/>
+          <line x1="240" y1="-60" x2="234" y2="34" style="animation-delay:-1.5s"/>
+          <line x1="292" y1="-60" x2="286" y2="34" style="animation-delay:-.8s"/>
+          <line x1="346" y1="-60" x2="340" y2="34" style="animation-delay:-1.25s"/>
+          <line x1="368" y1="-60" x2="362" y2="34" style="animation-delay:-.35s"/>
+          <line x1="60" y1="-60" x2="54" y2="34" style="animation-delay:-1.7s"/>
+          <line x1="212" y1="-60" x2="206" y2="34" style="animation-delay:-.95s"/>
+        </g>
+
+        <!-- 가게 앞 -->
+        <g transform="translate(20,654) scale(0.88)">
+          <rect x="0" y="0" width="390" height="208" fill="#0C1611" opacity=".55"/>
+
+          <!-- 어닝 -->
+          <path d="M4 4h382v18c-21 13-42 13-63 0-21 13-42 13-63 0-21 13-42 13-63 0-21 13-42 13-63 0-21 13-42 13-63 0z" fill="#B9603F"/>
+          <g fill="#8E4830" opacity=".55">
+            <rect x="28" y="4" width="22" height="18"/><rect x="76" y="4" width="22" height="18"/>
+            <rect x="124" y="4" width="22" height="18"/><rect x="172" y="4" width="22" height="18"/>
+            <rect x="220" y="4" width="22" height="18"/><rect x="268" y="4" width="22" height="18"/>
+            <rect x="316" y="4" width="22" height="18"/>
+          </g>
+          <rect x="4" y="2" width="382" height="4" rx="2" fill="#8E4830"/>
+
+          <!-- 진열창 -->
+          <rect x="30" y="40" width="232" height="136" rx="5" fill="url(#winG)" opacity=".96"/>
+          <g clip-path="url(#windowClip)">
+            <!-- 바닥 · 벽 -->
+            <rect x="30" y="152" width="232" height="26" fill="#C9A97A"/>
+            <rect x="30" y="150" width="232" height="3" fill="#B99A6B" opacity=".5"/>
+            <!-- 세탁기 -->
+            <g>
+              <rect x="46" y="108" width="56" height="64" rx="6" fill="#7B6244" opacity=".55"/>
+              <circle cx="74" cy="140" r="20" fill="#FBF1DA" opacity=".85"/>
+              <circle cx="74" cy="140" r="20" fill="none" stroke="#5E4632" stroke-width="3.4"/>
+              <rect x="52" y="114" width="14" height="4" rx="2" fill="#FBF1DA" opacity=".8"/>
+              <circle cx="90" cy="116" r="2.2" fill="#FBF1DA" opacity=".8"/>
+            </g>
+            <!-- 전구 -->
+            <line x1="212" y1="40" x2="212" y2="60" stroke="#6B5539" stroke-width="1.4" opacity=".7"/>
+            <circle cx="212" cy="64" r="4" fill="#FFEBC4"/>
+            <circle cx="212" cy="64" r="30" fill="url(#lampG)"/>
+            <!-- 건조대 -->
+            <line x1="112" y1="62" x2="196" y2="62" stroke="#6B5539" stroke-width="1.6" opacity=".75"/>
+            <g opacity=".8">
+              <path d="M118 62v-4h14v4" fill="none" stroke="#6B5539" stroke-width="1.4"/>
+              <path d="M118 62l-6 22c0 0 4 4 12 4s14-2 18-4l-8-22z" fill="#8E9BB3" opacity=".85"/>
+              <path d="M148 62v-4h14v4" fill="none" stroke="#6B5539" stroke-width="1.4"/>
+              <path d="M148 62l-5 30c3 4 9 5 14 5s11-1 14-5l-7-30z" fill="#C08A4E" opacity=".8"/>
+              <path d="M178 62v-4h14v4" fill="none" stroke="#6B5539" stroke-width="1.4"/>
+              <path d="M178 62l-6 20c2 3 7 4 13 4s12-1 14-4l-8-20z" fill="#2E5242" opacity=".7"/>
+            </g>
+            <!-- 카운터 · 수건 -->
+            <rect x="188" y="146" width="64" height="18" rx="3" fill="#7B6244" opacity=".5"/>
+            <rect x="196" y="138" width="26" height="5" rx="2" fill="#F3E4C4" opacity=".85"/>
+            <rect x="198" y="132" width="22" height="5" rx="2" fill="#E8D4AF" opacity=".8"/>
+            <!-- 화분 -->
+            <path d="M160 146v-8h14v8z" fill="#A5674A" opacity=".75"/>
+            <path d="M167 138c-7-3-9-10-6-16 6 1 10 7 9 14" fill="#3F5B45" opacity=".8"/>
+            <path d="M167 138c6-4 7-11 3-16-5 3-7 9-5 14" fill="#55745A" opacity=".8"/>
+          </g>
+          <rect x="30" y="40" width="232" height="136" rx="5" fill="none" stroke="#6A4B33" stroke-width="3.5" opacity=".55"/>
+          <line x1="146" y1="40" x2="146" y2="176" stroke="#6A4B33" stroke-width="3" opacity=".5"/>
+
+          <!-- 문 -->
+          <rect x="282" y="34" width="78" height="142" rx="5" fill="#2B4A3A"/>
+          <rect x="287" y="39" width="68" height="132" rx="4" fill="#24402F"/>
+          <rect x="293" y="45" width="56" height="62" rx="3" fill="#F2DCAE" opacity=".88"/>
+          <path d="M293 96l56-28v16l-56 28z" fill="#FFF6E2" opacity=".35"/>
+          <rect x="293" y="113" width="56" height="52" rx="3" fill="#1E3628"/>
+          <rect x="293" y="157" width="56" height="8" rx="2" fill="#A9865A" opacity=".65"/>
+          <rect x="345" y="104" width="3.4" height="16" rx="1.7" fill="#D9C08A"/>
+          <g opacity=".95">
+            <line x1="321" y1="45" x2="321" y2="54" stroke="#7A6A50" stroke-width="1"/>
+            <rect x="306" y="54" width="30" height="14" rx="2" fill="#FBF4E2" stroke="#8E4830" stroke-width="0.8"/>
+            <text x="321" y="64.2" font-size="7.4" fill="#8E4830" text-anchor="middle" font-family="serif" letter-spacing=".3">OPEN</text>
+          </g>
+
+          <!-- 턱 · 바닥 -->
+          <rect x="16" y="176" width="358" height="5" rx="2" fill="#243D2F"/>
+          <rect x="0" y="181" width="390" height="27" fill="#0E1A15" opacity=".85"/>
+          <ellipse cx="146" cy="196" rx="116" ry="13" fill="url(#reflG)" opacity=".55"/>
+          <rect x="282" y="181" width="78" height="16" fill="url(#reflG)" opacity=".35"/>
+          <g opacity=".22" fill="#F3E4C4">
+            <rect x="56" y="184" width="10" height="13" rx="1"/>
+            <rect x="104" y="184" width="10" height="13" rx="1"/>
+            <rect x="176" y="184" width="10" height="13" rx="1"/>
+            <rect x="224" y="184" width="10" height="13" rx="1"/>
+          </g>
+        </g>
+        <!-- 거리 바닥 -->
+        <rect x="0" y="836" width="390" height="8" fill="#0A1310"/>
+        <rect x="0" y="836" width="390" height="2" fill="#24402F" opacity=".5"/>
+      </svg>
+    </div>
+    <div class="title__glow" aria-hidden="true"></div>
+
+    <div class="title__inner">
+      <p class="title__top"><i></i>ONDOCHA STUDIO · 시안 v2</p>
+
+      <div class="title__main">
+        <div class="sign">
+          <span class="sign__chains" aria-hidden="true"></span>
+          <div class="sign__board">
+            <p class="sign__open"><i></i>OPEN 23:00 — 24:00</p>
+            <h1 class="sign__title">감정 세탁소</h1>
+            <p class="sign__en">EMOTION LAUNDRY</p>
+          </div>
+        </div>
+        <p class="title__sub">오늘 하루 묻은 마음,<br><b>여기 두고 가세요.</b></p>
+        <div class="title__cta">
+          <button class="btn btn--paper" id="btnStart" type="button">
+            문 열기 <small>손님 4명 · 약 5분</small>
+          </button>
+          <button class="btn btn--ledger" id="btnDexTitle" type="button">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6.2C10.5 4.8 8.2 4 5.4 4c-.8 0-1.4.6-1.4 1.4v12.2c0 .8.6 1.4 1.4 1.4 2.8 0 5.1.8 6.6 2.2 1.5-1.4 3.8-2.2 6.6-2.2.8 0 1.4-.6 1.4-1.4V5.4c0-.8-.6-1.4-1.4-1.4-2.8 0-5.1.8-6.6 2.2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6.4v13.4" stroke="currentColor" stroke-width="1.3"/></svg>
+            손님 도감 <b class="dex-count">0/12</b>
+          </button>
+          <p class="title__note">서버로 아무것도 보내지 않아요.<br>기록은 이 브라우저에만 남아요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 02. 플레이 ═══ -->
+  <section class="screen play" id="screenPlay" aria-label="감정 세탁소 플레이">
+    <header class="hud">
+      <p class="hud__brand">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.4" fill="#C9714F"/></svg>
+        감정 세탁소
+      </p>
+      <div class="hud__right">
+        <p class="hud__clock" id="hudClock">23:02</p>
+        <button class="hud__dex" id="btnDexHud" type="button" aria-label="손님 도감 열기">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6.2C10.5 4.8 8.2 4 5.4 4c-.8 0-1.4.6-1.4 1.4v12.2c0 .8.6 1.4 1.4 1.4 2.8 0 5.1.8 6.6 2.2 1.5-1.4 3.8-2.2 6.6-2.2.8 0 1.4-.6 1.4-1.4V5.4c0-.8-.6-1.4-1.4-1.4-2.8 0-5.1.8-6.6 2.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.4v13.4" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="dex-count">0/12</span>
+        </button>
+        <p class="hud__queue" id="hudQueue" aria-label="대기 손님"><i></i><i></i><i></i><i></i></p>
+        <button class="hud__mute" id="btnMute" type="button" aria-label="소리 끄기" aria-pressed="false">
+          <svg id="icoSound" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9c1.4 1.6 1.4 4.4 0 6M18.8 6.6c2.6 2.8 2.6 7.8 0 10.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="stage" id="stage"></div>
+    <div class="dock" id="dock"></div>
+  </section>
+
+  <!-- ═══ 03. 엔딩 ═══ -->
+  <section class="screen ending" id="screenEnding" aria-label="오늘의 세탁 영수증">
+    <header class="hud hud--night">
+      <p class="hud__brand">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.4" fill="#C9714F"/></svg>
+        감정 세탁소
+      </p>
+      <div class="hud__right">
+        <p class="hud__clock" id="endClock">23:51</p>
+        <button class="hud__dex" id="btnDexEnd" type="button" aria-label="손님 도감 열기">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6.2C10.5 4.8 8.2 4 5.4 4c-.8 0-1.4.6-1.4 1.4v12.2c0 .8.6 1.4 1.4 1.4 2.8 0 5.1.8 6.6 2.2 1.5-1.4 3.8-2.2 6.6-2.2.8 0 1.4-.6 1.4-1.4V5.4c0-.8-.6-1.4-1.4-1.4-2.8 0-5.1.8-6.6 2.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.4v13.4" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="dex-count">0/12</span>
+        </button>
+        <span class="hud__clock" style="opacity:.45">영업 종료</span>
+      </div>
+    </header>
+    <div class="ending__stage">
+      <p class="ending__eyebrow">마지막 손님이 우산을 들고 나갔어요</p>
+      <h2 class="ending__title">오늘의 세탁 영수증</h2>
+      <div id="receiptBox"></div>
+    </div>
+    <div class="ending__dock">
+      <button class="btn btn--paper" id="btnSave" type="button">
+        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        영수증 이미지로 저장
+      </button>
+      <button class="btn btn--ghost" id="btnAgain" type="button">한 번 더 세탁하기</button>
+      <p class="ending__note" id="endNote">영수증은 이 화면에서만 그려져요 · 어디에도 저장되지 않아요</p>
+    </div>
+  </section>
+
+  <!-- ═══ 04. 손님 도감 ═══ -->
+  <div class="dex" id="dex" aria-hidden="true" role="dialog" aria-modal="true" aria-label="손님 도감">
+    <div class="dex__scrim" data-dex-close></div>
+    <div class="dex__sheet">
+      <div class="dex__head">
+        <p class="dex__kicker">GUEST ARCHIVE · 지금까지 이 문으로 들어온 사람들</p>
+        <p class="dex__title">손님 도감 <span id="dexCount">0/12</span></p>
+        <button class="dex__close" id="btnDexClose" type="button" aria-label="도감 닫기">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <div class="dex__bar"><i id="dexBarFill"></i></div>
+        <p class="dex__lede" id="dexLede"></p>
+      </div>
+      <div class="dex__scroll"><ul class="dex__grid" id="dexGrid"></ul></div>
+      <div class="dex__detail" id="dexDetail"><p class="dex__hint">도감 카드를 누르면 그날 손님이 남긴 한마디를 볼 수 있어요.</p></div>
+    </div>
+  </div>
+
+  <canvas id="cv" width="1080" height="1350" hidden></canvas>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ════════════════════════════════════════════
+     손님 데이터 — 이야기 · 온도 반응 · 마지막 한마디
+     ════════════════════════════════════════════ */
+  /* ────────────────────────────────────────────
+     기본 손님 명부 (내장 사본)
+     웹(http/https)에서는 같은 폴더의 guests.json을 캐시 없이 다시 읽어
+     이 목록을 갱신합니다. file://·오프라인에서는 이 사본으로 조용히 동작해요.
+     ──────────────────────────────────────────── */
+  const DEFAULT_GUESTS = [
+    {
+      "id": "haneul",
+      "name": "하늘",
+      "age": 22,
+      "role": "대학생 · 3학년",
+      "arrive": "23:02",
+      "stain": "팀플 눈치 얼룩",
+      "stainColor": "#8E9BB3",
+      "stainDark": "#6E7B93",
+      "hair": "bob",
+      "acc": [
+        "collar-open"
+      ],
+      "outfit": "#2E5242",
+      "skin": "#F7EBDC",
+      "need": "cool",
+      "story": [
+        "안녕하세요. 여기… 세탁소 맞죠? 옷은 아니고, 이거요.",
+        "조별과제 채팅방에서 하루 종일 “저는 아무거나 좋아요”만 보냈어요. 제가 말하면 분위기 상할까 봐요.",
+        "그런데 밤에 혼자 있으니까, 제가 뭘 좋아하는지도 모르겠더라고요. 계속 다른 사람 온도에 맞추고 있었나 봐요.",
+        "이 얼룩, 하루 종일 묻어 있었어요. 좀 빨아 주실 수 있어요?"
+      ],
+      "after": {
+        "cool": "어… 진짜 시원해졌어요. 머릿속이 조용해졌어요. 아까 채팅방에서 제가 뭐라고 하고 싶었는지, 이제 알 것 같아요.",
+        "mild": "따뜻하지도 차갑지도 않은데, 이상하게 계속 웃고 싶어지는 온도네요. 아직 제 목소리는 안 들려요.",
+        "warm": "역시 좀 뜨거웠던 것 같아요. 좋은데 자꾸 미안해지고, 얼룩은 씻겼는데 마음이 더 부풀었어요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "오늘은 “아무거나 좋아요”라고 해도 괜찮아요. 여기선 아무 의견 없어도 돼요.",
+          "reply": "…그 말이 제일 위로가 돼요. 아무것도 안 정해도 되는 하루가 필요했어요."
+        },
+        {
+          "cat": "인정",
+          "text": "당신 목소리는 생각보다 그 자리에 잘 어울려요.",
+          "reply": "한 번도 안 낸 목소리인데요. …“여기 세탁소 맞죠”라고는 했네요. 그거라도요? (웃음)"
+        },
+        {
+          "cat": "다음",
+          "text": "못 넣은 의견, 여기 종이에 적어 두고 가요. 내일 보내면 돼요.",
+          "reply": "적어 둬도 돼요? 그럼 내일은 “저는 이게 좋아요”로 시작해 볼래요."
+        }
+      ]
+    },
+    {
+      "id": "doyun",
+      "name": "도윤",
+      "age": 29,
+      "role": "회사원 · 5년차",
+      "arrive": "23:13",
+      "stain": "괜찮은 척 웃은 얼룩",
+      "stainColor": "#C9A66B",
+      "stainDark": "#A8863F",
+      "hair": "neat",
+      "acc": [
+        "glasses-round"
+      ],
+      "outfit": "#33453A",
+      "skin": "#F3E4D2",
+      "need": "mild",
+      "story": [
+        "죄송해요, 늦게 와서. 퇴근하고 한참 서 있었어요. 여기 불이 켜져 있는 걸 보고요.",
+        "오늘 하루에 “괜찮아요”를 몇 번 말했는지 모르겠어요. 열두 번? 세다가 그만뒀어요.",
+        "웃는 얼굴이 이제 굳어요. 화장실 거울에서 제 얼굴이 낯설었어요. 이게 내 얼굴 맞나 싶고요.",
+        "이 얼룩, 원래 이렇게 안 떨어지나요. 하루 종일 문지르고 있는데요."
+      ],
+      "after": {
+        "cool": "시원해요. 얼굴에 굳은 건 좀 풀렸어요. 그런데 마음은 아직 화장실 거울 앞에 서 있는 것 같네요.",
+        "mild": "아… 이상하다. 안 뜨거운데도 좀 녹네요. “괜찮아요” 대신 다른 말을 하고 싶어지네요. 뭐가 좋을까요.",
+        "warm": "따뜻해서 좋은데, 저 지금 웃고 있네요. 또. 습관이 무섭네요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "여기서는 “괜찮다”는 말 안 해도 돼요. 그냥 앉아 있어요.",
+          "reply": "…아무 말도 안 했는데, 왜 이렇게 편하지. 여기 앉아 있을게요. 조금만요."
+        },
+        {
+          "cat": "인정",
+          "text": "굳은 얼굴도 당신 얼굴이에요. 버릴 얼굴 아니에요.",
+          "reply": "그 말, 거울 앞에 붙여 두고 싶네요. 버릴 얼굴 아니라고."
+        },
+        {
+          "cat": "다음",
+          "text": "내일은 “괜찮아요” 대신 “조금 힘들어요”를 한 번만 써 보세요.",
+          "reply": "한 번이면… 해 볼 수 있을 것 같아요. 내선 전화 걸 때 한 번 정도는요."
+        }
+      ]
+    },
+    {
+      "id": "seoyeon",
+      "name": "서연",
+      "age": 24,
+      "role": "프리랜서 디자이너",
+      "arrive": "23:26",
+      "stain": "혼자 삼킨 서운함",
+      "stainColor": "#8C6E7E",
+      "stainDark": "#6B4F5E",
+      "hair": "long",
+      "acc": [
+        "ear-dot"
+      ],
+      "outfit": "#3E4A44",
+      "skin": "#F7EBDC",
+      "need": "warm",
+      "story": [
+        "여기 얼룩 빼는 데 맞죠? 저, 이거 안 뺐으면 좋겠는데요. 그런 것도 되나요.",
+        "친구가 약속을 세 번 미뤘어요. 세 번 다 “미안, 꼭 갚을게”라고 했고, 저는 세 번 다 “괜찮아”라고 했어요.",
+        "괜찮지 않았는데. 그 말이 목에서 안 내려가서 밥이 잘 안 넘어가요. 서운함이 이렇게 큰 덩어리인 줄 몰랐어요.",
+        "물에 빠뜨리면 사라질까요. 아니, 사라지는 건 좀… 아닌 것 같아요."
+      ],
+      "after": {
+        "cool": "차가운 얼룩이 됐어요. 좀 낫긴 한데, 아직 목에 걸려 있어요. 차가워서 더 단단해진 것 같기도 하고요.",
+        "mild": "살짝 풀렸어요. 이제 목이 좀 부드러운데, 말은 아직 안 나와요.",
+        "warm": "아… 목에서 내려가요. 서운했다고, 이제 말할 수 있을 것 같아요. 없애 달라고 했는데, 꺼내 주셨네요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "서운한 건 안 없어져도 돼요. 없애려고 해서 목에 걸린 거예요.",
+          "reply": "없애야 하는 줄 알았어요. 그냥 두는 게 맞는 거구나. 좀 편해졌어요."
+        },
+        {
+          "cat": "인정",
+          "text": "세 번 미룬 사람이 아니라, 세 번 기다린 사람이에요.",
+          "reply": "…세 번 기다린 사람. 그렇게 불러도 되나요. 그럼 오늘 밤에 보내 볼게요."
+        },
+        {
+          "cat": "다음",
+          "text": "“괜찮아” 대신 “나 좀 서운했어”라고 보내 봐요. 오늘 밤에요.",
+          "reply": "지금 보내면… “나 좀 서운했어”라고만 할래요. 나머지는 다음에요."
+        }
+      ]
+    },
+    {
+      "id": "jeongwoo",
+      "name": "정우",
+      "age": 26,
+      "role": "취준생 · 면접 전날",
+      "arrive": "23:38",
+      "stain": "잠 못 드는 내일 걱정",
+      "stainColor": "#6B7787",
+      "stainDark": "#4E5A6A",
+      "hair": "messy",
+      "acc": [
+        "hood"
+      ],
+      "outfit": "#2E5242",
+      "skin": "#F1DFCB",
+      "need": "mild",
+      "story": [
+        "문 안 닫으셨어요? 다행이다. 저 집이 여기서 두 정거장이에요. 어제도 이 시간에 지나갔어요.",
+        "내일 면접인데, 새벽 두 시까지 시나리오를 쓰고 있어요. 이렇게 물으면 저렇게, 저렇게 물으면 이렇게.",
+        "다 써 놓고 보면 하나도 안 맞아요. 무서운 건 질문이 아니라, 제가 대답을 못 하고 서 있는 그 3초예요.",
+        "이거 씻으면 좀 잘 수 있을까요. 내일 얼굴에 티 안 나게요."
+      ],
+      "after": {
+        "cool": "시원한데, 머리가 더 맑아져서요. 맑아지니까 걱정이 더 잘 보여요.",
+        "mild": "아… 몸이 무거워지는 게 좋네요. 면접관 질문은 내일 만나요. 지금은… 걱정도 좀 자야겠다.",
+        "warm": "따뜻하네요. 그런데 지금 저는 더위보다 잠이 필요한가 봐요. 한 시간만이라도요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "여기서 한 시까지 자고 가요. 세탁은 끝났고, 남은 시간은 당신 거예요.",
+          "reply": "여기서 자도 돼요? …그럼 좀 앉아 있을게요. 아니, 눕고 싶어요. 한 시간만요."
+        },
+        {
+          "cat": "인정",
+          "text": "그 3초는 내일의 당신이 버텨요. 오늘 미리 망치지 않아도 돼요.",
+          "reply": "미리 망치지 않아도 된다… 그거 괜찮은 문장이네요. 외워 갈게요."
+        },
+        {
+          "cat": "다음",
+          "text": "면접관 질문은 내일 만나요. 오늘은 답 대신 잠을 준비해요.",
+          "reply": "답 대신 잠. 오늘은 그걸 준비할게요. 그게 더 어려울 것 같지만요."
+        }
+      ]
+    },
+    {
+      "id": "chaewon",
+      "name": "채원",
+      "age": 21,
+      "role": "대학생 · 2학년",
+      "arrive": "23:06",
+      "stain": "거절 못 한 얼룩",
+      "stainColor": "#C98E6B",
+      "stainDark": "#A87050",
+      "hair": "ponytail",
+      "acc": [
+        "hairpin",
+        "ear-hoop"
+      ],
+      "outfit": "#43503F",
+      "skin": "#F7EBDC",
+      "need": "warm",
+      "story": [
+        "저기… 아직 안 닫으셨죠? 다행이다. 발이 저절로 왔어요.",
+        "오늘 하루에 부탁을 네 번 받았어요. 동아리 단톡방에서요. 다 “네”라고 답했어요. 손이 먼저 눌렀어요.",
+        "집에 와서 달력을 봤는데, 이번 주에 남의 일이 아홉 개 적혀 있더라고요. 제 일은 하나도 없었고요.",
+        "얼룩이 목까지 올라온 것 같아요. “안 돼요”라는 말을 한 번도 못 해서 그런가 봐요."
+      ],
+      "after": {
+        "cool": "시원해요. 그런데 시원하니까 더 또렷해요. 내일 또 부탁이 오면, 또 “네”라고 할 것 같아서요.",
+        "mild": "조금 풀렸어요. “안 돼요”가 목 뒤에 있는데, 아직 입 앞까지는 안 나와요.",
+        "warm": "아… 목에서 내려갔어요. 이상하게 “안 돼요”가 이제 그냥 말이에요. 무서운 말이 아니네요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "오늘은 아무 부탁도 들어주지 않아도 돼요. 여기 있는 동안은요.",
+          "reply": "그럼… 여기 앉아만 있을게요. 아무것도 안 해도 되는 거, 오랜만이에요."
+        },
+        {
+          "cat": "인정",
+          "text": "남의 일 아홉 개를 해내는 사람이에요. 그건 진짜 힘이에요. 이제 값을 매겨도 돼요.",
+          "reply": "값을… 매겨도 되나요. 제 시간이 공짜가 아니라는 말, 처음 들어요."
+        },
+        {
+          "cat": "다음",
+          "text": "내일 첫 부탁엔 “오늘은 안 돼요” 한 번만. 이유는 안 써도 돼요.",
+          "reply": "이유를 안 써도 되는 거예요? 그럼 그 한 마디는… 해 볼 수 있을 것 같아요."
+        }
+      ]
+    },
+    {
+      "id": "sua",
+      "name": "수아",
+      "age": 19,
+      "role": "새내기 · 1학년",
+      "arrive": "23:21",
+      "stain": "SNS 비교 얼룩",
+      "stainColor": "#6E8BA0",
+      "stainDark": "#55708A",
+      "hair": "wavy",
+      "acc": [
+        "hairband"
+      ],
+      "outfit": "#3E4C58",
+      "skin": "#F5E6D4",
+      "need": "cool",
+      "story": [
+        "혹시… 여기 몇 시까지 하세요? 아직 불이 안 꺼졌길래 뛰어왔어요.",
+        "새벽 두 시까지 인스타를 봤어요. 아는 얼굴들이 다 어디서 뭘 하고 있더라고요. 저만 아무 데도 없는 것 같았어요.",
+        "제 사진을 올리려다 지웠어요. 열 번은 넘게요. 이 화면에 저를 넣으면, 비교당할 것 같아서요.",
+        "이거… 손으로 만지면 지워지나요. 아니면 물로만 되나요."
+      ],
+      "after": {
+        "cool": "아, 시원해요. 화면이 꺼진 것 같아요. 30분만 안 보면 좋겠는데, 그게 제일 어려워요.",
+        "mild": "따뜻하니까 좀 슬퍼져요. 슬픈 게 나쁜 건 아닌데, 지금은 좀 부담스러워요.",
+        "warm": "따뜻한데 자꾸 남의 얼굴이 떠올라요. 온도랑 상관없이 제가 계속 보고 있었나 봐요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "오늘은 아무 데도 안 가도 돼요. 여기, 아무도 안 보는 자리예요.",
+          "reply": "아무도 안 보는 자리… 그럼 좀 편하게 앉아도 돼요? 자세를 못 잡고 있었어요."
+        },
+        {
+          "cat": "인정",
+          "text": "스무 살의 당신은 지금 여기 있어요. 그거면 오늘은 충분해요.",
+          "reply": "여기 있다고… 말해 주니까, 이상하게 눈물이 나요. 별거 아닌데요."
+        },
+        {
+          "cat": "다음",
+          "text": "내일 아침엔 인스타 대신 창문을 한 번 열어 봐요. 5분만요.",
+          "reply": "창문… 5분이면 할 수 있겠다. 알람도 맞춰 둘게요."
+        }
+      ]
+    },
+    {
+      "id": "minjae",
+      "name": "민재",
+      "age": 25,
+      "role": "공무원 준비 3년차",
+      "arrive": "23:31",
+      "stain": "가족 기대 얼룩",
+      "stainColor": "#B08A4E",
+      "stainDark": "#8E6C34",
+      "hair": "crop",
+      "acc": [
+        "glasses-thin"
+      ],
+      "outfit": "#4A4438",
+      "skin": "#F1E0CE",
+      "need": "mild",
+      "story": [
+        "늦게 와서 죄송해요. 집에서 나오는데, 엄마가 아직 안 주무시고 계셨어요.",
+        "오늘 성적표가 나왔어요. 0.5점 모자라서 또 다음 기회래요. 엄마는 아무 말도 안 하셨어요. 그게 더 무서웠어요.",
+        "제 방 책상 위에 3년치 문제집이 있어요. 다 제 이름으로 된 건데, 왜 남의 숙제 같은지 모르겠어요.",
+        "이 얼룩, 빨면 제가 원하는 색으로 돌아올까요. 아니면 그냥 깨끗해지기만 하나요."
+      ],
+      "after": {
+        "cool": "차갑네요. 머리는 맑아졌는데, 이상하게 더 외로워요. 집이 생각나요.",
+        "mild": "아… 이 온도 좋네요. 누가 옆에 있어 주는 것 같아요. 말 안 해도 그냥요.",
+        "warm": "따뜻해서 좋은데, 자꾸 죄송해져요. 제가 뭘 받을 자격이 있나 싶고요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "오늘은 아무 성적도 안 내도 돼요. 여기선 아들도, 수험생도 아니에요.",
+          "reply": "그럼 오늘만… 아무도 아닌 사람으로 앉아 있을게요. 조금만요."
+        },
+        {
+          "cat": "인정",
+          "text": "3년을 버틴 사람이에요. 0.5점은 그 3년을 지우지 못해요.",
+          "reply": "0.5점이… 3년을 못 지운다고요? 그렇게 말해 주는 사람은 처음이에요."
+        },
+        {
+          "cat": "다음",
+          "text": "내일 엄마한테 “나 좀 힘들어”라고 먼저 말해 봐요. 성적 말고요.",
+          "reply": "성적 말고… 그게 제일 어려울 것 같아요. 그래도 해 볼게요."
+        }
+      ]
+    },
+    {
+      "id": "yerin",
+      "name": "예린",
+      "age": 23,
+      "role": "직장 2년차",
+      "arrive": "23:09",
+      "stain": "이별 잔향 얼룩",
+      "stainColor": "#A87F92",
+      "stainDark": "#865F73",
+      "hair": "bun",
+      "acc": [
+        "ear-hoop"
+      ],
+      "outfit": "#4C4148",
+      "skin": "#F7EBDC",
+      "need": "warm",
+      "story": [
+        "안녕하세요. 여기… 냄새도 빼 주시나요? 옷에 밴 거요.",
+        "한 달 전에 헤어졌어요. 그 사람이 쓰던 섬유유연제를 제가 아직 쓰고 있어요. 빨래할 때마다 그 냄새가 나서요.",
+        "오늘은 마트에서 다른 걸 집었어요. 그런데 계산대에서 다시 내려놨어요. 바꾸는 게 왜 이렇게 무섭죠.",
+        "이 얼룩, 완전히 없애면… 그 사람도 없어지는 것 같아서요. 그건 좀 아닌 것 같은데."
+      ],
+      "after": {
+        "cool": "차가워요. 냄새는 좀 옅어졌는데, 마음은 더 또렷해졌어요. 이별이 아직 여기 있네요.",
+        "mild": "미지근하니까 좀 나아요. 냄새가 희미해지는 게, 생각보다 괜찮네요.",
+        "warm": "따뜻해서… 조금 울어도 될까요. 냄새가 아니라, 제가 그 사람을 그리워한 거였네요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "오늘은 안 바꿔도 돼요. 같은 유연제를 한 번 더 써도 괜찮아요.",
+          "reply": "한 번 더 써도 되나요. 그렇게 허락받고 싶었어요. 이상하죠."
+        },
+        {
+          "cat": "인정",
+          "text": "그 냄새를 아직 쓰는 건 못 잊어서가 아니라, 다정했던 사람이었으니까요.",
+          "reply": "다정했던 사람… 맞아요. 나쁜 사람이라서 잊는 게 아니었는데. 그게 제일 힘들었어요."
+        },
+        {
+          "cat": "다음",
+          "text": "내일 마트에서 새 유연제 하나 집어 보세요. 안 써도 돼요, 그냥 집어만 봐요.",
+          "reply": "집어만 보는 거… 그거라면 할 수 있을 것 같아요. 뚜껑만 열어 볼게요."
+        }
+      ]
+    },
+    {
+      "id": "taeo",
+      "name": "태오",
+      "age": 31,
+      "role": "스타트업 디자이너",
+      "arrive": "23:47",
+      "stain": "번아웃 얼룩",
+      "stainColor": "#8A8578",
+      "stainDark": "#6A6659",
+      "hair": "short",
+      "acc": [
+        "headphones",
+        "stubble"
+      ],
+      "outfit": "#3A3F3A",
+      "skin": "#EFDCC7",
+      "need": "cool",
+      "story": [
+        "죄송합니다. 여기 불이 켜져 있어서요. 저 지금 좀… 이상한 상태예요.",
+        "오늘 하루 종일 커서만 움직였어요. 뭘 만들었는지는 기억이 안 나요. 저장은 했는데, 제가 한 건지도 모르겠어요.",
+        "집에 가면 또 열어 볼 것 같아서 못 가겠어요. 좋아하던 것도 이제 잘 모르겠고요. 이게 번아웃인가요.",
+        "이거… 씻으면 좀 사람 같아질까요. 지금은 제가 사람인지도 모르겠어요."
+      ],
+      "after": {
+        "cool": "시원하네요. 머리가 비워지는 게 이렇게 좋은 건 줄 몰랐어요. 아무 생각도 안 나요. 좋아요.",
+        "mild": "따뜻하니까 잠이 와요. 잠이 오는 게 이렇게 무서운 줄 알았으면… 여기서 자면 안 되죠?",
+        "warm": "따뜻한데, 이상하게 눈물이 나요. 별로 슬프지도 않은데. 몸이 먼저 우네요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "오늘은 아무것도 안 만들어도 돼요. 여기서 30분, 아무것도 안 해도 돼요.",
+          "reply": "아무것도 안 하기… 그거 해 볼게요. 진짜로 아무것도 안 하는 거요."
+        },
+        {
+          "cat": "인정",
+          "text": "6년 동안 만든 건 사라지지 않아요. 오늘 하루 쉬어도 그건 남아요.",
+          "reply": "남아 있다고… 그거 확인하고 싶었어요. 아무것도 안 남은 것 같아서요."
+        },
+        {
+          "cat": "다음",
+          "text": "내일 아침에 제일 먼저, 저장 안 한 파일 하나만 닫아 봐요.",
+          "reply": "닫아 보라니… 무섭지만, 그거 하나는 할 수 있겠네요. 하나만요."
+        }
+      ]
+    },
+    {
+      "id": "nayun",
+      "name": "나윤",
+      "age": 21,
+      "role": "대학생 · 첫 발표",
+      "arrive": "23:17",
+      "stain": "첫 도전 떨림 얼룩",
+      "stainColor": "#C4715B",
+      "stainDark": "#A05440",
+      "hair": "ponytail",
+      "acc": [
+        "cap"
+      ],
+      "outfit": "#4A4438",
+      "skin": "#F4E3D0",
+      "need": "mild",
+      "story": [
+        "여기… 세탁소죠? 저 바깥에서 다섯 번 왔다 갔다 했어요.",
+        "내일 처음으로 사람들 앞에서 발표해요. 공모전이에요. 이십 명 앞에서요. 손이 계속 이래요.",
+        "대본을 스무 번 읽었어요. 그런데도 제 목소리가 남의 목소리 같아요. 떨지 않으려고 연습한 게 아니라, 떠는 걸 들키지 않으려고 연습했어요.",
+        "이 얼룩, 떨림도 같이 빨아 가나요. 아니면 제가 그냥 들고 나가야 하나요."
+      ],
+      "after": {
+        "cool": "시원해요. 손은 좀 멈췄는데, 목은 아직 얼어 있어요. 내일 목이 안 풀리면 어떡하죠.",
+        "mild": "아, 좋네요. 옆에 누가 서 있는 것 같아요. 무대에 저 혼자 서는 게 아니라는 느낌이요.",
+        "warm": "따뜻해서 좀 풀렸어요. 그런데 더 떨려요. 기대하는 사람이 생기니까요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "오늘은 대본 안 봐도 돼요. 스무 번 읽었으면 충분해요.",
+          "reply": "충분하다고… 아무도 그렇게 말해 준 적 없어요. 다들 더 하라고만 했는데."
+        },
+        {
+          "cat": "인정",
+          "text": "떠는 목소리도 당신 목소리예요. 그걸로 발표해도 돼요.",
+          "reply": "떠는 목소리로… 발표해도 되는 거예요? 그럼 대본에 “여기서 떨 수 있음”이라고 써 둘래요."
+        },
+        {
+          "cat": "다음",
+          "text": "내일 무대에 오르기 전에, 손을 한 번 펴고 숨을 세 번 쉬어요. 그것만 기억해요.",
+          "reply": "손 펴고, 숨 세 번. 그거면… 기억할 수 있을 것 같아요. 외울게요."
+        }
+      ]
+    },
+    {
+      "id": "junseo",
+      "name": "준서",
+      "age": 27,
+      "role": "영업팀 3년차",
+      "arrive": "23:35",
+      "stain": "혼자 삭힌 화 얼룩",
+      "stainColor": "#9C6A55",
+      "stainDark": "#7C4E3C",
+      "hair": "neat",
+      "acc": [
+        "stubble",
+        "collar-open"
+      ],
+      "outfit": "#3F4842",
+      "skin": "#EFDBC5",
+      "need": "warm",
+      "story": [
+        "죄송해요, 이 시간에. 회식 끝나고 그냥 걸었어요. 발이 여기까지 왔네요.",
+        "오늘 회의에서 팀장이 제 기획을 자기 걸로 발표했어요. 저는 옆에서 웃고 있었어요. 아무 말도 못 했어요.",
+        "집에 오는 버스에서 계속 그 장면만 떠올랐어요. 화가 나는데, 화내는 제가 더 싫어서 혼자 삭혔어요. 삭히니까 배가 아프더라고요.",
+        "이거… 씻으면 화가 없어지는 건가요. 아니면 저 대신 여기 두고 가면 되나요."
+      ],
+      "after": {
+        "cool": "차갑네요. 화는 좀 가라앉았는데, 그 사람 얼굴이 더 선명해졌어요. 시원한 게 능사가 아니네요.",
+        "mild": "조금 풀려요. 화가 나는 게 틀린 게 아니라는 생각이 조금 들고요.",
+        "warm": "아… 배가 좀 편해졌어요. 화를 안 없애도 되는 거였네요. 오늘 처음 알았어요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "오늘은 화내지 않아도 돼요. 혼자 삭힌 것만으로도 오늘은 충분히 힘들었어요.",
+          "reply": "충분히… 힘들었다고 인정해 주는 사람이 필요했어요. 그게 저였으면 좋겠는데."
+        },
+        {
+          "cat": "인정",
+          "text": "웃고 있던 사람이 아니라, 화를 참은 사람이에요. 그건 약한 게 아니에요.",
+          "reply": "약한 게 아니라니… 그 말 들으니까 눈물이 나네요. 화가 나서가 아니고요."
+        },
+        {
+          "cat": "다음",
+          "text": "내일 그 기획서에 당신 이름 한 줄만 넣어 달라고 말해 봐요. 딱 한 줄이요.",
+          "reply": "한 줄… 그거면 말할 수 있을 것 같아요. “제 이름 넣어 주세요”라고요."
+        }
+      ]
+    },
+    {
+      "id": "harin",
+      "name": "하린",
+      "age": 26,
+      "role": "요양보호사 3년차",
+      "arrive": "23:41",
+      "stain": "미안함 과다 얼룩",
+      "stainColor": "#9AA88A",
+      "stainDark": "#78876A",
+      "hair": "long",
+      "acc": [
+        "scarf",
+        "ear-dot"
+      ],
+      "outfit": "#3B4A42",
+      "skin": "#F6E8D6",
+      "need": "cool",
+      "story": [
+        "안녕하세요… 저, 혹시 여기서 뭐 사야 하나요? 아니, 그게 아니라, 죄송해요.",
+        "오늘 어르신 한 분이 밥을 안 드셨어요. 제가 드린 게 입에 안 맞았나 봐요. 하루 종일 그 생각만 했어요.",
+        "제가 하루에 몇 번 “죄송합니다”를 하는지 세어 봤어요. 오늘은 서른두 번이었어요. 그중에 진짜 사과는 두 번이었어요.",
+        "이 얼룩은… 제가 지은 게 아닌데, 제가 계속 문지르고 있었어요. 이상하죠."
+      ],
+      "after": {
+        "cool": "시원해요. 제 잘못이 아니라는 걸, 몸이 먼저 아는 것 같아요. 머리는 아직 믿지 못하지만요.",
+        "mild": "따뜻하니까 위로가 되는데, 위로받을 자격이 있나 싶어서 또 미안해져요.",
+        "warm": "따뜻해서 좋은데, 자꾸 “죄송합니다”가 나와요. 습관이 이렇게 무섭네요."
+      },
+      "words": [
+        {
+          "cat": "쉼",
+          "text": "오늘은 아무한테도 미안하다고 말하지 않아도 돼요. 여기선요.",
+          "reply": "그럼… 오늘 처음으로 미안하다는 말을 안 해 봐도 될까요. 이상하게 숨이 편해요."
+        },
+        {
+          "cat": "인정",
+          "text": "서른두 번 중 두 번만 진짜 사과였다면, 나머지 서른 번은 당신이 만든 게 아니에요.",
+          "reply": "제가 만든 게 아니라니… 그럼 그 서른 번은 누가 만든 거죠. 어디서 배운 걸까요."
+        },
+        {
+          "cat": "다음",
+          "text": "내일 아침, 어르신께 “잘 주무셨어요”를 먼저 말해 봐요. 사과 말고요.",
+          "reply": "사과 말고… “잘 주무셨어요”. 그건 말할 수 있을 것 같아요. 그게 더 자연스럽고요."
+        }
+      ]
+    }
+  ];
+
+  let ROSTER = DEFAULT_GUESTS.slice();   // 지금 이 가게의 손님 명부
+  let ROSTER_SOURCE = 'builtin';         // 'builtin' | 'guests.json'
+  ROSTER.sort((a,b)=> String(a.arrive).localeCompare(String(b.arrive)));  // 도감은 문이 열린 순서대로
+
+  const TEMPS = {
+    cool:{ label:'차갑게 식히기', desc:'열을 낮추고 한 발 물러나요', temp:'15℃', receipt:'냉수 15℃', key:'냉수' },
+    mild:{ label:'미지근하게 달래기', desc:'옆에 오래 앉아 있어요', temp:'32℃', receipt:'미온수 32℃', key:'미온수' },
+    warm:{ label:'따뜻하게 안아주기', desc:'녹여서 꺼내 줘요', temp:'40℃', receipt:'온수 40℃', key:'온수' }
+  };
+  const TYPES = {
+    '쉼':{ name:'곁에 오래 앉아 있는 온기',
+           line:'당신은 말보다 곁에 있는 사람이에요. 오늘 네 사람은, 당신이 아무 말 없이 옆에 있어 준 시간을 기억하고 갔어요.' },
+    '인정':{ name:'있는 그대로를 알아보는 온기',
+           line:'당신은 있는 그대로를 알아보는 사람이에요. 오늘 건넨 말들은 아마 오래 남을 거예요. 누군가 자기 얼굴을 처음으로 인정받았으니까요.' },
+    '다음':{ name:'오늘을 내일로 넘겨 주는 온기',
+           line:'당신은 오늘을 내일로 넘겨 주는 사람이에요. 서두르지 않고, 대신 방향 하나를 쥐여 주는 온도. 그게 오늘 네 사람에게는 제일 필요했어요.' },
+    'mixed':{ name:'사람마다 온도를 맞춰 내는 사람',
+           line:'당신은 사람마다 다른 온도를 골라 내는 사람이에요. 같은 위로를 네 번 반복하지 않았으니까요. 그게 제일 어려운 일이에요.' }
+  };
+  const CLOSING = '…그리고 이제, 세탁소 주인의 마음도 오늘은 여기 잠깐 맡겨 두고 가세요.';
+
+  /* ════════════════════════════════════════════
+     상태
+     ════════════════════════════════════════════ */
+  const state = {
+    i:0, line:0, phase:'title', temp:null, wordIdx:null,
+    results:[], muted:false, typing:false, timer:null, finished:false,
+    round:[], metBefore:0, reactStep:0
+  };
+  const $ = (s, r)=> (r||document).querySelector(s);
+  const el = {
+    app:$('#app'),
+    screens:{ title:$('#screenTitle'), play:$('#screenPlay'), ending:$('#screenEnding') },
+    stage:$('#stage'), dock:$('#dock'),
+    clock:$('#hudClock'), queue:$('#hudQueue'),
+    receiptBox:$('#receiptBox'), endClock:$('#endClock'), endNote:$('#endNote'),
+    mute:$('#btnMute'), icoSound:$('#icoSound'), cv:$('#cv'),
+    dex:$('#dex'), dexGrid:$('#dexGrid'), dexDetail:$('#dexDetail'),
+    dexBar:$('#dexBarFill'), dexLede:$('#dexLede')
+  };
+
+  /* ════════════════════════════════════════════
+     손님 도감 · 판 구성 · guests.json 자동 갱신
+     ════════════════════════════════════════════ */
+  const DEX_KEY = 'laundry-dex-v2';
+  const dex = { met:{} };
+
+  function loadDex(){
+    try{
+      const raw = localStorage.getItem(DEX_KEY);
+      if(!raw) return;
+      const o = JSON.parse(raw);
+      if(o && o.met && typeof o.met === 'object') dex.met = o.met;
+    }catch(e){ /* 저장소를 못 쓰는 브라우저면 이번 판만 기억하고 넘어가요 */ }
+  }
+  function saveDex(){
+    try{ localStorage.setItem(DEX_KEY, JSON.stringify({ v:2, met:dex.met })); }catch(e){}
+  }
+  const metCount = ()=> ROSTER.filter(g=> dex.met[g.id]).length;
+  const cur = ()=> state.round[state.i];
+
+  function shuffle(list){
+    const a = list.slice();
+    for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; }
+    return a;
+  }
+  /* 이번 판 손님 4명 — 아직 도감에 없는 손님을 먼저, 다 만났으면 랜덤 */
+  function pickRound(){
+    const unmet = shuffle(ROSTER.filter(g=> !dex.met[g.id]));
+    const met   = shuffle(ROSTER.filter(g=>  dex.met[g.id]));
+    let picks = unmet.slice(0, 4);
+    if(picks.length < 4) picks = picks.concat(met.slice(0, 4 - picks.length));
+    const prev = (state.round || []).map(g=> g.id).join('|');
+    if(prev && picks.map(g=> g.id).join('|') === prev){
+      const outside = ROSTER.filter(g=> picks.indexOf(g) === -1);
+      if(outside.length) picks[Math.floor(Math.random()*picks.length)] = outside[Math.floor(Math.random()*outside.length)];
+    }
+    return picks.sort((a,b)=> String(a.arrive).localeCompare(String(b.arrive)));
+  }
+
+  /* ── guests.json — 웹에서만, 캐시 없이 ── */
+  const IS_HTTP = location.protocol === 'http:' || location.protocol === 'https:';
+  let syncing = null;
+
+  function validGuest(g){
+    return !!(g && typeof g.id === 'string' && g.id && typeof g.name === 'string'
+      && Array.isArray(g.story) && g.story.length >= 2
+      && g.after && g.after.cool && g.after.mild && g.after.warm
+      && Array.isArray(g.words) && g.words.length === 3
+      && g.words.every(w=> w && w.text && w.reply));
+  }
+  function adoptGuests(raw){
+    const list = (raw && Array.isArray(raw.guests)) ? raw.guests : (Array.isArray(raw) ? raw : null);
+    if(!list) return false;
+    const seen = {}, clean = [];
+    list.forEach(g=>{
+      if(!validGuest(g) || seen[g.id]) return;
+      seen[g.id] = 1;
+      g.age = Number(g.age) || '';
+      g.arrive = g.arrive || '23:00';
+      g.stain = g.stain || '이름 없는 얼룩';
+      g.stainColor = g.stainColor || '#8E9BB3';
+      g.stainDark = g.stainDark || g.stainColor;
+      g.hair = g.hair || 'bob';
+      g.acc = Array.isArray(g.acc) ? g.acc : [];
+      g.outfit = g.outfit || '#2E5242';
+      g.skin = g.skin || '#F7EBDC';
+      g.need = (g.need === 'cool' || g.need === 'mild' || g.need === 'warm') ? g.need : 'mild';
+      g.words.forEach(w=>{ if(w.cat !== '쉼' && w.cat !== '인정' && w.cat !== '다음') w.cat = '쉼'; });
+      clean.push(g);
+    });
+    if(clean.length < 4) return false;
+    clean.sort((a,b)=> String(a.arrive).localeCompare(String(b.arrive)));
+    const before = ROSTER.map(g=>g.id).join('|');
+    ROSTER = clean;
+    ROSTER_SOURCE = 'guests.json';
+    if(before !== ROSTER.map(g=>g.id).join('|')) onRosterChanged(); else syncCounts();
+    return true;
+  }
+  async function syncGuests(force){
+    if(!IS_HTTP) return false;            // file://·오프라인이면 내장 목록으로 조용히 동작
+    if(syncing && !force) return false;
+    syncing = (async ()=>{
+      try{
+        const res = await fetch('./guests.json?v=' + Date.now(), { cache:'no-store' });
+        if(!res.ok) return false;
+        return adoptGuests(await res.json());
+      }catch(e){ return false; }
+    })();
+    try{ return await syncing; } finally { syncing = null; }
+  }
+  function withTimeout(p, ms){
+    return Promise.race([ p, new Promise(resolve=> setTimeout(()=> resolve(false), ms)) ]);
+  }
+  function onRosterChanged(){
+    syncCounts();
+    if(el.dex.classList.contains('is-open')) renderDex();
+  }
+
+  /* ── 도감 화면 ── */
+  function syncCounts(){
+    const n = metCount(), total = ROSTER.length;
+    document.querySelectorAll('.dex-count').forEach(node=>{ node.textContent = n + '/' + total; });
+    document.querySelectorAll('.hud__dex').forEach(btn=>{ btn.classList.toggle('is-full', total > 0 && n >= total); });
+  }
+  function shortDate(ts){
+    const d = ts ? new Date(ts) : new Date();
+    const p = v=> String(v).padStart(2,'0');
+    return `${d.getMonth()+1}.${p(d.getDate())}`;
+  }
+  function dexCard(g, i){
+    const m = dex.met[g.id];
+    if(!m){
+      return `<li class="dexcard is-locked" data-idx="${i}">
+        <span class="dexcard__p">${silhouette()}</span>
+        <span class="dexcard__n">???</span>
+        <span class="dexcard__s">아직 만나지<br>못한 손님</span>
+        <span class="dexcard__t">— / ${ROSTER.length}</span>
+      </li>`;
+    }
+    const tp = TEMPS[m.temp] || TEMPS.mild;
+    return `<li class="dexcard" data-dex="${g.id}" data-idx="${i}" tabindex="0" role="button"
+        aria-label="${g.name} 손님 카드, ${g.stain}, ${tp.receipt} · ${m.cat}">
+        <span class="dexcard__p">${portrait(g)}</span>
+        <span class="dexcard__n">${g.name} <em>${g.age}</em></span>
+        <span class="dexcard__s"><i style="background:${g.stainColor}"></i>${g.stain}</span>
+        <span class="dexcard__t"><b>${tp.receipt}</b> · ${m.cat}</span>
+      </li>`;
+  }
+  function renderDex(){
+    const n = metCount(), total = ROSTER.length;
+    $('#dexCount').textContent = n + '/' + total;
+    el.dexBar.style.width = (total ? (n / total * 100) : 0) + '%';
+    el.dexLede.textContent =
+      n === 0 ? '아직 만난 손님이 없어요. 문을 열면 오늘의 손님이 찾아와요.'
+      : n >= total ? `손님 ${total}명을 모두 만났어요. 이제는 누가 올지 모르는 밤이에요.`
+      : `${total - n}명의 손님이 아직 이 가게를 모르고 있어요. 세탁소 문은 매일 밤 열려요.`;
+    el.dexGrid.innerHTML = ROSTER.map(dexCard).join('');
+    showDexDetail(null);
+  }
+  function showDexDetail(id){
+    if(!id){
+      el.dexDetail.innerHTML = `<p class="dex__hint">도감 카드를 누르면 그날 손님이 남긴 한마디를 볼 수 있어요.</p>`;
+      return;
+    }
+    const g = ROSTER.filter(x=> x.id === id)[0];
+    const m = g ? dex.met[g.id] : null;
+    if(!g || !m){ el.dexDetail.innerHTML = `<p class="dex__hint">아직 만나지 못한 손님이에요.</p>`; return; }
+    el.dexDetail.innerHTML = `<span class="dexcard__p">${portrait(g)}</span>
+      <div class="dex__detailmain">
+        <p class="dex__detailn">${g.name} · ${g.stain} · ${shortDate(m.at)}</p>
+        <p class="dex__detailq">“${m.memo || m.line}”</p>
+      </div>`;
+  }
+  function openDex(){
+    renderDex();
+    el.dex.classList.add('is-open');
+    el.dex.setAttribute('aria-hidden','false');
+    sfx.tap();
+  }
+  function closeDex(){
+    el.dex.classList.remove('is-open');
+    el.dex.setAttribute('aria-hidden','true');
+  }
+
+  /* ════════════════════════════════════════════
+     효과음 (WebAudio · 파일 없음)
+     ════════════════════════════════════════════ */
+  let ac = null;
+  function audio(){
+    if(state.muted) return null;
+    try{
+      if(!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if(ac.state === 'suspended') ac.resume();
+      return ac;
+    }catch(e){ return null; }
+  }
+  function tone(freq, dur, type, gain, delay){
+    const ctx = audio(); if(!ctx) return;
+    const t0 = ctx.currentTime + (delay||0);
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(gain || .05, t0 + .012);
+    g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t0); o.stop(t0 + dur + .02);
+  }
+  const sfx = {
+    tap(){ tone(560, .07, 'sine', .04); },
+    pick(){ tone(392, .1, 'sine', .05); tone(588, .12, 'sine', .035, .06); },
+    wash(){ tone(96, 2.4, 'sine', .035); tone(144, 2.4, 'triangle', .012, .1); },
+    done(){ tone(784, .1, 'sine', .045); tone(1176, .16, 'sine', .035, .09); },
+    stamp(){ tone(140, .12, 'triangle', .06); tone(96, .18, 'sine', .05, .02); },
+    end(){ tone(523, .18, 'sine', .05); tone(659, .18, 'sine', .045, .16); tone(784, .3, 'sine', .05, .32); }
+  };
+
+  /* ════════════════════════════════════════════
+     그림 — 손님 초상 (선화) · 세탁기
+     ════════════════════════════════════════════ */
+  /* 손님 초상 — 헤어 · 액세서리 · 옷 색만 바꿔 12명을 구분합니다 (선화) */
+  const HAIR = {
+    bob:`<path d="M33 62c0-18 12-31 27-31s27 13 27 31c0 2-.4 4-1 6-2-11-10-18-26-18s-24 7-26 18c-.6-2-1-4-1-6z" fill="#233A2D"/>
+         <path d="M34 60c-1 8 0 14 3 19l6-3c-3-5-4-10-4-16z" fill="#233A2D"/>
+         <path d="M86 60c1 8 0 14-3 19l-6-3c3-5 4-10 4-16z" fill="#233A2D"/>`,
+    neat:`<path d="M34 57c0-16 11-28 26-28 12 0 20 6 24 15 1 4 1 8 0 12-3-11-10-17-24-17-13 0-21 6-24 17-.8-3-1-6-2-9z" fill="#233A2D"/>
+`,
+    long:`<path d="M31 60c0-19 12.5-32 29-32s29 13 29 32c0 12 1.5 24 5 33l-13 3c1.8-11 1.4-20 1.4-30 0-13-9.4-20-22.4-20s-22.4 7-22.4 20c0 10-.4 19 1.4 30l-13-3c3.5-9 5-21 5-33z" fill="#233A2D"/>`,
+    messy:`<path d="M33 58c0-17 12-29 27-29 9 0 16 3.5 21 10l2-9 5 8 5-3-2 9 6 4-6 5c-2-12-11-19-25-19-13 0-22 6-25 17-2-1-3-2-4-3z" fill="#233A2D"/>
+           <path d="M36 52c4-13 14-20 26-20 10 0 17 4 21 11 2-3 3-7 3-7l3 8-5 6z" fill="#2E4A39"/>`,
+    ponytail:`<path d="M33 60c0-18 12-30 27-30s27 12 27 30c0 2-.4 4-1 6-2-11-10-18-26-18s-24 7-26 18c-.6-2-1-4-1-6z" fill="#233A2D"/>
+              <path d="M85 52c6 6 9 16 8 27-1 11-4 19-9 23 1.6-10 3-19 2.6-27-.4-9-2.6-16-6-22z" fill="#233A2D"/>
+              <path d="M34 58c-2 8-2 15 1 21l6-3c-3-6-3-12-2-18z" fill="#233A2D"/>`,
+    wavy:`<path d="M30 66c-1-21 13-36 30-36s31 15 30 36c0 9 1 19 4 28-5 1-9-2-11-7 1.6-8 2-16 1-22-2.4-12-10.6-18-24-18s-21.6 6-24 18c-1 6-.6 14 1 22-2 5-6 8-11 7 3-9 4-19 4-28z" fill="#233A2D"/>`,
+    bun:`<path d="M34 58c0-16 11-27 26-27s26 11 26 27c0 2-.3 4-.8 6-2.6-10-10.4-16-25.2-16s-22.6 6-25.2 16c-.5-2-.8-4-.8-6z" fill="#233A2D"/>
+         <circle cx="60" cy="26" r="10" fill="#233A2D"/>
+         <path d="M50 33c6-2 14-2 20 0" stroke="#1B2C23" stroke-width="2" fill="none" opacity=".55"/>`,
+    crop:`<path d="M36.5 54c1.5-12.6 11-21.5 23.2-21.5 11.4 0 19.8 6.6 22.2 16.6 .7 2.8 .7 5.6 .3 8.4-2.4-6.8-8-10.4-17.6-10.4-5 0-9 1-12 2.8-2.4 1.4-3.8 3.6-4.4 6.2-3.4 0-7.2-1.2-11.7-2.1z" fill="#233A2D"/>`,
+    short:`<path d="M35 58c0-15 11-27 25-27 13 0 22 8 24 20 .6 3 .6 6 .1 9-1.8-8.4-9-13.4-21.6-13.4-9.6 0-16.6 4-19.6 11.6-2.6.4-5.6.2-7.9-.2z" fill="#233A2D"/>`
+  };
+
+  function portrait(g){
+    const hair = HAIR[g.hair] || HAIR.bob;
+    const outfit = g.outfit || '#2E5242';
+    const skin = g.skin || '#F7EBDC';
+    const accent = g.stainColor || '#8E9BB3';
+    const acc = (g.acc || []).map(k=>{
+      if(k === 'hood') return `<path d="M24 108c4-10 10-15 18-17l36 0c8 2 14 7 18 17z" fill="${outfit}" opacity=".92"/>`;
+      return ACC[k] || '';
+    }).join('');
+
+    return `<svg viewBox="0 0 120 120" role="img" aria-label="${g.name} 손님 그림">
+      <defs><radialGradient id="halo-${g.id}" cx="50%" cy="42%" r="52%">
+        <stop offset="0" stop-color="${accent}" stop-opacity=".26"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/>
+      </radialGradient></defs>
+      <circle cx="60" cy="58" r="52" fill="url(#halo-${g.id})"/>
+      <g transform="translate(60 68) scale(1.16) translate(-60 -68)">
+      <path d="M12 120c3-16 14-24 30-27l36 0c16 3 27 11 30 27z" fill="${outfit}"/>
+      <path d="M52 84h16v12c0 5-16 5-16 0z" fill="#EBD9C2"/>
+      <ellipse cx="60" cy="60" rx="26" ry="29" fill="${skin}"/>
+      ${hair}
+      <g stroke="#3A382F" stroke-width="2.1" stroke-linecap="round" fill="none">
+        <path d="M48 62c1.6-1.8 4-1.8 5.6 0"/>
+        <path d="M66 62c1.6-1.8 4-1.8 5.6 0"/>
+      </g>
+      <path d="M56 76c1.6 1.5 6.4 1.5 8 0" stroke="#B08A76" stroke-width="1.9" stroke-linecap="round" fill="none"/>
+      <circle cx="45" cy="71" r="4" fill="#C9714F" opacity=".13"/>
+      <circle cx="75" cy="71" r="4" fill="#C9714F" opacity=".13"/>
+      ${acc}
+      </g>
+    </svg>`;
+  }
+
+  const ACC = {
+    'glasses-round':`<g stroke="#2A2A25" stroke-width="2.2" fill="rgba(255,255,255,.22)">
+        <circle cx="50" cy="64" r="8.2"/><circle cx="70" cy="64" r="8.2"/>
+        <path d="M58.2 64h3.6" fill="none"/><path d="M41.8 62l-4-1.6M78.2 62l4-1.6" fill="none"/></g>`,
+    'glasses-thin':`<g stroke="#4E4B40" stroke-width="1.5" fill="none">
+        <rect x="41.6" y="56.4" width="16.8" height="13.2" rx="4"/>
+        <rect x="61.6" y="56.4" width="16.8" height="13.2" rx="4"/>
+        <path d="M58.4 62h3.2"/><path d="M41.6 60l-4-1.4M78.4 60l4-1.4"/></g>`,
+    'ear-dot':`<circle cx="88" cy="72" r="2.6" fill="#C08A4E"/>`,
+    'ear-hoop':`<circle cx="87" cy="74" r="4.2" fill="none" stroke="#C08A4E" stroke-width="1.7"/>`,
+    'hairpin':`<g stroke="#C9714F" stroke-width="2" stroke-linecap="round"><path d="M37 53l9-7"/><path d="M39.4 56l9-7"/></g>`,
+    'hairband':`<path d="M36 54c3-14 12-22 24-22s21 8 24 22" fill="none" stroke="#C08A4E" stroke-width="3" stroke-linecap="round" opacity=".92"/>`,
+    'headphones':`<path d="M31 64c0-18 13-31 29-31s29 13 29 31" fill="none" stroke="#2A2A25" stroke-width="2.6" stroke-linecap="round"/>
+        <rect x="26" y="57" width="10.5" height="19" rx="5.2" fill="#2A2A25"/>
+        <rect x="83.5" y="57" width="10.5" height="19" rx="5.2" fill="#2A2A25"/>
+        <rect x="28.5" y="60" width="5.5" height="13" rx="2.7" fill="#4C5A50" opacity=".85"/>
+        <rect x="86" y="60" width="5.5" height="13" rx="2.7" fill="#4C5A50" opacity=".85"/>`,
+    'cap':`<path d="M32 53.5c1-14 12-24 28-24s27 10 28 24z" fill="#B4705A"/>
+        <ellipse cx="60" cy="53.5" rx="30" ry="6.4" fill="#9E5F4B"/>
+        <circle cx="60" cy="30" r="2.2" fill="#9E5F4B"/>
+        <path d="M40 50c4-9 11-13 20-13" stroke="#C88872" stroke-width="1.6" fill="none" opacity=".8"/>`,
+    'stubble':`<path d="M46 79c2 7 8 11 14 11s12-4 14-11c-1 8-6.6 12-14 12s-13-4-14-12z" fill="#2A2A25" opacity=".16"/>`,
+    'scarf':`<path d="M43 88c5-2.6 11-4 17-4s12 1.4 17 4l-2.6 10.4C69.6 96 65 95 60 95s-9.6 1-14.4 3.4z" fill="#D9CBB2"/>
+        <path d="M50 97c3 1.6 7 2.4 10 2.4s7-.8 10-2.4" stroke="#C4B496" stroke-width="1.8" fill="none"/>`,
+    'collar-open':`<path d="M50 94l5 9M70 94l-5 9" stroke="#C9714F" stroke-width="2.4" stroke-linecap="round" fill="none"/>`
+  };
+
+  /* 아직 만나지 못한 손님 — 실루엣만 */
+  function silhouette(){
+    return `<svg viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M12 120c3-16 14-24 30-27l36 0c16 3 27 11 30 27z" fill="#D3C8B2"/>
+      <ellipse cx="60" cy="60" rx="26" ry="29" fill="#D3C8B2"/>
+      <path d="M34 60c0-17 11-29 26-29s26 12 26 29c0 2-.3 4-.9 6-2.2-10.6-10-17-25.1-17s-22.9 6.4-25.1 17c-.6-2-.9-4-.9-6z" fill="#C6BAA3"/>
+      <path d="M52 84h16v12c0 5-16 5-16 0z" fill="#CBC0AB"/>
+    </svg>`;
+  }
+
+  const STAIN_PATH = 'M50 8c16-4 30 6 28 20 14 4 16 20 6 28 8 10 0 24-12 26-4 12-20 14-28 6-12 6-26-2-26-14-14-2-18-18-6-26-6-10 2-22 14-24 2-8 10-14 24-16z';
+
+  function washer(g){
+    return `<svg class="washer" viewBox="0 0 220 220" role="img" aria-label="세탁기 · ${g.stain}">
+      <defs>
+        <clipPath id="drumClip"><circle cx="110" cy="110" r="85"/></clipPath>
+        <radialGradient id="drumG" cx="42%" cy="34%" r="72%">
+          <stop offset="0" stop-color="#1C3127"/><stop offset="1" stop-color="#0B1610"/>
+        </radialGradient>
+      </defs>
+      <circle cx="110" cy="110" r="101" fill="#1B3126" opacity=".14"/>
+      <circle cx="110" cy="110" r="98" fill="#20362B"/>
+      <circle cx="110" cy="110" r="89" fill="url(#drumG)"/>
+      <g clip-path="url(#drumClip)">
+        <g class="drum-spin">
+          <g transform="rotate(-9 110 110)">
+            <path class="cloth" d="M96 60 L84 60 L60 78 L70 98 L84 90 L84 160 Q84 164 88 164 L132 164 Q136 164 136 160 L136 90 L150 98 L160 78 L136 60 L124 60 C120 68 100 68 96 60 Z"/>
+            <path class="cloth-fold" d="M86 124c16 5 32 5 48 0M86 146c16 5 32 5 48 0"/>
+            <g class="stain-wrap">
+              <g transform="translate(88 100) scale(.5)">
+                <path d="${STAIN_PATH}" fill="${g.stainColor}" opacity=".94"/>
+                <path d="${STAIN_PATH}" fill="${g.stainDark}" opacity=".55" transform="translate(6 8) scale(.62)"/>
+              </g>
+            </g>
+            <circle class="bubble-pop" cx="82" cy="104" r="5"/>
+            <circle class="bubble-pop" cx="136" cy="118" r="3.6"/>
+            <circle class="bubble-pop" cx="104" cy="140" r="4.4"/>
+            <circle class="bubble-pop" cx="140" cy="84" r="3"/>
+          </g>
+        </g>
+        <g class="water-group">
+          <rect class="drum-water" x="0" y="112" width="220" height="130" fill="rgba(154,174,196,.24)"/>
+          <rect class="water-line" x="0" y="112" width="220" height="2.5" fill="rgba(244,239,228,.34)"/>
+        </g>
+      </g>
+      <circle cx="110" cy="110" r="85" fill="none" stroke="rgba(244,239,228,.28)" stroke-width="2.5"/>
+      <circle class="drum-ring" cx="110" cy="110" r="93"/>
+      <circle class="ring-progress" cx="110" cy="110" r="104" stroke-dasharray="653" stroke-dashoffset="653"/>
+    </svg>`;
+  }
+
+  /* ════════════════════════════════════════════
+     화면 전환 · HUD
+     ════════════════════════════════════════════ */
+  function showScreen(name){
+    Object.keys(el.screens).forEach(k=>{
+      el.screens[k].classList.toggle('is-active', k === name);
+      el.screens[k].classList.remove('is-in');
+    });
+    const sc = el.screens[name];
+    void sc.offsetWidth;
+    sc.classList.add('is-in');
+    state.phase = name;
+  }
+  function setClock(str){ el.clock.textContent = str; }
+  function updateHUD(){
+    const g = state.round[Math.min(state.i, state.round.length - 1)];
+    setClock(g ? g.arrive : '23:02');
+    const dots = el.queue.querySelectorAll('i');
+    dots.forEach((d, idx)=>{
+      d.classList.toggle('is-done', idx < state.i);
+      d.classList.toggle('is-now', idx === state.i && state.phase !== 'ending');
+    });
+    el.queue.setAttribute('aria-label', `대기 손님 ${state.round.length}명 중 ${state.i+1}번째`);
+    syncCounts();
+  }
+
+  /* ════════════════════════════════════════════
+     타이핑 효과
+     ════════════════════════════════════════════ */
+  let typeTimer = null, typeTarget = null, typeFull = '', typeDone = false;
+  function typeInto(node, text, speed){
+    clearInterval(typeTimer);
+    typeTarget = node; typeFull = text; typeDone = false; state.typing = true;
+    node.textContent = '';
+    let i = 0;
+    const step = speed || 26;
+    typeTimer = setInterval(()=>{
+      i += 1;
+      node.textContent = text.slice(0, i);
+      if(i >= text.length){ finishType(); }
+    }, step);
+    return text.length * step;
+  }
+  function finishType(){
+    clearInterval(typeTimer);
+    if(typeTarget) typeTarget.textContent = typeFull;
+    typeDone = true; state.typing = false;
+    document.querySelectorAll('.bubble__caret').forEach(c=> c.remove());
+  }
+
+  /* ════════════════════════════════════════════
+     컨트롤
+     ════════════════════════════════════════════ */
+  const ICONS = {
+    cool:'<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M9.4 4.6L12 6.4l2.6-1.8M9.4 19.4L12 17.6l2.6 1.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    mild:'<svg viewBox="0 0 24 24" fill="none"><path d="M3 9.5c2.2-1.8 4.4-1.8 6.6 0s4.4 1.8 6.6 0 4.4-1.8 4.8 0M3 15c2.2-1.8 4.4-1.8 6.6 0s4.4 1.8 6.6 0 4.4-1.8 4.8 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    warm:'<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.6 12H2.4M21.6 12h-2.2M6.8 6.8L5.2 5.2M18.8 18.8l-1.6-1.6M17.2 6.8l1.6-1.6M5.2 18.8l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+  };
+
+  function setStage(html){
+    clearInterval(typeTimer);
+    state.typing = false;
+    el.stage.innerHTML = html;
+    el.stage.scrollTop = 0;
+  }
+  function setDock(html){ el.dock.innerHTML = html; }
+
+  function renderTalk(){
+    const g = cur();
+    setStage(`
+      <div class="view view--vn">
+        <p class="arrive"><span>${g.arrive}</span> 벨이 울렸어요 · 문이 열렸습니다</p>
+        <div class="vn-art">
+          <span class="vn-lamp" aria-hidden="true"></span>
+          <div class="guest__frame guest__frame--lg">${portrait(g)}</div>
+          <p class="guest__name">${g.name} <span>${g.age}</span></p>
+          <p class="guest__role">${g.role}</p>
+          <p class="stain-tag"><i style="background:${g.stainColor}"></i>${g.stain}</p>
+        </div>
+        <div class="bubble bubble--vn" id="bubble">
+          <p class="bubble__text" id="lineText" aria-live="polite"></p><span class="bubble__caret" aria-hidden="true"></span>
+        </div>
+      </div>
+    `);
+    setDock(`<button class="btn btn--primary" type="button" data-act="advanceTalk" id="btnAdvance">계속 듣기</button>`);
+    typeInto($('#lineText'), g.story[0], 24);
+  }
+
+  function nextLine(){
+    const g = cur();
+    if(state.line < g.story.length - 1){
+      state.line += 1;
+      const box = $('#lineText');
+      typeInto(box, g.story[state.line], 22);
+      if(state.line === g.story.length - 1) $('#btnAdvance').textContent = '얼룩 보여 주기';
+      sfx.tap();
+    } else {
+      goTemp();
+    }
+  }
+
+  function goTemp(){
+    const g = cur();
+    state.phase = 'temp';
+    setStage(`
+      <div class="view view--center">
+        <div class="guest guest--mini">
+          <div class="guest__frame guest__frame--sm">${portrait(g)}</div>
+          <div class="guest__meta">
+            <p class="guest__name" style="font-size:16px">${g.name} <span>${g.age}</span></p>
+            <p class="stain-tag"><i style="background:${g.stainColor}"></i>${g.stain}</p>
+          </div>
+        </div>
+        <p class="quote">“${g.story[g.story.length-1]}”</p>
+        <div class="drumwrap">${washer(g)}<div class="wash-stamp"><span>세탁 완료</span></div></div>
+        <div class="ask">
+          <p class="ask__q">어떤 온도로 씻어 드릴까요?</p>
+          <p class="ask__sub">${g.name} 님의 이야기를 떠올리며 골라 보세요.</p>
+          <p class="ask__note">온도를 고르면 세탁이 시작돼요</p>
+        </div>
+      </div>
+    `);
+    setDock(Object.keys(TEMPS).map(k=>{
+      const t = TEMPS[k];
+      return `<button class="tempbtn" type="button" data-act="pickTemp" data-temp="${k}">
+        <span class="tempbtn__ic">${ICONS[k]}</span>
+        <span class="tempbtn__body"><span class="tempbtn__t">${t.label}</span><span class="tempbtn__d">${t.desc}</span></span>
+        <span class="tempbtn__c">${t.temp}</span>
+      </button>`;
+    }).join(''));
+    sfx.tap();
+  }
+
+  function goWash(tempKey){
+    const g = cur();
+    state.temp = tempKey;
+    state.phase = 'wash';
+    const t = TEMPS[tempKey];
+    const bubbles = Array.from({length:8}, (_, i)=>{
+      const left = 4 + (i * 12.4) % 92, bottom = 12 + (i * 17) % 46;
+      const size = 9 + (i % 3) * 4, delay = (i * 0.26).toFixed(2);
+      return `<i style="left:${left}%;bottom:${bottom}%;width:${size}px;height:${size}px;animation-delay:${delay}s"></i>`;
+    }).join('');
+    setStage(`
+      <div class="view view--center">
+        <div class="guest guest--mini">
+          <div class="guest__frame guest__frame--sm">${portrait(g)}</div>
+          <div class="guest__meta">
+            <p class="guest__name" style="font-size:16px">${g.name} <span>${g.age}</span></p>
+            <p class="guest__role">${g.stain}</p>
+          </div>
+        </div>
+        <div class="drumwrap drumwrap--wash" id="drumWrap">
+          ${washer(g)}<div class="wash-stamp"><span>세탁 완료</span></div>
+          <div class="wash-bubbles" aria-hidden="true">${bubbles}</div>
+        </div>
+        <div class="ask">
+          <p class="ask__q" id="washQ">${t.label} · ${t.temp}</p>
+          <p class="ask__sub" id="washS">물을 받고 있어요…</p>
+        </div>
+      </div>
+    `);
+    setDock(`<p class="dock__hint">드럼이 도는 동안, ${g.name} 님은 창밖을 보고 있어요<br><span style="opacity:.7">화면을 누르면 바로 다음으로</span></p>`);
+    const wrap = $('#drumWrap');
+    requestAnimationFrame(()=> wrap.classList.add('is-washing'));
+    sfx.wash();
+    const steps = [
+      [0,   '물을 받고 있어요…'],
+      [850, '드럼이 돌아가요'],
+      [1750,'얼룩이 풀리고 있어요'],
+      [2500,'헹궈 내는 중이에요']
+    ];
+    steps.forEach(([ms, txt])=>{
+      setTimeout(()=>{ const s = $('#washS'); if(s) s.textContent = txt; }, ms);
+    });
+    state.timer = setTimeout(()=>{
+      wrap.classList.remove('is-washing');
+      wrap.classList.add('is-clean');
+      const q = $('#washS'); if(q) q.textContent = '세탁 완료';
+      sfx.done();
+      state.timer = setTimeout(goWord, 1000);
+    }, 3150);
+  }
+
+  function skipWash(){
+    if(state.phase !== 'wash') return;
+    clearTimeout(state.timer);
+    state.phase = 'washDone';
+    const wrap = $('#drumWrap');
+    if(wrap){ wrap.classList.remove('is-washing'); wrap.classList.add('is-clean'); }
+    const q = $('#washS'); if(q) q.textContent = '세탁 완료';
+    sfx.done();
+    state.timer = setTimeout(goWord, 750);
+  }
+
+  function goWord(){
+    const g = cur();
+    state.phase = 'word';
+    setStage(`
+      <div class="view view--vn">
+        <div class="vn-art">
+          <span class="vn-lamp" aria-hidden="true"></span>
+          <div class="guest__frame guest__frame--lg">${portrait(g)}</div>
+          <p class="guest__name">${g.name} <span>${g.age}</span></p>
+          <p class="guest__role">${g.role}</p>
+          <p class="stain-tag"><i style="background:${g.stainColor}"></i>${g.stain} · 세탁 완료</p>
+        </div>
+        <div class="bubble bubble--vn" style="min-height:112px">
+          <p class="bubble__who">기억해 둔 말</p>
+          <p class="bubble__text">“${g.story[1]}”</p>
+        </div>
+      </div>
+    `);
+    setDock(`
+      <p class="dock__ask">나갈 때, 어떤 한마디를 건넬까요?</p>
+      ${g.words.map((w, idx)=>`
+      <button class="wordbtn" type="button" data-act="pickWord" data-idx="${idx}">
+        <span class="wordbtn__k">${w.cat}</span>${w.text}
+      </button>`).join('')}
+    `);
+    sfx.tap();
+  }
+
+  function goReact(idx){
+    const g = cur();
+    const w = g.words[idx];
+    const t = TEMPS[state.temp];
+    state.wordIdx = idx;
+    state.phase = 'react';
+    const match = g.need === state.temp;
+    state.results.push({ name:g.name, stain:g.stain, stainColor:g.stainColor, temp:state.temp, tempReceipt:t.receipt, cat:w.cat, match });
+
+    // 도감에 오늘 만난 손님으로 남겨요 (마지막으로 씻어 준 온도 · 영수증 한 줄)
+    dex.met[g.id] = { temp:state.temp, cat:w.cat, line:`${t.receipt} · ${w.cat}`, memo:w.reply, at:Date.now() };
+    saveDex();
+    syncCounts();
+
+    setStage(`
+      <div class="view view--vn">
+        <div class="vn-head">
+          <div class="guest__frame guest__frame--sm">${portrait(g)}</div>
+          <div>
+            <p class="reactGuest__name">${g.name}</p>
+            <p class="reactGuest__tag">${g.stain} · ${t.key} ${t.temp}</p>
+          </div>
+        </div>
+        <div class="result-art">
+          <div class="guest__frame guest__frame--md">${portrait(g)}</div>
+          <p class="result-note">${t.label} · ${t.temp} · 세탁 완료</p>
+        </div>
+        <div class="bubble" id="reactBubble">
+          <p class="bubble__text" id="reactLine" aria-live="polite"></p><span class="bubble__caret" aria-hidden="true"></span>
+        </div>
+        <div class="slip" id="slip">
+          <div class="slip__top"><span class="slip__no">No.${String(state.i+1).padStart(2,'0')} · 감정 세탁 영수증</span><span class="slip__stamp">완료</span></div>
+          <p class="slip__stain"><i style="background:${g.stainColor}"></i>${g.stain}</p>
+          <p class="slip__detail">${t.receipt} · ${t.label} · 한마디 「${w.cat}」</p>
+          <p class="slip__line">결제: 오늘의 하루 · 금액: 0원</p>
+        </div>
+      </div>
+    `);
+    state.reactStep = 0;
+    setDock(`<button class="btn btn--primary" type="button" data-act="advanceReact">계속</button>`);
+    typeInto($('#reactLine'), g.after[state.temp], 24);
+  }
+
+  function advanceReact(){
+    if(state.typing){ finishType(); return; }
+    const g = cur();
+    const w = g.words[state.wordIdx];
+
+    if(state.reactStep === 0){
+      state.reactStep = 1;
+      const b = document.createElement('div');
+      b.className = 'bubble bubble--owner reply';
+      b.id = 'ownerBubble';
+      b.innerHTML = `<p class="bubble__who">세탁소 주인</p><p class="bubble__text" id="ownerLine" aria-live="polite"></p><span class="bubble__caret" aria-hidden="true"></span>`;
+      el.stage.querySelector('#reactBubble').insertAdjacentElement('afterend', b);
+      b.scrollIntoView({ block:'nearest' });
+      typeInto($('#ownerLine'), '“' + w.text + '”', 24);
+      sfx.stamp();
+      return;
+    }
+
+    if(state.reactStep === 1){
+      state.reactStep = 2;
+      const b = document.createElement('div');
+      b.className = 'bubble reply';
+      b.id = 'guestReplyBubble';
+      b.innerHTML = `<p class="bubble__text" id="guestReplyLine" aria-live="polite"></p><span class="bubble__caret" aria-hidden="true"></span>`;
+      $('#ownerBubble').insertAdjacentElement('afterend', b);
+      typeInto($('#guestReplyLine'), w.reply, 24);
+      const slip = $('#slip');
+      if(slip){ slip.hidden = false; slip.scrollIntoView({ block:'nearest' }); }
+      else b.scrollIntoView({ block:'nearest' });
+      setDock(`<button class="btn btn--primary" type="button" data-act="advanceReact" id="btnNext">${state.i === state.round.length-1 ? '영수증 정리하기' : '다음 손님 맞이하기'}</button>`);
+      return;
+    }
+
+    nextGuest();
+  }
+
+  function nextGuest(){
+    if(state.i >= state.round.length - 1){ showEnding(); return; }
+    state.i += 1;
+    state.line = 0;
+    state.temp = null;
+    updateHUD();
+    renderTalk();
+  }
+
+  /* ════════════════════════════════════════════
+     엔딩
+     ════════════════════════════════════════════ */
+  function computeEnding(){
+    const score = { '쉼':0, '인정':0, '다음':0 };
+    state.results.forEach(r=> score[r.cat] = (score[r.cat]||0) + 1);
+    const entries = Object.entries(score).sort((a,b)=> b[1]-a[1]);
+    const top = entries[0];
+    const tie = entries[1][1] === top[1];
+    const key = tie ? 'mixed' : top[0];
+    const matches = state.results.filter(r=> r.match).length;
+    const temp = (36.0 + matches * 0.3 + state.results.length * 0.1).toFixed(1);
+    return { type: TYPES[key], matches, temp };
+  }
+
+  function showEnding(){
+    state.phase = 'ending';
+    const g = computeEnding();
+    const firstClock = (state.round[0] && state.round[0].arrive) || '23:02';
+    const fresh = Math.max(0, metCount() - (state.metBefore || 0));
+    el.endClock.textContent = '23:51';
+    const rows = state.results.map((r, i)=>`
+      <li class="receipt__row">
+        <i style="background:${r.stainColor}"></i>
+        <span class="r-name">${r.stain}</span>
+        <span class="r-sub">${r.tempReceipt} · ${r.cat}</span>
+        <span class="r-ok">완료</span>
+      </li>`).join('');
+
+    el.receiptBox.innerHTML = `
+      <div class="receipt">
+        <div class="receipt__head">
+          <div>
+            <p class="receipt__shop">감정 세탁소</p>
+            <p class="receipt__foot" style="text-align:left;margin-top:2px">EMOTION LAUNDRY · 23:00—24:00</p>
+          </div>
+          <p class="receipt__meta">${todayText()}<br>No.0412 · 주인: 당신<br>${firstClock} — 23:51</p>
+        </div>
+        <ul class="receipt__rows">${rows}</ul>
+        <dl class="receipt__sum">
+          <dt>합계</dt><dd>얼룩 4점</dd>
+          <dt>금액</dt><dd>0원</dd>
+          <dt>결제</dt><dd>당신의 오늘 하루</dd>
+        </dl>
+        <div class="receipt__own">
+          <div class="receipt__ownmain">
+            <p class="receipt__k">세탁소 주인의 오늘</p>
+            <p class="receipt__type">${g.type.name}</p>
+          </div>
+          <p class="receipt__temp">${g.temp}<span>℃</span></p>
+        </div>
+        <p class="receipt__line">${g.type.line}</p>
+        <p class="receipt__closing">${CLOSING}</p>
+        <div class="receipt__sign">
+          <p class="receipt__foot">총 ${state.results.length}명 · 네 번의 문 · 네 번의 벨<br>지금까지 만난 손님 ${metCount()}/${ROSTER.length} · 영수증은 이 화면에서만 그려집니다</p>
+          <span class="receipt__stamp">완료</span>
+        </div>
+      </div>`;
+    el.endNote.textContent = `${g.matches}/${state.results.length} 온도가 맞았어요 · 오늘 새로 만난 손님 ${fresh}명 · 도감 ${metCount()}/${ROSTER.length}`;
+    showScreen('ending');
+    updateHUD();
+    el.queue.querySelectorAll('i').forEach(d=>{ d.classList.add('is-done'); d.classList.remove('is-now'); });
+    sfx.end();
+  }
+
+  function todayText(){
+    const d = new Date();
+    const p = n=> String(n).padStart(2,'0');
+    return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())}`;
+  }
+
+  /* ════════════════════════════════════════════
+     영수증 PNG
+     ════════════════════════════════════════════ */
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x+r, y);
+    ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r);
+    ctx.arcTo(x, y+h, x, y, r);
+    ctx.arcTo(x, y, x+w, y, r);
+    ctx.closePath();
+  }
+  function wrapText(ctx, text, x, y, maxW, lh){
+    let line = '';
+    let cy = y;
+    for(const ch of text){
+      const test = line + ch;
+      if(ctx.measureText(test).width > maxW && line){
+        ctx.fillText(line, x, cy);
+        line = ch; cy += lh;
+      } else line = test;
+    }
+    if(line) ctx.fillText(line, x, cy);
+    return cy + lh;
+  }
+
+  function downloadReceipt(){
+    const g = computeEnding();
+    const cv = el.cv, ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const serif = '"Noto Serif KR","Noto Serif CJK KR",serif';
+    const sans = '"Noto Sans KR","Noto Sans CJK KR",sans-serif';
+
+    // 배경
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#12211B'; ctx.fillRect(0, 0, W, H);
+    let gr = ctx.createRadialGradient(W/2, 40, 40, W/2, 40, W*1.15);
+    gr.addColorStop(0, 'rgba(244,239,228,.14)'); gr.addColorStop(1, 'rgba(244,239,228,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+    gr = ctx.createRadialGradient(W/2, H, 60, W/2, H, W*.85);
+    gr.addColorStop(0, 'rgba(201,113,79,.2)'); gr.addColorStop(1, 'rgba(201,113,79,0)');
+    ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+
+    ctx.fillStyle = 'rgba(244,239,228,.5)';
+    ctx.font = `500 21px ${sans}`;
+    ctx.textAlign = 'left';
+    ctx.fillText('ONDOCHA STUDIO  ·  밤 11시의 감정 세탁소', 72, 74);
+
+    const cx = 62, cy = 108, cw = W - 124, ch = 1072;
+    const px = cx + 52, rx = cx + cw - 52, midY = rx - px;
+
+    // 영수증 종이
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 26;
+    ctx.fillStyle = '#FBF6EA';
+    roundRect(ctx, cx, cy, cw, ch, 12); ctx.fill();
+    ctx.restore();
+
+    function dashed(y){
+      ctx.strokeStyle = '#D9CDB5'; ctx.lineWidth = 2;
+      ctx.setLineDash([9, 8]);
+      ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(rx, y); ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // 헤더
+    ctx.fillStyle = '#1F3B2F';
+    ctx.font = `600 46px ${serif}`;
+    ctx.fillText('감정 세탁소', px, cy + 86);
+    ctx.fillStyle = '#8C8577';
+    ctx.font = `500 18px ${sans}`;
+    ctx.fillText('EMOTION LAUNDRY  ·  23:00 — 24:00', px, cy + 120);
+
+    ctx.textAlign = 'right';
+    ctx.font = `500 18px ${sans}`;
+    ctx.fillText(todayText(), rx, cy + 58);
+    const firstClock = (state.round[0] && state.round[0].arrive) || '23:02';
+    ctx.fillText('No.0412 · 주인: 당신', rx, cy + 84);
+    ctx.fillText(`${firstClock} — 23:51`, rx, cy + 110);
+    ctx.textAlign = 'left';
+
+    dashed(cy + 152);
+
+    // 라벨
+    ctx.fillStyle = '#8C8577'; ctx.font = `600 17px ${sans}`;
+    ctx.fillText('오늘 씻어 낸 얼룩', px, cy + 190);
+    ctx.textAlign = 'right';
+    ctx.fillText(`${state.results.length}점`, rx, cy + 190);
+    ctx.textAlign = 'left';
+
+    // 손님 4줄
+    const rowH = 62;
+    let y = cy + 240;
+    state.results.forEach((r)=>{
+      ctx.fillStyle = r.stainColor;
+      ctx.beginPath(); ctx.arc(px + 8, y - 8, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2A2A25';
+      ctx.font = `600 25px ${sans}`;
+      ctx.fillText(r.stain, px + 30, y);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#8C8577';
+      ctx.font = `400 19px ${sans}`;
+      ctx.fillText(`${r.tempReceipt} · ${r.cat}`, rx - 78, y);
+      ctx.strokeStyle = 'rgba(46,82,66,.4)'; ctx.lineWidth = 1.6;
+      roundRect(ctx, rx - 64, y - 20, 62, 27, 5); ctx.stroke();
+      ctx.fillStyle = '#2E5242';
+      ctx.font = `600 15px ${sans}`;
+      ctx.textAlign = 'center';
+      ctx.fillText('완료', rx - 33, y - 1);
+      ctx.textAlign = 'left';
+      y += rowH;
+    });
+
+    dashed(cy + 240 + 4 * rowH - 26);
+
+    // 합계
+    y = cy + 240 + 4 * rowH + 26;
+    [['합계',`얼룩 ${state.results.length}점`],['금액','0원'],['결제','당신의 오늘 하루']].forEach(([k, v], i)=>{
+      ctx.fillStyle = '#8C8577'; ctx.font = `500 18px ${sans}`;
+      ctx.fillText(k, px, y + i * 42);
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#2A2A25'; ctx.font = `600 20px ${sans}`;
+      ctx.fillText(v, rx, y + i * 42);
+      ctx.textAlign = 'left';
+    });
+
+    // 주인 온도 박스
+    const boxTop = cy + 618, boxH = 164;
+    ctx.fillStyle = 'rgba(46,82,66,.075)';
+    roundRect(ctx, px - 18, boxTop, midY + 36, boxH, 12); ctx.fill();
+    ctx.strokeStyle = 'rgba(46,82,66,.2)'; ctx.lineWidth = 1.4;
+    roundRect(ctx, px - 18, boxTop, midY + 36, boxH, 12); ctx.stroke();
+
+    ctx.fillStyle = '#7C8B7F'; ctx.font = `600 16px ${sans}`;
+    ctx.fillText('세탁소 주인의 오늘', px + 4, boxTop + 42);
+    ctx.fillStyle = '#1F3B2F'; ctx.font = `600 32px ${serif}`;
+    ctx.fillText(g.type.name, px + 4, boxTop + 100);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#1F3B2F'; ctx.font = `600 70px ${serif}`;
+    ctx.fillText(g.temp, rx - 48, boxTop + 96);
+    ctx.fillStyle = '#7C8B7F'; ctx.font = `500 26px ${sans}`;
+    ctx.fillText('℃', rx - 14, boxTop + 96);
+    ctx.textAlign = 'left';
+
+    dashed(boxTop + boxH + 36);
+
+    // 마지막 문장
+    y = boxTop + boxH + 86;
+    ctx.fillStyle = '#4C4A42'; ctx.font = `500 24px ${serif}`;
+    y = wrapText(ctx, g.type.line, px, y, midY, 40);
+    wrapText(ctx, CLOSING, px, y, midY, 40);
+
+    // 하단
+    ctx.fillStyle = '#9C927E'; ctx.font = `400 16px ${sans}`;
+    ctx.fillText(`총 ${state.results.length}명  ·  네 번의 문  ·  네 번의 벨  ·  도감 ${metCount()}/${ROSTER.length}`, px, cy + ch - 44);
+
+    ctx.save();
+    ctx.translate(rx - 46, cy + ch - 66);
+    ctx.rotate(-0.16);
+    ctx.strokeStyle = '#C9714F'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 42, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#C9714F'; ctx.font = `600 19px ${serif}`; ctx.textAlign = 'center';
+    ctx.fillText('완료', 0, 7);
+    ctx.restore();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(244,239,228,.42)';
+    ctx.font = `400 17px ${sans}`;
+    ctx.fillText('온도차 스튜디오 · ondocha.studio · 영수증은 이 기기에서만 그려졌어요', W/2, H - 44);
+
+    const fileName = `감정세탁소_영수증_${todayText().replace(/\./g,'-')}.png`;
+    try{
+      cv.toBlob((blob)=>{
+        if(!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = fileName;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=> URL.revokeObjectURL(url), 4000);
+      }, 'image/png');
+      el.endNote.textContent = '영수증을 저장했어요 · ' + fileName;
+    }catch(err){
+      el.endNote.textContent = '이 브라우저에서는 이미지 저장이 막혀 있어요. 화면을 캡처해 주세요.';
+    }
+    sfx.stamp();
+  }
+
+  /* ════════════════════════════════════════════
+     시작 · 재시작
+     ════════════════════════════════════════════ */
+  async function startGame(){
+    await withTimeout(syncGuests(true), 1500);   // 웹이면 최신 손님 명부를 먼저 받아 와요
+    beginRound();
+  }
+
+  function beginRound(){
+    clearTimeout(state.timer);
+    state.round = pickRound();
+    state.i = 0; state.line = 0; state.temp = null; state.wordIdx = null;
+    state.results = []; state.finished = false; state.reactStep = 0;
+    state.metBefore = metCount();
+    showScreen('play');
+    updateHUD();
+    setClock(cur().arrive);
+    renderTalk();
+    sfx.pick();
+  }
+
+  async function resetAll(){
+    clearTimeout(state.timer);
+    await withTimeout(syncGuests(true), 1500);
+    beginRound();
+  }
+
+  /* ════════════════════════════════════════════
+     이벤트
+     ════════════════════════════════════════════ */
+  $('#btnStart').addEventListener('click', ()=>{ audio(); startGame(); });
+
+  // 도감 열기/닫기
+  ['#btnDexTitle', '#btnDexHud', '#btnDexEnd'].forEach(sel=>{
+    const b = $(sel); if(b) b.addEventListener('click', openDex);
+  });
+  $('#btnDexClose').addEventListener('click', closeDex);
+  el.dex.addEventListener('click', (e)=>{
+    if(e.target.closest('[data-dex-close]')){ closeDex(); return; }
+    const card = e.target.closest('.dexcard[data-dex]');
+    if(card) showDexDetail(card.dataset.dex);
+  });
+  el.dex.addEventListener('keydown', (e)=>{
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.dexcard[data-dex]');
+    if(card){ e.preventDefault(); showDexDetail(card.dataset.dex); }
+  });
+
+  // 탭으로 돌아오면 최신 guests.json을 다시 확인해요 (새로고침 없이 반영)
+  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncGuests(true); });
+
+  el.dock.addEventListener('click', (e)=>{
+    const btn = e.target.closest('[data-act]');
+    if(!btn) return;
+    const act = btn.dataset.act;
+    if(act === 'advanceTalk'){
+      if(state.typing){ finishType(); return; }
+      nextLine();
+    } else if(act === 'pickTemp'){
+      sfx.pick();
+      goWash(btn.dataset.temp);
+    } else if(act === 'pickWord'){
+      sfx.pick();
+      goReact(Number(btn.dataset.idx));
+    } else if(act === 'advanceReact'){
+      advanceReact();
+    }
+  });
+
+  // 스테이지 탭 — 대사 넘기기 / 세탁 건너뛰기
+  el.stage.addEventListener('click', (e)=>{
+    if(state.phase === 'talk'){
+      if(state.typing){ finishType(); }
+      else if(e.target.closest('.bubble')){ nextLine(); }
+    } else if(state.phase === 'wash'){
+      skipWash();
+    } else if(state.phase === 'react'){
+      advanceReact();
+    }
+  });
+
+  el.mute.addEventListener('click', ()=>{
+    state.muted = !state.muted;
+    el.mute.setAttribute('aria-pressed', String(state.muted));
+    el.mute.setAttribute('aria-label', state.muted ? '소리 켜기' : '소리 끄기');
+    el.icoSound.style.opacity = state.muted ? '.35' : '1';
+    if(!state.muted){ sfx.tap(); }
+  });
+
+  $('#btnSave').addEventListener('click', downloadReceipt);
+  $('#btnAgain').addEventListener('click', ()=>{ sfx.tap(); resetAll(); });
+
+  // 키보드 접근: 스페이스로 진행
+  document.addEventListener('keydown', (e)=>{
+    if(e.key === 'Escape' && el.dex.classList.contains('is-open')){ closeDex(); return; }
+    if(e.key === ' ' || e.key === 'Enter'){
+      const active = document.activeElement;
+      if(active && active.tagName === 'BUTTON') return;
+      if(state.phase === 'play'){
+        const b = el.dock.querySelector('[data-act]');
+        if(b){ e.preventDefault(); b.click(); }
+      }
+    }
+  });
+
+  // 첫 화면 HUD · 도감 · (웹이면) 최신 손님 명부
+  loadDex();
+  syncCounts();
+  updateHUD();
+  setClock('23:02');
+  syncGuests();
+})();
+</script>
+
+<script>
+/* PWA — 홈 화면에 설치해서 앱처럼 열기 */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () { /* 미지원·차단 시 조용히 넘어감 */ });
+  });
+})();
+</script>
+</body>
+</html>
