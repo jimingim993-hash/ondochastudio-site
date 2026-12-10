@@ -5,7 +5,9 @@
 
 ```
 index.html               스토어 (헤더 · 히어로 · 스토어 안내 · 상품 그리드 · 푸터)
-signal/index.html        마음 신호등 — 3분 감정 체크인 웹앱 (단일 파일 · 외부 요청 0건 · 저장 없음)
+signal/index.html        마음 신호등 — 3분 감정 체크인 웹앱 (단일 파일 · 저장 없음)
+ondo/index.html          오늘 내 마음 몇 도? — 8문항 마음 온도 체크 웹앱 (결과 카드 PNG 저장)
+boundary/index.html      다정한 선 긋기 사전 — 거절·경계 문장 72개 웹 사전 (필터 · 원클릭 복사)
 blog.html                매거진 목록 (인트로 · 카테고리 필터 · 글 카드)
 post.html                글 상세 — post.html?slug=<슬러그>
 blog-data.js             글·상품 데이터 (글 추가는 이 파일만 고치면 됩니다)
@@ -20,11 +22,25 @@ tools/render_blog_preview.py   매거진 스크린샷 + 동작 진단 (배포 �
 
 ## 구성
 
-- 상품 5종: 공부메이트(위젯 / 15,000원~ / 판매중) · 마음의 문턱(게임 / 29,000원~ / 펀딩중) · 2027 HSP 마음돌봄 키트(키트 / 13,000원~ / 판매중) · 온기 타자(위젯 / 무료) · 마음 신호등(키트 / 무료 — `signal/`)
+- 상품 7종: 공부메이트(위젯 / 15,000원~ / 판매중) · 마음의 문턱(게임 / 29,000원~ / 펀딩중) · 2027 HSP 마음돌봄 키트(키트 / 13,000원~ / 판매중) · 온기 타자(위젯 / 무료) · 마음 신호등(키트 / 무료 — `signal/`) · 오늘 내 마음 몇 도?(키트 / 무료 — `ondo/`) · 다정한 선 긋기 사전(키트 / 무료 — `boundary/`)
 - 헤더 우측 `블로그`는 내부 매거진(`blog.html`), `인스타그램`은 `@ondocha.studio`로 연결됩니다.
 - 스토어 상단 필터(전체·위젯·게임·키트)와 스토어 탭이 같은 상태를 공유합니다(`data-filter`, `aria-pressed`).
 - 모바일(≤760px)은 스토어 헤더의 필터 메뉴를 숨기고 사이트 링크만 남깁니다.
   매거진 화면에서는 `작업 기록장 · 블로그` 메뉴가 남도록 `blog.css`에서 되살립니다.
+
+## 무료 웹 도구 (`signal/` · `ondo/` · `boundary/`)
+
+세 도구 모두 단일 HTML 파일이고 서버 저장·로그인·개인정보 수집이 없습니다.
+글꼴만 사이트와 같은 Pretendard Variable · Noto Serif KR을 CDN에서 불러옵니다(실패하면 시스템 글꼴로 대체).
+
+| 주소 | 무엇 | 안에서 되는 일 |
+|---|---|---|
+| `signal/` | 마음 신호등 | 초록·노랑·빨강 3단계 체크인, 인쇄용 A4 활동지 |
+| `ondo/` | 오늘 내 마음 몇 도? | 8문항 → 34.2~38.8℃ · 6유형 결과, 피드(1080×1350)·스토리(1080×1920) 결과 카드 PNG 저장 |
+| `boundary/` | 다정한 선 긋기 사전 | 6카테고리 · 24상황 · 72문장, 온도 필터(36.5°·22°·4°), 검색, 문장 원클릭 복사 |
+
+- `ondo/`의 「한계 온도」 결과에는 자살예방상담 109 안내 한 줄이 함께 나옵니다.
+- `boundary/` 문장은 모두 창작 문장이고, 실제 인물·상담 내용과 무관합니다.
 
 ## 매거진 (블로그)
 
@@ -88,7 +104,7 @@ python3 tools/render_blog_preview.py
 ## GitHub Pages 배포
 
 1. 저장소 `jimingim993-hash/ondochastudio-site`의 `main` 브랜치 루트에 아래 파일만 올립니다.
-   `index.html`, `blog.html`, `post.html`, `blog-data.js`, `blog.js`, `styles.css`, `blog.css`, `script.js`, `assets/`, `README.md`
+   `index.html`, `blog.html`, `post.html`, `blog-data.js`, `blog.js`, `styles.css`, `blog.css`, `script.js`, `assets/`, `signal/`, `ondo/`, `boundary/`, `README.md`, `sitemap.xml`, `robots.txt`
    (`preview/`, `tools/`는 올리지 않습니다.)
 2. Settings → Pages → Source `Deploy from a branch` → Branch `main` / `/ (root)`.
 3. `https://jimingim993-hash.github.io/ondochastudio-site/` 로 열립니다.

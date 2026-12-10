@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다정한 선 긋기 사전 — 온도차 스튜디오</title>
+<meta name="description" content="내 마음은 안 다치고, 상대 기분도 상하지 않게. 상황별로 골라 쓰는 거절·경계 문장 72개.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap">
+<style>
+/* ─────────────────────────────────────────────
+   온도차 스튜디오 · 다정한 선 긋기 사전 (웹판 v1.0)
+   크림 종이 + 딥그린 + 명조 제목. 온도 띠가 말투의 온도를 나타낸다.
+   ───────────────────────────────────────────── */
+:root{
+  --paper:#F4EFE4; --paper-2:#EDE6D7; --card:#FBF8F1;
+  --ink:#2A2A25; --ink-2:#4F4B42; --mute:#6E6857; --line:#E2DACA;
+  --green:#1F3B2F; --green-2:#2E5242;
+  --warm:#AD5330; --warm-soft:#F3E3D9;
+  --mid:#8A7F6B; --mid-soft:#EDE7D9;
+  --cool:#5C718F; --cool-soft:#E0E5ED;
+  --radius:18px;
+  --serif:"Noto Serif KR","Nanum Myeongjo","Noto Serif CJK KR",serif;
+  --sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:150px}
+body{
+  margin:0; font-family:var(--sans); color:var(--ink); background:var(--paper);
+  line-height:1.65; word-break:keep-all; -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(1100px 560px at 88% -8%, rgba(192,96,60,.12), transparent 62%),
+    radial-gradient(900px 520px at -12% 28%, rgba(92,113,143,.12), transparent 60%);
+}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+ul,ol{padding:0; list-style:none}
+button{font:inherit; color:inherit; background:none; border:0; cursor:pointer}
+a{color:inherit; text-decoration:none}
+:focus-visible{outline:2px solid var(--warm); outline-offset:3px; border-radius:8px}
+.wrap{width:min(1120px,100%); margin:0 auto; padding:0 28px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── HEADER ── */
+.header{position:sticky; top:0; z-index:40; background:rgba(244,239,228,.9);
+  backdrop-filter:saturate(1.2) blur(10px); -webkit-backdrop-filter:saturate(1.2) blur(10px);
+  border-bottom:1px solid transparent; transition:border-color .2s}
+.header.is-scrolled{border-bottom-color:var(--line)}
+.header__in{display:flex; align-items:center; gap:14px; height:64px}
+.brand{display:flex; align-items:baseline; gap:9px}
+.brand__name{font-family:var(--serif); font-weight:600; font-size:16px; color:var(--green); letter-spacing:-.01em}
+.brand__sub{font-size:11.5px; letter-spacing:.16em; color:var(--mute); text-transform:uppercase}
+.header__meta{margin-left:auto; display:flex; align-items:center; gap:8px}
+.tag-draft{font-size:11px; font-weight:600; letter-spacing:.06em; color:var(--green-2);
+  border:1px solid #C9D3C6; background:#EEF2EA; padding:4px 9px; border-radius:999px}
+.header__home{font-size:11.5px; font-weight:600; color:var(--mute); padding:5px 10px; border-radius:999px;
+  border:1px solid var(--line); background:rgba(251,248,241,.7); transition:color .18s, background .18s}
+.header__home:hover{color:var(--green); background:#EEF2EA}
+
+/* ── HERO ── */
+.hero{padding-top:54px; padding-bottom:34px}
+.hero__eyebrow{display:flex; align-items:center; gap:9px; font-size:12px; font-weight:600;
+  letter-spacing:.14em; color:var(--green-2); margin-bottom:20px}
+.hero__eyebrow i{display:block; width:22px; height:1px; background:var(--green-2); opacity:.5}
+.hero h1{font-family:var(--serif); font-weight:600; font-size:clamp(34px,5.2vw,58px); line-height:1.24;
+  letter-spacing:-.022em}
+.hero h1 em{font-style:normal;
+  background:linear-gradient(100deg,var(--cool),var(--warm)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.hero__sub{margin-top:20px; max-width:640px; font-size:16px; color:var(--ink-2); line-height:1.85}
+.hero__sub b{font-weight:600; color:var(--ink)}
+
+/* 온도 자 */
+.ruler{margin-top:34px; max-width:660px}
+.ruler__bar{height:8px; border-radius:99px;
+  background:linear-gradient(90deg,#5C718F 0%,#8A7F6B 48%,#C0603C 100%); opacity:.92}
+.ruler__labels{display:flex; justify-content:space-between; margin-top:9px; font-size:11.5px; color:var(--mute); letter-spacing:.02em}
+.ruler__labels span:nth-child(2){text-align:center}
+.ruler__labels b{display:block; color:var(--ink-2); font-weight:600; font-size:12px; margin-bottom:1px}
+
+.stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+.stat{display:flex; align-items:baseline; gap:6px; background:rgba(251,248,241,.75);
+  border:1px solid var(--line); border-radius:999px; padding:7px 15px; font-size:13px; color:var(--ink-2)}
+.stat b{font-family:var(--serif); font-size:15px; color:var(--green)}
+
+/* ── TOOLBAR ── */
+.toolbar{position:sticky; top:64px; z-index:35; background:rgba(244,239,228,.94);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:13px 0 12px}
+.toolbar__row{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.search{position:relative; flex:1 1 260px; min-width:200px; max-width:340px}
+.search svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.45}
+.search input{width:100%; height:40px; border-radius:11px; border:1px solid var(--line);
+  background:var(--card); padding:0 13px 0 36px; font:inherit; font-size:14px; color:var(--ink)}
+.search input::placeholder{color:#736C5E}
+.search input:focus{border-color:#C9BFAA; outline:none; box-shadow:0 0 0 3px rgba(192,96,60,.12)}
+
+.seg{display:flex; gap:3px; padding:3px; background:var(--paper-2); border-radius:12px; border:1px solid var(--line)}
+.seg button{padding:7px 13px; border-radius:9px; font-size:13px; font-weight:500; color:var(--ink-2); white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--card); color:var(--green); font-weight:600;
+  box-shadow:0 1px 2px rgba(42,42,37,.08)}
+.seg .dot{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:6px; vertical-align:1px}
+.dot--warm{background:var(--warm)} .dot--mid{background:var(--mid)} .dot--cool{background:var(--cool)}
+
+.chips{display:flex; gap:7px; flex-wrap:wrap; margin-top:11px}
+.chip{padding:7px 13px; border-radius:999px; border:1px solid var(--line); background:rgba(251,248,241,.6);
+  font-size:13px; color:var(--ink-2)}
+.chip:hover{background:var(--card)}
+.chip[aria-pressed="true"]{background:var(--green); border-color:var(--green); color:#F4EFE4; font-weight:500}
+.chip small{opacity:.6; margin-left:5px; font-size:11px}
+
+/* ── RESULTS META ── */
+.count{display:flex; align-items:baseline; gap:3px; padding:26px 0 14px; font-size:13px; color:var(--mute)}
+.count b{font-family:var(--serif); font-size:17px; color:var(--green)}
+
+/* ── PRINCIPLES ── */
+.principles{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:6px 0 30px}
+.pr{background:rgba(251,248,241,.62); border:1px solid var(--line); border-radius:14px; padding:15px 17px}
+.pr b{display:block; font-family:var(--serif); font-size:14.5px; color:var(--green); margin-bottom:5px}
+.pr span{font-size:12.5px; color:var(--mute); line-height:1.6}
+
+/* ── CARDS ── */
+.grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; padding-bottom:20px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:22px 22px 18px; display:flex; flex-direction:column; gap:13px;
+  box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 6px 18px -14px rgba(42,42,37,.5)}
+.card__head{display:flex; align-items:center; gap:10px}
+.card__no{font-family:var(--serif); font-size:12px; color:var(--mute); letter-spacing:.08em}
+.card__cat{font-size:11px; font-weight:600; letter-spacing:.02em; color:var(--green-2);
+  background:#EEF0E6; border-radius:999px; padding:3px 9px}
+.card h3{font-family:var(--serif); font-size:18.5px; font-weight:600; line-height:1.45; letter-spacing:-.01em}
+.card__desc{font-size:13.5px; color:var(--ink-2); line-height:1.7}
+.card__point{font-size:13px; color:var(--green-2); line-height:1.65; background:#F1F2E9;
+  border-left:2px solid #B7C2A9; border-radius:0 10px 10px 0; padding:10px 13px}
+.card__point b{font-weight:600; color:var(--green)}
+
+.tones{display:flex; flex-direction:column; gap:9px}
+.tone{border:1px solid var(--line); border-radius:12px; padding:12px 13px 11px; background:#FFFDF8}
+.tone__top{display:flex; align-items:center; gap:7px; margin-bottom:6px}
+.tone__name{font-size:12px; font-weight:600; letter-spacing:.01em}
+.tone__deg{font-size:10.5px; color:var(--mute); font-family:var(--serif)}
+.tone__copy{margin-left:auto; font-size:11.5px; color:var(--ink-2); border:1px solid var(--line);
+  border-radius:8px; padding:3px 9px; background:var(--paper); transition:background .15s, color .15s}
+.tone__copy:hover{background:var(--green); border-color:var(--green); color:#F4EFE4}
+.tone__txt{font-size:14.5px; line-height:1.75; color:var(--ink)}
+.tone[data-t="warm"]{background:linear-gradient(0deg,rgba(243,227,217,.55),rgba(255,253,248,1) 58%)}
+.tone[data-t="warm"] .tone__name{color:var(--warm)}
+.tone[data-t="mid"]{background:linear-gradient(0deg,rgba(237,231,217,.6),rgba(255,253,248,1) 58%)}
+.tone[data-t="mid"] .tone__name{color:#7A6F5A}
+.tone[data-t="firm"]{background:linear-gradient(0deg,rgba(224,229,237,.6),rgba(255,253,248,1) 58%)}
+.tone[data-t="firm"] .tone__name{color:var(--cool)}
+
+.card__foot{display:flex; flex-direction:column; gap:8px; margin-top:2px}
+.avoid{font-size:12.5px; line-height:1.65; color:#8A5A47}
+.avoid b{font-weight:600; color:#7C4531}
+.avoid s{text-decoration-color:rgba(124,69,49,.4)}
+.hint{font-size:12.5px; line-height:1.65; color:var(--mute)}
+.hint b{font-weight:600; color:var(--ink-2)}
+
+/* tone focus mode */
+body[data-focus="warm"] .tone:not([data-t="warm"]),
+body[data-focus="mid"]  .tone:not([data-t="mid"]),
+body[data-focus="firm"] .tone:not([data-t="firm"]){display:none}
+body[data-focus="warm"] .tone[data-t="warm"] .tone__txt,
+body[data-focus="mid"]  .tone[data-t="mid"]  .tone__txt,
+body[data-focus="firm"] .tone[data-t="firm"] .tone__txt{font-size:16px; line-height:1.8}
+
+.empty{padding:60px 0 80px; text-align:center; color:var(--mute); font-size:14px}
+.empty b{display:block; font-family:var(--serif); font-size:18px; color:var(--ink-2); margin-bottom:6px}
+
+/* ── CLOSING / FOOTER ── */
+.closing{margin:34px 0 0; padding-top:34px; border-top:1px solid var(--line)}
+.closing h2{font-family:var(--serif); font-size:21px; font-weight:600; margin-bottom:10px}
+.closing p{font-size:14px; color:var(--ink-2); max-width:620px; line-height:1.8}
+.closing ul{margin-top:14px; display:flex; flex-direction:column; gap:7px; font-size:13.5px; color:var(--ink-2)}
+.closing li::before{content:"·"; margin-right:8px; color:var(--warm)}
+.footer{padding-top:38px; padding-bottom:54px; margin-top:30px; border-top:1px solid var(--line); font-size:12px; color:var(--mute)}
+.footer__in{display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; justify-content:space-between}
+.footer b{font-family:var(--serif); color:var(--green); font-weight:600; font-size:13px}
+
+/* ── TOAST ── */
+.toast{position:fixed; left:50%; bottom:28px; transform:translate(-50%,18px);
+  background:var(--green); color:#F4EFE4; padding:12px 20px; border-radius:999px;
+  font-size:13.5px; box-shadow:0 12px 28px -12px rgba(31,59,47,.8);
+  opacity:0; pointer-events:none; transition:opacity .22s, transform .22s; z-index:60; max-width:88vw}
+.toast.is-on{opacity:1; transform:translate(-50%,0)}
+.toast em{font-style:normal; opacity:.72; margin-left:6px; font-size:12px}
+
+/* ── RESPONSIVE ── */
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+  .principles{grid-template-columns:1fr}
+  html{scroll-padding-top:190px}
+  .toolbar{top:56px}
+  .header__in{height:56px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 18px}
+  .hero{padding-top:38px; padding-bottom:26px}
+  .hero__sub{font-size:15px}
+  .card{padding:18px 16px 15px}
+  .card h3{font-size:17px}
+  .tone__txt{font-size:14px}
+  .seg button{padding:7px 10px; font-size:12.5px}
+  .brand__sub{display:none}
+}
+@media print{
+  body::before,.toolbar,.header,.toast{display:none!important}
+  body{background:#fff}
+  .card{break-inside:avoid; box-shadow:none}
+}
+</style>
+</head>
+<body data-focus="all">
+
+<header class="header" id="top">
+  <div class="wrap header__in">
+    <div class="brand">
+      <span class="brand__name">온도차 스튜디오</span>
+      <span class="brand__sub">Ondocha Studio</span>
+    </div>
+    <div class="header__meta">
+      <a class="header__home" href="../" aria-label="온도차 스튜디오 사이트로 돌아가기">← 스튜디오 홈</a>
+      <span class="tag-draft">무료 웹 사전</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero__eyebrow"><i></i>상황별 거절·경계 문장 사전</div>
+    <h1>다정한 <em>선 긋기</em> 사전</h1>
+    <p class="hero__sub">
+      거절하고 싶은데 말이 안 나와서, 결국 또 들어주고 혼자 속앓이한 적 있죠.<br>
+      여기 <b>상황 24개 × 말투 3단계, 문장 72개</b>를 두었어요. 읽고 마음먹는 게 아니라,
+      <b>골라서 복사해 붙이면 되는</b> 문장입니다.
+    </p>
+
+    <div class="ruler" aria-hidden="true">
+      <div class="ruler__bar"></div>
+      <div class="ruler__labels">
+        <span><b>따뜻하게 36.5°</b>관계를 지키고 싶을 때</span>
+        <span><b>담백하게 22°</b>설명 없이 짧게</span>
+        <span style="text-align:right"><b>단호하게 4°</b>같은 요구가 반복될 때</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <span class="stat"><b>6</b>카테고리</span>
+      <span class="stat"><b>24</b>상황</span>
+      <span class="stat"><b>72</b>문장</span>
+      <span class="stat"><b>3</b>단계 말투 온도</span>
+      <span class="stat"><b>1</b>클릭 복사</span>
+    </div>
+  </section>
+
+  <div class="toolbar" id="toolbar">
+    <div class="wrap">
+      <div class="toolbar__row">
+        <label class="search">
+          <span class="sr-only">상황·문장 검색</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2A2A25" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="q" placeholder="상황으로 찾기 — 팀플, 가족, 돈…" autocomplete="off">
+        </label>
+        <div class="seg" role="group" aria-label="말투 온도">
+          <button type="button" data-focus="all" aria-pressed="true">세 온도 다 보기</button>
+          <button type="button" data-focus="warm" aria-pressed="false"><span class="dot dot--warm"></span>따뜻</button>
+          <button type="button" data-focus="mid" aria-pressed="false"><span class="dot dot--mid"></span>담백</button>
+          <button type="button" data-focus="firm" aria-pressed="false"><span class="dot dot--cool"></span>단호</button>
+        </div>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="카테고리"></div>
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="count"><b id="countNum">24</b><span id="countTxt">개 상황 · 문장 72개</span></div>
+
+    <div class="principles">
+      <div class="pr"><b>미안함은 한 번만</b><span>사과를 반복하면 “설득하면 된다”는 신호가 돼요.</span></div>
+      <div class="pr"><b>이유는 짧게</b><span>길게 설명하면, 그 설명을 반박하는 대화가 시작돼요.</span></div>
+      <div class="pr"><b>대안은 내 몫까지</b><span>상대 몫까지 떠안으면 다음 부탁이 또 와요.</span></div>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><b>그 상황은 아직 사전에 없어요</b>다른 단어로 찾아보세요. 꼭 필요한 상황이라면 알려 주시면 다음 판에 넣을게요.</div>
+  </section>
+
+  <section class="wrap closing">
+    <h2>이 사전을 쓰는 순서</h2>
+    <p>완벽하게 말하려고 준비하지 않아도 돼요. 답장을 보내기 전에 세 가지만 정하면 됩니다.</p>
+    <ul>
+      <li><b>1.</b> 이 사람과 이 관계를 얼마나 오래 가져갈지 정한다 (→ 온도가 정해져요)</li>
+      <li><b>2.</b> 이유는 한 줄만 고른다 (두 줄부터는 변명이 되고, 변명은 협상을 부릅니다)</li>
+      <li><b>3.</b> 문장을 복사하고, 내 말투로 한 군데만 고친다 (예: “저” ↔ “나”)</li>
+    </ul>
+    <p style="margin-top:16px">같은 요구가 두 번째, 세 번째 반복된다면 온도를 한 칸 내리세요. <b>다정함은 반복되는 요구를 막아주지 못합니다.</b> 대신 단호함은 한 번에 끝나요.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div><b>온도차 스튜디오</b> · 다정한 선 긋기 사전</div>
+    <div>상황 24 · 문장 72 · 말투 온도 3단계 · 2026.12</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const CATS = [
+  {id:"promise", name:"약속·부탁 거절"},
+  {id:"question", name:"선 넘는 질문"},
+  {id:"work", name:"일·팀플"},
+  {id:"contact", name:"연락·속도"},
+  {id:"family", name:"가족·가까운 사이"},
+  {id:"money", name:"돈·물건·시간"}
+];
+
+const ITEMS = [
+  /* ───── 01 약속·부탁 거절 ───── */
+  {
+    cat:"promise", kw:"약속 친구 저녁 당일 거절 피곤",
+    title:"지쳐 있는데 “오늘 저녁 나가자” 연락이 왔을 때",
+    desc:"거절하면 서운해할까 봐, 괜히 이유를 길게 만든다.",
+    point:"거절은 <b>‘네가 싫다’</b>가 아니라 <b>‘오늘 내 상태’</b> 문제로 말해요. 사람이 아니라 컨디션을 거절하는 거예요.",
+    warm:"오늘 진짜 가고 싶은데 나 체력이 바닥이라서 못 나갈 것 같아ㅠㅠ 다음 주에 날 잡자, 그때는 내가 맞춰볼게.",
+    mid:"오늘은 쉬고 싶어서 못 나갈 것 같아. 다음에 보자!",
+    firm:"오늘은 안 돼. 다음에 연락해.",
+    avoid:"“몸이 안 좋아서” — 거짓 이유는 다음 약속에서 또 써야 해요. 진짜 이유를 짧게 말하는 게 오래 가요.",
+    hint:"대안 시간을 먼저 꺼내면, 상대에게는 거절이 아니라 <b>일정 조정</b>으로 들려요."
+  },
+  {
+    cat:"promise", kw:"부탁 반복 늘어남 계속 도와달라",
+    title:"한 번 도와줬더니, 그게 당연해져서 계속 올 때",
+    desc:"처음엔 괜찮았는데 요즘은 부탁이 올 때마다 한숨이 나온다.",
+    point:"중요한 건 <b>“이번엔 안 돼”</b>가 아니라 <b>“앞으로 이 정도까지”</b>예요. 지금의 부탁이 아니라 다음의 부탁을 끊는 말이에요.",
+    warm:"저번에 도와준 건 나도 좋았어. 그런데 이번 주는 내 일이 꽉 차서 못 도와줄 것 같아. 미리 말해 주면 다음엔 맞춰볼 수 있어.",
+    mid:"이번엔 어려워. 나도 내 일이 밀려서 손을 못 써.",
+    firm:"이번에도, 다음에도 내가 계속 맡는 건 어려워. 이건 네가 하는 게 맞는 것 같아.",
+    avoid:"“왜 나한테만 그래” — 상대를 공격하는 순간 대화가 감정 싸움으로 바뀌어요. 사실만 말해요.",
+    hint:"부탁을 들어줄 때 <b>“이번 한 번”</b>이라고 말해 두면, 다음 거절이 훨씬 쉬워져요."
+  },
+  {
+    cat:"promise", kw:"모임 초대 안 가고 싶 별로 친하지 않은",
+    title:"별로 친하지 않은 사람이 많은 모임에 초대받았을 때",
+    desc:"안 가면 뒷말이 나올까 봐, 괜히 일정을 핑계 댄다.",
+    point:"초대에 대한 <b>고마움</b>과 <b>참석</b>은 따로 말할 수 있어요. 고맙다고 해서 가야 하는 건 아니에요.",
+    warm:"불러줘서 고마운데 이번엔 못 갈 것 같아. 다음에 소수로 볼 기회가 있으면 좋겠다.",
+    mid:"이번 모임은 패스할게. 초대 고마워!",
+    firm:"이번엔 안 갈게. 다음에 따로 보자.",
+    avoid:"“다음엔 꼭 갈게” — 계획이 없으면 다음 초대를 불러요. 굳이 약속하지 않아도 돼요.",
+    hint:"거절 다음에 <b>아무 말도 하지 않는 것</b>이 핵심이에요. 이유를 덧붙이면 협상이 시작돼요."
+  },
+  {
+    cat:"promise", kw:"당일 취소 반복 약속 또 취소",
+    title:"상대가 약속을 자꾸 당일 취소할 때",
+    desc:"화내고 싶진 않은데, 이제는 약속을 잡는 것 자체가 조심스럽다.",
+    point:"사람 됨됨이가 아니라 <b>반복되는 패턴</b>을 말해요. “너는 맨날”이 아니라 “이번 세 번”이에요.",
+    warm:"요즘 네가 갑자기 바빠진 건 알겠어. 그런데 당일 취소가 반복되니까 나는 약속 잡기가 조심스러워져. 다음엔 확실해질 때 잡자.",
+    mid:"당일 취소가 세 번째라서, 이번엔 다음에 확정되면 잡는 걸로 하자.",
+    firm:"당일 취소는 이제 부담돼. 다음부터는 확실할 때만 얘기해 줘.",
+    avoid:"“너는 맨날 그래” — 사람 전체를 평가하는 말은 반박만 불러요. 횟수와 날짜로 말해요.",
+    hint:"이 문장 뒤에 <b>내가 먼저 잡지 않기</b>. 다음 약속은 상대가 잡게 두면 패턴이 드러나요."
+  },
+
+  /* ───── 02 선 넘는 질문 ───── */
+  {
+    cat:"question", kw:"나이 학년 취업 진로 캐묻기",
+    title:"나이·학년·취업을 처음 보는 사람이 캐물을 때",
+    desc:"웃어넘기자니 계속 물어보고, 대답하자니 내 얘기를 다 해야 한다.",
+    point:"답하지 않을 권리는 <b>설명하지 않을 권리</b>예요. “아직 정리 중”은 거짓말이 아니라 사실인 경우가 많아요.",
+    warm:"그런 건 좀 천천히 알려드릴게요. 제가 아직 정리 중이라서요.",
+    mid:"그건 아직 말하고 싶지 않아요.",
+    firm:"그건 제가 말하고 싶을 때 할게요.",
+    avoid:"“ㅎㅎ 그냥 그래요” — 웃으면서 얼버무리면 그 사람은 계속 물어봐요. 한 번은 정면으로 봐야 멈춰요.",
+    hint:"질문을 바꾸는 게 가장 빨라요. “그보다 ○○님은요?”로 화제를 넘기면 대답 없이도 대화가 이어져요."
+  },
+  {
+    cat:"question", kw:"연애 결혼 애인 남자친구 여자친구",
+    title:"“연애해요? 결혼은 언제?”를 계속 물을 때",
+    desc:"싫다고 말하면 예민한 사람이 되는 것 같아서, 매번 애매하게 넘긴다.",
+    point:"이 질문은 <b>호기심</b>이지 <b>권리</b>가 아니에요. 답하지 않는 게 무례한 게 아니에요.",
+    warm:"그 질문은 좀 어려워요. 제가 지금 챙기고 있는 게 따로 있어서요.",
+    mid:"그건 비밀이에요. 다른 얘기 하면 안 될까요?",
+    firm:"그건 제 사적인 부분이라 답은 안 할게요.",
+    avoid:"“아직 없어요” — 없다고 답하면 다음 질문(“왜 없어요?”)이 정해져 있어요. 답을 주지 않는 게 나아요.",
+    hint:"가족·친척 자리라면 <b>“제가 준비되면 먼저 말씀드릴게요”</b>가 가장 조용하게 끝나는 문장이에요."
+  },
+  {
+    cat:"question", kw:"외모 체중 살 다이어트 얼굴",
+    title:"“살쪘네”, “요즘 얼굴 왜 그래”라는 말을 들었을 때",
+    desc:"농담이라고 하니 웃어야 할 것 같고, 웃으니 다음에도 또 한다.",
+    point:"몸에 대한 말은 <b>농담으로 포장해도 지적</b>이에요. 웃지 않는 게 예민한 게 아니에요.",
+    warm:"요즘 제가 좀 예민해서, 그런 말은 안 듣고 싶어요. 마음에 담아두지 않으려고요.",
+    mid:"그런 말은 저한테는 안 해 주셨으면 좋겠어요.",
+    firm:"제 몸에 대한 얘기는 안 해 주세요.",
+    avoid:"“ㅋㅋ 아니에요” — 웃어넘기면 그 사람은 ‘괜찮은 농담’으로 기억해요.",
+    hint:"가족이라면 <b>“그 말 들으면 하루 종일 생각나요”</b>를 붙이세요. 효과를 말하면 대부분 멈춰요."
+  },
+  {
+    cat:"question", kw:"취업 준비 왜 아직도 졸업 진로 조언",
+    title:"“아직 준비 중이야?” “왜 아직도?”라고 물을 때",
+    desc:"상황을 설명하면 조언이 쏟아지고, 조언이 끝나면 내가 더 초라해진다.",
+    point:"설명은 <b>조언의 재료</b>가 돼요. 필요한 건 이해가 아니라 <b>기다림</b>이에요.",
+    warm:"준비 중이에요. 아직 확정된 게 없어서, 결과 나오면 알려드릴게요.",
+    mid:"아직 준비하고 있어요. 결과 나오면 말씀드릴게요.",
+    firm:"그 얘기는 결과가 나왔을 때 하는 게 좋을 것 같아요.",
+    avoid:"과정을 길게 설명하기 — 설명이 길어질수록 조언이 길어져요. 한 문장으로 같은 말을 반복하세요.",
+    hint:"같은 질문이 반복되면 <b>문장을 똑같이 반복</b>하는 게 가장 강합니다. 말이 달라지면 다시 설명할 거리가 생겨요."
+  },
+
+  /* ───── 03 일·팀플 ───── */
+  {
+    cat:"work", kw:"퇴근 후 업무 연락 밤 카톡 주말",
+    title:"퇴근하고 나서 업무 연락이 올 때",
+    desc:"안 읽은 것처럼 두면 마음이 불편하고, 답하면 밤이 사라진다.",
+    point:"그 시간에 답하는 순간, 그 시간이 <b>근무 시간</b>으로 굳어요. 답을 안 하는 게 아니라 <b>다음 날 하는</b> 거예요.",
+    warm:"확인했어요. 내일 오전에 바로 처리할게요. 급한 건이면 지금 말씀 주세요.",
+    mid:"퇴근 후라 확인이 늦었어요. 내일 오전에 처리하겠습니다.",
+    firm:"업무 시간에 처리하겠습니다. 급한 건이면 급한 건이라고 표시해 주세요.",
+    avoid:"“네 알겠습니다”만 보내고 밤에 처리하기 — 이 한 번이 기준이 돼요. 다음에도 밤에 와요.",
+    hint:"진짜 급한 일은 전화로 옵니다. 카톡으로 오는 건 대부분 <b>내일 해도 되는 일</b>이에요."
+  },
+  {
+    cat:"work", kw:"팀플 조별과제 역할 내 몫만",
+    title:"팀플에서 내 몫만 계속 늘어날 때",
+    desc:"말하면 팀 분위기가 상할까 봐, 결국 밤을 새서 혼자 다 한다.",
+    point:"이건 감정이 아니라 <b>일정</b> 문제예요. “억울하다”가 아니라 “마감이 안 맞는다”로 말합니다.",
+    warm:"제가 맡은 부분은 여기까지예요. 나머지는 각자 나눠야 마감이 맞을 것 같아요. 제가 도울 수 있는 부분은 말해 주세요.",
+    mid:"제 파트는 끝났어요. 남은 부분은 역할대로 나눠서 진행하면 좋겠어요.",
+    firm:"제 몫 이상은 맡기 어려워요. 남은 건 역할대로 다시 나눠 주세요.",
+    avoid:"“다 해줄게”로 끝내기 — 한 번 다 해주면 다음 과제도 다 와요. 그때 더 말하기 어려워져요.",
+    hint:"단톡방에서 말할 때는 <b>전체에게</b> 남기세요. 한 사람에게 DM으로 하면 그 사람만 나쁜 사람이 돼요."
+  },
+  {
+    cat:"work", kw:"당일 수정 추가 요청 바쁜데 바로",
+    title:"“이거 지금 바로 돼요?” 당일 수정 요청이 올 때",
+    desc:"매번 맞춰줬더니, 이제는 당일 요청이 기본값이 됐다.",
+    point:"거절이 아니라 <b>순서</b>를 말해요. “안 된다”가 아니라 “오늘은 이게 먼저다”예요.",
+    warm:"지금은 어려워요. 오늘 안에 필요하시면 어느 정도까지 급한지 알려주시면 순서를 조정해 볼게요.",
+    mid:"오늘은 어려워요. 내일 오전까지 드릴 수 있어요.",
+    firm:"지금은 안 됩니다. 일정에 넣으려면 미리 말씀해 주세요.",
+    avoid:"“최대한 해볼게요” — 이 말은 ‘된다’로 읽힙니다. 못 하면 그때 문제가 돼요. 가능/불가능을 먼저 말하세요.",
+    hint:"급한 정도를 물으면 <b>대부분 “내일이면 돼요”</b>라고 답합니다. 그 한 질문으로 야근이 사라져요."
+  },
+  {
+    cat:"work", kw:"상사 선배 심부름 사적인 부탁",
+    title:"업무가 아닌 사적인 심부름을 부탁받았을 때",
+    desc:"거절하면 눈 밖에 날까 봐, 커피 심부름부터 사적인 일까지 하게 된다.",
+    point:"거절의 대상은 사람이 아니라 <b>업무 범위</b>예요. “제 일이 있어서”가 아니라 “이건 제 업무가 아니라서”예요.",
+    warm:"제가 지금 맡은 일이 마무리 중이라, 이건 끝나고 도와드려도 될까요?",
+    mid:"지금은 업무 중이라 끝나고 말씀드릴게요.",
+    firm:"이건 제 업무 범위가 아니라서요. 담당하시는 분께 여쭐까요?",
+    avoid:"“네” 하고 하면서 속으로 화하기 — 이 패턴이 제일 오래 가요. 한 번은 웃으면서 범위를 말해야 해요.",
+    hint:"상대가 상사라면 <b>다른 일을 먼저 꺼내는 방식</b>이 안전해요. “이거 끝나고”는 거절이 아니라 순서예요."
+  },
+
+  /* ───── 04 연락·속도 ───── */
+  {
+    cat:"contact", kw:"답장 재촉 왜 답장 안 해 읽씹",
+    title:"“왜 답장 안 해?”라는 말을 들을 때",
+    desc:"바빠서 못 봤을 뿐인데, 답장이 늦는 게 내 잘못이 된 것 같다.",
+    point:"사과는 <b>한 번</b>, 기준은 <b>한 번</b>. 사과를 반복하면 답장이 늦는 게 계속 잘못이 돼요.",
+    warm:"미안, 확인이 늦었어. 나는 답장을 바로 못 보내는 때가 있어서, 급하면 전화해 줘.",
+    mid:"답장이 늦을 때가 있어. 급한 거면 전화해.",
+    firm:"답장은 내가 볼 수 있을 때 할게. 급하면 전화해.",
+    avoid:"“미안미안 계속 폰 못 봤어” — 변명이 길면 다음에도 같은 대화를 반복해요.",
+    hint:"관계가 가까울수록 <b>“급하면 전화해”</b>가 가장 다정한 문장이에요. 기준을 주는 거니까요."
+  },
+  {
+    cat:"contact", kw:"늦은 밤 연락 전화 새벽",
+    title:"밤 11시가 넘어서 연락이 올 때",
+    desc:"안 받으면 서운해할 것 같고, 받으면 잠이 깨서 다음 날까지 피곤하다.",
+    point:"한 번 받으면 그 시간은 <b>가능한 시간</b>으로 기억돼요. 기준은 처음에 말할수록 가벼워요.",
+    warm:"나 밤 11시 넘으면 자는 편이라 그 시간엔 못 받을 수 있어. 다음 날 확인하고 답할게.",
+    mid:"나는 밤 11시 이후엔 답장이 어려워. 다음 날 확인할게.",
+    firm:"밤 11시 이후엔 연락 안 받아. 다음 날 연락해 줘.",
+    avoid:"받아놓고 다음 날 “어제 왜 그때 했어” — 그 불만은 상대에게 예측 불가로 느껴져요. 기준만 말하세요.",
+    hint:"진짜 급한 사람은 <b>두 번 울립니다</b>. 한 번 온 전화는 대부분 급하지 않아요."
+  },
+  {
+    cat:"contact", kw:"연락 템포 답장 늦어 불안 서운",
+    title:"상대의 연락 템포가 안 맞아서 내가 불안할 때",
+    desc:"내가 기다리는 쪽이라, 하루 종일 폰을 확인하고 있는 나를 발견한다.",
+    point:"이건 상대를 바꾸는 말이 아니라 <b>내 상태를 알리는</b> 말이에요. 요구가 아니라 정보예요.",
+    warm:"나는 연락이 늦으면 좀 신경이 쓰여서 그래. 가능하면 하루 안에만 답해 주면 좋겠어.",
+    mid:"연락 템포가 안 맞아서 내가 조금 불안해져. 하루 안에 답해 주면 좋겠어.",
+    firm:"나는 답장 템포가 나한테 중요해. 이게 계속 안 맞으면 나는 좀 힘들 것 같아.",
+    avoid:"“됐어, 안 해도 돼” — 서운함을 숨기고 넘기면 다음에도 같은 일이 반복돼요. 기준을 말하는 게 나아요.",
+    hint:"이 말을 하기 전에 <b>하루만 기다려 보기</b>. 하루가 지나도 같은 마음이면 그때 말해도 늦지 않아요."
+  },
+  {
+    cat:"contact", kw:"하루 종일 톡 답장 체력 없음 친구",
+    title:"친구가 하루 종일 톡을 보내는데 답할 힘이 없을 때",
+    desc:"안 읽은 숫자가 쌓이는 것만 봐도 마음이 무겁다.",
+    point:"읽었다는 사실만 알려도 <b>무시</b>는 아니에요. 침묵이 관계를 상하게 하고, 한 줄은 지켜요.",
+    warm:"나 오늘은 폰 볼 힘이 없어서 답장이 늦어도 이해해 줘. 다 읽었고, 내일 마음에 여유 있을 때 답할게.",
+    mid:"오늘은 답장이 어려워. 다 읽었어, 내일 답할게.",
+    firm:"지금은 답장할 여유가 없어. 나중에 연락할게.",
+    avoid:"읽고 아무 말 없이 지나가기 — 상대는 ‘무시당했다’로 받아요. 상태를 알려주는 한 줄이면 충분해요.",
+    hint:"이 문장을 <b>미리 저장</b>해 두고 복사해서 쓰세요. 힘들 때 새로 쓰려고 하면 더 안 돼요."
+  },
+
+  /* ───── 05 가족·가까운 사이 ───── */
+  {
+    cat:"family", kw:"잔소리 간섭 진로 생활 연애 부모",
+    title:"가족이 내 생활에 계속 간섭할 때",
+    desc:"반박하면 싸움이 되고, 듣고 있으면 하루 종일 그 말이 남는다.",
+    point:"반박하지 않아도 돼요. <b>결정권만</b> 돌려받으면 됩니다. “그건 아니죠” 대신 “제가 정할게요”.",
+    warm:"걱정해 주시는 거 알아요. 그런데 이건 제가 정해 볼 부분이라서, 결정 나면 먼저 말씀드릴게요.",
+    mid:"이건 제가 정할게요. 정해지면 알려드릴게요.",
+    firm:"이 얘기는 그만하면 좋겠어요. 제가 결정할게요.",
+    avoid:"하나하나 반박하기 — 반박할수록 대화가 길어지고, 결국 상대의 말이 더 많아져요.",
+    hint:"가족에게는 <b>“나중에 말씀드릴게요”</b>가 가장 강해요. 대화를 끝내면서 관계는 남겨두니까요."
+  },
+  {
+    cat:"family", kw:"돈 빌려 가족 용돈 경제적 부탁",
+    title:"가족이 돈을 빌려 달라고 할 때",
+    desc:"거절하면 냉정한 사람이 되는 것 같고, 빌려주면 다음에도 온다.",
+    point:"이유를 길게 설명하면 <b>협상</b>이 시작돼요. “지금은 어려워요”를 반복하는 게 가장 정확합니다.",
+    warm:"지금 제 사정이 여유가 없어서요. 대신 다른 방법이 있는지 같이 알아봐 드릴게요.",
+    mid:"지금은 어려워요. 제 형편이 안 돼서요.",
+    firm:"돈은 빌려드리기 어려워요. 이 부분은 제가 정해 둔 거예요.",
+    avoid:"“이번만” — 가족에게 ‘이번만’은 거의 항상 두 번째가 돼요. 금액이 작아도 기준은 같아요.",
+    hint:"돈을 빌려주는 순간 <b>관계가 달라져요</b>. 지금의 관계를 지키고 싶다면, 지키는 방법은 빌려주지 않는 쪽일 때가 많아요."
+  },
+  {
+    cat:"family", kw:"명절 모임 강요 안 가고 싶 집안행사",
+    title:"명절·모임에 가기 싫은데 강요받을 때",
+    desc:"빠지면 말이 나올 게 뻔해서, 결국 하루를 통째로 포기한다.",
+    point:"‘못 간다’와 ‘안 간다’는 달라요. 반복되는 회피는 신뢰를 깎고, <b>미리 말한 정직한 거절</b>은 덜 상처가 돼요.",
+    warm:"이번엔 못 가게 됐어요. 다음엔 미리 챙길게요. 사진 많이 보내 주세요.",
+    mid:"이번엔 어려워요. 다음에 시간 맞춰 볼게요.",
+    firm:"이번엔 안 갈 거예요. 미리 말씀드려요.",
+    avoid:"당일 아침에 갑자기 “몸이 안 좋아서” — 이게 제일 관계를 상하게 해요. 미리 말하세요.",
+    hint:"대신 <b>작은 것을 챙기세요</b>. 전화 한 통, 선물 하나. 참석 대신 마음을 남기면 말이 줄어요."
+  },
+  {
+    cat:"family", kw:"비교 평가 친척 다른 사람과",
+    title:"“○○는 이렇게 했는데” 비교당할 때",
+    desc:"반응하면 비교가 대화의 주제로 남고, 무시하면 무시하는 사람이 된다.",
+    point:"비교에 <b>반응하지 않는 것</b>이 답이에요. 한 번만 답하고 넘기면 그 주제는 더 커지지 않아요.",
+    warm:"○○는 ○○한 거고, 저는 저라서요. 저는 제 속도로 해볼게요.",
+    mid:"사람마다 상황이 달라서, 저는 제 방식으로 해볼게요.",
+    firm:"그 비교는 안 해 주셨으면 좋겠어요.",
+    avoid:"“그럼 ○○한테 물어보세요” — 감정이 실리면 다음 모임에서 또 꺼내져요. 짧게, 담백하게.",
+    hint:"이 말은 <b>한 번만</b> 하세요. 두 번 하면 비교가 대화의 주제가 되고, 세 번 하면 내가 예민한 사람이 돼요."
+  },
+
+  /* ───── 06 돈·물건·시간 ───── */
+  {
+    cat:"money", kw:"돈 빌려 달라 친구 빌려주기",
+    title:"친구가 돈을 빌려 달라고 할 때",
+    desc:"거절하면 인정머리 없는 사람이 될 것 같아서, 일단 보내고 나서 후회한다.",
+    point:"금액이 아니라 <b>기준</b>을 말해요. “지금 없어서”는 다음 달에 돈이 생기면 다시 질문을 불러요.",
+    warm:"지금 내 형편이 여유가 없어서 빌려주기 어려워. 미안. 다른 건 도와줄 수 있으면 말해 줘.",
+    mid:"미안, 돈은 빌려주기 어려워. 나도 여유가 없어서.",
+    firm:"돈은 안 빌려줘. 내가 정해 둔 거야.",
+    avoid:"“얼마 필요해?” — 금액을 묻는 순간 이미 빌려주는 대화로 들어가요. 먼저 기준을 말하세요.",
+    hint:"빌려줄 생각이 조금이라도 있다면 <b>잃어도 괜찮은 금액</b>만, 선물로 주세요. 빌려주면 관계가 담보로 잡혀요."
+  },
+  {
+    cat:"money", kw:"물건 빌려 책 옷 우산 안 돌려줘",
+    title:"물건을 빌려 달라거나, 빌려준 게 안 돌아올 때",
+    desc:"작은 물건이라 말하기 애매하고, 안 말하면 계속 사라진다.",
+    point:"아끼는 물건을 아낀다고 말하는 건 <b>예민한 게 아니에요</b>. 물건에는 내 시간과 돈이 들어 있어요.",
+    warm:"이건 내가 아끼는 거라서 빌려주기 어려워. 미안해. 대신 다른 방법을 찾아볼까?",
+    mid:"이건 빌려주기 어려워. 미안.",
+    firm:"이건 안 빌려줘. 양해해 줘.",
+    avoid:"“언제 줄 거야?”를 돌려 말하기 — 돌려 말하면 상대는 ‘안 급한 일’로 받아요. 날짜를 정해서 물으세요.",
+    hint:"돌려받을 때는 <b>“나 다음 주에 써야 해서”</b>를 붙이세요. 필요가 있으면 요구가 아니라 부탁이 돼요."
+  },
+  {
+    cat:"money", kw:"차 빌려 숙소 자리 큰 것",
+    title:"차·숙소처럼 큰 것을 빌려 달라고 할 때",
+    desc:"작은 물건은 그냥 줬는데, 이건 사고라도 나면 내 책임이 될 것 같다.",
+    point:"큰 물건은 감정이 아니라 <b>책임</b> 문제예요. 그렇게 말하면 거절이 아니라 설명이 됩니다.",
+    warm:"차는 내가 책임지는 부분이 있어서 빌려주기가 어려워. 대신 같이 가거나 다른 방법을 알아볼게.",
+    mid:"차는 빌려주기 어려워.",
+    firm:"차는 안 빌려줘. 이건 내 기준이야.",
+    avoid:"“보험은 네가 들어” 같은 조건 달기 — 조건을 달면 ‘빌려주는 것’이 되고, 사고가 나면 결국 내 문제가 돼요.",
+    hint:"대안은 <b>내가 함께 가는 것</b>까지가 한계예요. 거기서 더 나가면 내 차와 내 시간이 담보가 돼요."
+  },
+  {
+    cat:"money", kw:"이사 청소 운전 시간 노동력 부탁",
+    title:"이사·운전·청소 같은 노동력을 부탁받을 때",
+    desc:"하루만 도와주면 되는데, 그 하루가 내 주말이자 내 체력이다.",
+    point:"시간은 <b>돈보다 비싼 자원</b>이에요. “그날은 안 된다”를 캘린더를 보며 바로 말하는 게 제일 정직해요.",
+    warm:"그날은 내 일정이 있어서 못 가. 대신 짐 정리 같은 건 도와줄 수 있어.",
+    mid:"그날은 어려워. 다른 날이면 볼 수 있어.",
+    firm:"그날은 안 돼. 다른 사람을 구해 줘.",
+    avoid:"“생각해 볼게” — 하루 미루면 상대는 이미 나를 인원에 넣고 계획을 짜요. 바로 답하는 게 덜 미안해요.",
+    hint:"도와줄 때는 <b>몇 시부터 몇 시까지</b>를 정하세요. 시간을 정하지 않으면 하루가 통째로 가요."
+  }
+];
+
+/* ── render ── */
+const grid = document.getElementById('grid');
+const chips = document.getElementById('chips');
+const countNum = document.getElementById('countNum');
+const countTxt = document.getElementById('countTxt');
+const emptyBox = document.getElementById('empty');
+const toast = document.getElementById('toast');
+const qInput = document.getElementById('q');
+let activeCat = 'all';
+
+const TONE_LABEL = {warm:['따뜻하게','36.5°'], mid:['담백하게','22°'], firm:['단호하게','4°']};
+
+function buildChips(){
+  const all = document.createElement('button');
+  all.className = 'chip'; all.type = 'button'; all.dataset.cat = 'all';
+  all.setAttribute('aria-pressed','true');
+  all.innerHTML = '전체<small>' + ITEMS.length + '</small>';
+  chips.appendChild(all);
+  CATS.forEach(c => {
+    const n = ITEMS.filter(i => i.cat === c.id).length;
+    const b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.dataset.cat = c.id;
+    b.setAttribute('aria-pressed','false');
+    b.innerHTML = c.name + '<small>' + n + '</small>';
+    chips.appendChild(b);
+  });
+}
+
+function cardHTML(item, idx){
+  const catName = (CATS.find(c => c.id === item.cat) || {}).name || '';
+  const toneRow = t => `
+      <div class="tone" data-t="${t}">
+        <div class="tone__top">
+          <span class="dot dot--${t === 'firm' ? 'cool' : t}"></span>
+          <span class="tone__name">${TONE_LABEL[t][0]}</span>
+          <span class="tone__deg">${TONE_LABEL[t][1]}</span>
+          <button class="tone__copy" type="button" data-copy="${t}">복사</button>
+        </div>
+        <p class="tone__txt">${item[t]}</p>
+      </div>`;
+  return `
+  <article class="card" data-card data-cat="${item.cat}" data-idx="${idx}">
+    <div class="card__head">
+      <span class="card__no">${String(idx + 1).padStart(2, '0')}</span>
+      <span class="card__cat">${catName}</span>
+    </div>
+    <h3>${item.title}</h3>
+    <p class="card__desc">${item.desc}</p>
+    <p class="card__point">${item.point}</p>
+    <div class="tones">
+      ${toneRow('warm')}
+      ${toneRow('mid')}
+      ${toneRow('firm')}
+    </div>
+    <div class="card__foot">
+      <p class="avoid"><b>이렇게 말하면 오히려 끌려와요</b> — ${item.avoid}</p>
+      <p class="hint"><b>한마디 더</b> — ${item.hint}</p>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const q = qInput.value.trim().toLowerCase();
+  const rows = ITEMS.filter(it => {
+    const catOk = activeCat === 'all' || it.cat === activeCat;
+    if (!catOk) return false;
+    if (!q) return true;
+    const catName = (CATS.find(c => c.id === it.cat) || {}).name || '';
+    return [it.title, it.desc, it.point, it.warm, it.mid, it.firm, it.avoid, it.hint, it.kw, catName]
+      .join(' ').toLowerCase().includes(q);
+  });
+  grid.innerHTML = rows.map((it) => cardHTML(it, ITEMS.indexOf(it))).join('');
+  emptyBox.hidden = rows.length !== 0;
+  countNum.textContent = rows.length;
+  const words = rows.length * 3;
+  countTxt.textContent = q || activeCat !== 'all'
+    ? `개 상황 · 문장 ${words}개`
+    : `개 상황 · 문장 ${words}개`;
+}
+
+function showToast(msg, sub){
+  toast.innerHTML = msg + (sub ? `<em>${sub}</em>` : '');
+  toast.classList.add('is-on');
+  clearTimeout(showToast.t);
+  showToast.t = setTimeout(() => toast.classList.remove('is-on'), 2100);
+}
+
+async function copyText(text){
+  try{
+    await navigator.clipboard.writeText(text);
+    return true;
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch(err){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+}
+
+/* events */
+document.addEventListener('click', async (e) => {
+  const copyBtn = e.target.closest('[data-copy]');
+  if (copyBtn){
+    const card = copyBtn.closest('[data-card]');
+    const item = ITEMS[Number(card.dataset.idx)];
+    const t = copyBtn.dataset.copy;
+    const ok = await copyText(item[t]);
+    if (ok){
+      copyBtn.textContent = '복사됨';
+      setTimeout(() => { copyBtn.textContent = '복사'; }, 1600);
+      showToast('문장을 복사했어요', '붙여넣기만 하세요');
+    } else {
+      showToast('복사가 안 됐어요', '문장을 길게 눌러 선택해 주세요');
+    }
+    return;
+  }
+  const chip = e.target.closest('.chip');
+  if (chip){
+    activeCat = chip.dataset.cat;
+    [...chips.children].forEach(b => b.setAttribute('aria-pressed', String(b === chip)));
+    render();
+    return;
+  }
+  const fbtn = e.target.closest('[data-focus]');
+  if (fbtn && fbtn.parentElement.classList.contains('seg')){
+    document.body.dataset.focus = fbtn.dataset.focus;
+    [...fbtn.parentElement.children].forEach(b => b.setAttribute('aria-pressed', String(b === fbtn)));
+    return;
+  }
+});
+
+qInput.addEventListener('input', render);
+
+/* header shadow */
+const header = document.querySelector('.header');
+addEventListener('scroll', () => {
+  header.classList.toggle('is-scrolled', scrollY > 6);
+}, {passive:true});
+
+buildChips();
+render();
+</script>
+</body>
+</html>
