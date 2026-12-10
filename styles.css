@@ -168,6 +168,9 @@ p, h1, h2, h3 { margin: 0; }
 .card__media--screen .card__img { padding: 30px 60px 0; object-position: top; filter: drop-shadow(0 14px 22px rgba(42,42,37,.22)); }
 .card__media--paper { background: linear-gradient(160deg, #E9ECEF, #E1E3E3); }
 .card__media--paper .card__img { object-fit: cover; object-position: top; padding: 26px 26px 0; filter: drop-shadow(0 14px 22px rgba(42,42,37,.18)); }
+/* 마음 신호등 — 앱 화면을 크림 패널에 앉힌 카드 */
+.card__media--app { background: linear-gradient(160deg, #F8F4EA, #EDE6D7); }
+.card__media--app .card__img { padding: 30px 60px 34px; object-position: center; filter: drop-shadow(0 16px 26px rgba(30,77,59,.20)); }
 /* StudyType — 가로 화면을 4:5 폴라로이드로 담은 카드 */
 .card__media--shot { background: var(--card); }
 .card__media--shot .card__img { object-fit: cover; object-position: center; padding: 0; }
@@ -258,6 +261,7 @@ p, h1, h2, h3 { margin: 0; }
   .hero__visual { height: 380px; max-width: 560px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact__card { grid-template-columns: 1fr; gap: 32px; }
+  .card__media--app .card__img { padding: 26px 54px 28px; }
 }
 @media (max-width: 760px) {
   :root { --header-h: 58px; }
