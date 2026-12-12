@@ -8,7 +8,7 @@
   var shop = document.getElementById("shop");
   var header = document.getElementById("siteHeader");
 
-  var LABELS = { all: "전체", widget: "위젯", game: "게임", kit: "키트" };
+  var LABELS = { all: "전체", widget: "위젯", game: "게임", kit: "키트", book: "책" };
 
   function headerHeight() {
     return header ? header.offsetHeight : 68;

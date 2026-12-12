@@ -37,6 +37,7 @@
       <button type="button" class="gnb__link" data-filter="widget" data-scroll="true" aria-pressed="false">위젯</button>
       <button type="button" class="gnb__link" data-filter="game" data-scroll="true" aria-pressed="false">게임</button>
       <button type="button" class="gnb__link" data-filter="kit" data-scroll="true" aria-pressed="false">키트</button>
+      <button type="button" class="gnb__link" data-filter="book" data-scroll="true" aria-pressed="false">책</button>
     </nav>
     <div class="header__links">
       <a href="blog.html">블로그</a>
@@ -83,7 +84,7 @@
   <section class="notes" aria-label="스토어 안내">
     <div class="wrap notes__inner">
       <p><b>디지털 상품</b> 배송 없이 바로 써요</p>
-      <p><b>결제</b> 크몽 · 텀블벅에서 진행돼요</p>
+      <p><b>결제</b> 크몽 · 텀블벅 · 그로블에서 진행돼요</p>
       <p><b>문의</b> <a href="#contact">아래 문의 폼</a>으로 주세요</p>
     </div>
   </section>
@@ -102,12 +103,29 @@
             <button type="button" class="tab" data-filter="widget" aria-pressed="false">위젯</button>
             <button type="button" class="tab" data-filter="game" aria-pressed="false">게임</button>
             <button type="button" class="tab" data-filter="kit" aria-pressed="false">키트</button>
+            <button type="button" class="tab" data-filter="book" aria-pressed="false">책</button>
           </div>
-          <p class="shop__count" id="shopCount" aria-live="polite">전체 13개</p>
+          <p class="shop__count" id="shopCount" aria-live="polite">전체 14개</p>
         </div>
       </div>
 
       <div class="grid" id="productGrid">
+
+        <article class="card" data-category="book" style="--tone:#8C6A5D">
+          <a class="card__media card__media--paper" href="https://www.groble.im/products/Qys3nF" target="_blank" rel="noopener" aria-label="나의 20대에게 — 그로블에서 구매">
+            <span class="badge badge--on">판매중</span>
+            <img class="card__img" src="assets/my-twenties-cover.jpg" alt="에세이 『나의 20대에게』 표지 — 스물한 살의 기록" width="1749" height="2481" loading="lazy">
+          </a>
+          <div class="card__body">
+            <p class="card__no">No.14 · 책</p>
+            <h3 class="card__title">나의 20대에게</h3>
+            <p class="card__desc">스물한 살이 스물한 살에게 보내는 에세이 · 4부 11장 · 35쪽 PDF</p>
+            <div class="card__foot">
+              <p class="card__price">4,900원</p>
+            </div>
+            <a class="btn btn--card" href="https://www.groble.im/products/Qys3nF" target="_blank" rel="noopener">그로블에서 구매 ↗</a>
+          </div>
+        </article>
 
         <article class="card" data-category="widget" style="--tone:#C98B5B">
           <a class="card__media card__media--screen" href="https://kmong.com/gig/885615" target="_blank" rel="noopener" aria-label="공부메이트 — 크몽에서 구매">
