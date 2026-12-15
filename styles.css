@@ -140,10 +140,10 @@ p, h1, h2, h3 { margin: 0; }
 
 .rooni__pic { display: block; flex: 0 0 auto; }
 .rooni__char {
-  width: 176px; height: auto;
-  filter: drop-shadow(0 12px 16px rgba(42,42,37,.16));
+  width: 190px; height: auto;
+  filter: drop-shadow(0 10px 14px rgba(42,42,37,.18));
 }
-.rooni--contact .rooni__char { width: 124px; }
+.rooni--contact .rooni__char { width: 132px; }
 
 .bubble {
   position: relative; max-width: 330px;
