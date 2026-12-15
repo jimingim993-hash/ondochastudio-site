@@ -140,10 +140,10 @@ p, h1, h2, h3 { margin: 0; }
 
 .rooni__pic { display: block; flex: 0 0 auto; }
 .rooni__char {
-  width: 152px; height: auto;
+  width: 176px; height: auto;
   filter: drop-shadow(0 12px 16px rgba(42,42,37,.16));
 }
-.rooni--contact .rooni__char { width: 116px; }
+.rooni--contact .rooni__char { width: 124px; }
 
 .bubble {
   position: relative; max-width: 330px;
@@ -315,8 +315,8 @@ p, h1, h2, h3 { margin: 0; }
   .polaroid--b { width: 30%; right: 0; }
   .rooni--hero { margin-top: 22px; gap: 12px; }
   .rooni--contact { margin-top: 18px; gap: 10px; }
-  .rooni__char { width: 112px; }
-  .rooni--contact .rooni__char { width: 84px; }
+  .rooni__char { width: 126px; }
+  .rooni--contact .rooni__char { width: 92px; }
   .bubble { font-size: 12.8px; line-height: 1.65; padding: 11px 13px 12px; max-width: none; }
   .rooni--contact .bubble { max-width: none; }
   .notes__inner { flex-direction: column; gap: 6px; }
