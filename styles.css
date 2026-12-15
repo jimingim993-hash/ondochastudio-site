@@ -314,10 +314,10 @@ p, h1, h2, h3 { margin: 0; }
   .polaroid--a { width: 40%; right: 8%; }
   .polaroid--b { width: 30%; right: 0; }
   .rooni--hero { margin-top: 22px; gap: 12px; }
-  .rooni--contact { margin-top: 18px; }
+  .rooni--contact { margin-top: 18px; gap: 10px; }
   .rooni__char { width: 112px; }
-  .rooni--contact .rooni__char { width: 92px; }
-  .bubble { font-size: 12.8px; line-height: 1.65; padding: 11px 14px 12px; max-width: none; }
+  .rooni--contact .rooni__char { width: 84px; }
+  .bubble { font-size: 12.8px; line-height: 1.65; padding: 11px 13px 12px; max-width: none; }
   .rooni--contact .bubble { max-width: none; }
   .notes__inner { flex-direction: column; gap: 6px; }
   .shop { padding: 56px 0 72px; }
