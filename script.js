@@ -87,12 +87,50 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  // ── 문의 폼 (FormSubmit AJAX) ──
+  // ── 접수 공통 전송 (Google Apps Script 웹 앱 → 구글 시트 기록 + 메일 알림) ──
+  var RECEIVER_URL =
+    "https://script.google.com/macros/s/AKfycbxav8Do0GOpzQz-kta23pyrJ3i_mdTlIvss9rOQKrI-892aHv30OOyNjoO2_R4DxwLIYQ/exec";
+  var RECEIVER_TIMEOUT = 10000;
+
+  function sendToInbox(payload) {
+    var controller = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = window.setTimeout(function () {
+      if (controller) controller.abort();
+    }, RECEIVER_TIMEOUT);
+
+    var options = {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    };
+    if (controller) options.signal = controller.signal;
+
+    var settle = function () { window.clearTimeout(timer); };
+
+    return fetch(RECEIVER_URL, options)
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json().catch(function () { return {}; });
+      })
+      .then(function (data) {
+        if (data && data.ok === false) throw new Error(data.error || "rejected");
+        settle();
+        return data;
+      }, function (err) {
+        settle();
+        throw err;
+      });
+  }
+
+  var isEmail = function (v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  };
+
+  // ── 문의 폼 (#contactForm) ──
   var form = document.getElementById("contactForm");
   if (form) {
     var statusEl = document.getElementById("contactStatus");
     var submitBtn = form.querySelector('button[type="submit"]');
-    var endpoint = "https://formsubmit.co/ajax/ondocha.studio@gmail.com";
     var mailFallback =
       '전송이 잘 안 됐어요. <a href="mailto:ondocha.studio@gmail.com">ondocha.studio@gmail.com</a>으로 메일 주시면 바로 확인할게요.';
 
@@ -101,10 +139,6 @@
       statusEl.innerHTML = html;
       statusEl.classList.toggle("is-ok", kind === "ok");
       statusEl.classList.toggle("is-error", kind === "error");
-    };
-
-    var isEmail = function (v) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     };
 
     var markInvalid = function (el) {
@@ -130,25 +164,12 @@
       submitBtn.textContent = "보내는 중…";
       setStatus("", null);
 
-      fetch(endpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          name: name,
-          email: email,
-          message: message,
-          _subject: "[온도차스튜디오] 홈페이지 문의 — " + name,
-          _template: "table",
-          _captcha: "false"
-        })
+      sendToInbox({
+        type: "contact",
+        name: name,
+        email: email,
+        message: message
       })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json().catch(function () { return {}; });
-        })
         .then(function () {
           form.reset();
           setStatus("문의가 접수되었어요. 빠르게 확인하고 답변드릴게요.", "ok");
@@ -163,13 +184,12 @@
     });
   }
 
-  // ── 기능 요청 · 알림 신청 폼 (contact와 같은 FormSubmit AJAX) ──
+  // ── 기능 요청 · 알림 신청 폼 (#requestForm) ──
   var reqForm = document.getElementById("requestForm");
   if (reqForm) {
     var reqStatus = document.getElementById("requestStatus");
     var reqBtn = reqForm.querySelector('button[type="submit"]');
     var chips = Array.prototype.slice.call(reqForm.querySelectorAll(".chip"));
-    var reqEndpoint = "https://formsubmit.co/ajax/ondocha.studio@gmail.com";
     var reqMail =
       '<a href="mailto:ondocha.studio@gmail.com">ondocha.studio@gmail.com</a>';
     var reqMailFallback =
@@ -225,16 +245,11 @@
         return;
       }
 
-      var subject = "[온도차스튜디오] 기능 요청·알림 신청";
-      if (picked.length) subject += " — " + picked.join(", ");
-
       var payload = {
-        _subject: subject,
-        _template: "table",
-        _captcha: "false",
-        관심있는것: picked.length ? picked.join(", ") : "(선택 없음)",
-        하고싶은말: msg || "(없음)",
-        알림신청: notify ? "신청함" : "안 함"
+        type: "request",
+        "관심있는것": picked.length ? picked.join(", ") : "(선택 없음)",
+        "하고싶은말": msg || "(없음)",
+        "알림신청": notify ? "신청함" : "안 함"
       };
       if (email) payload.email = email;
 
@@ -242,15 +257,7 @@
       reqBtn.textContent = "보내는 중…";
       setReqStatus("", null);
 
-      fetch(reqEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
-      })
-        .then(function (res) {
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          return res.json().catch(function () { return {}; });
-        })
+      sendToInbox(payload)
         .then(function () {
           reqForm.reset();
           chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
