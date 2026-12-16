@@ -57,6 +57,23 @@
     });
   });
 
+  // 앵커 이동(#start · #request 등)도 헤더 높이를 고려해 부드럽게
+  document.querySelectorAll('a[href^="#"]:not([data-scroll]):not(.skip)').forEach(function (link) {
+    var id = link.getAttribute("href");
+    if (!id || id === "#") return;
+    var target = document.querySelector(id);
+    if (!target) return;
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      var top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight() - 8;
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: Math.max(top, 0), behavior: reduce ? "auto" : "smooth" });
+      if (history.replaceState) history.replaceState(null, "", id);
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+    });
+  });
+
   // 스크롤 시 헤더에 옅은 그림자
   var ticking = false;
   function onScroll() {
@@ -142,6 +159,114 @@
         .then(function () {
           submitBtn.disabled = false;
           submitBtn.textContent = "문의 보내기";
+        });
+    });
+  }
+
+  // ── 기능 요청 · 알림 신청 폼 (contact와 같은 FormSubmit AJAX) ──
+  var reqForm = document.getElementById("requestForm");
+  if (reqForm) {
+    var reqStatus = document.getElementById("requestStatus");
+    var reqBtn = reqForm.querySelector('button[type="submit"]');
+    var chips = Array.prototype.slice.call(reqForm.querySelectorAll(".chip"));
+    var reqEndpoint = "https://formsubmit.co/ajax/ondocha.studio@gmail.com";
+    var reqMail =
+      '<a href="mailto:ondocha.studio@gmail.com">ondocha.studio@gmail.com</a>';
+    var reqMailFallback =
+      "전송이 잘 안 됐어요. " + reqMail + "으로 보내 주시면 바로 확인할게요.";
+
+    var setReqStatus = function (html, kind) {
+      if (!reqStatus) return;
+      reqStatus.innerHTML = html;
+      reqStatus.classList.toggle("is-ok", kind === "ok");
+      reqStatus.classList.toggle("is-error", kind === "error");
+    };
+
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var on = chip.getAttribute("aria-pressed") === "true";
+        chip.setAttribute("aria-pressed", on ? "false" : "true");
+      });
+    });
+
+    reqForm.elements.message.addEventListener("input", function () {
+      reqForm.elements.message.classList.remove("is-invalid");
+    });
+    reqForm.elements.email.addEventListener("input", function () {
+      reqForm.elements.email.classList.remove("is-invalid");
+    });
+
+    reqForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var msg = reqForm.elements.message.value.trim();
+      var email = reqForm.elements.email.value.trim();
+      var notify = reqForm.elements.notify.checked;
+      var picked = chips
+        .filter(function (c) { return c.getAttribute("aria-pressed") === "true"; })
+        .map(function (c) { return c.getAttribute("data-chip"); });
+
+      if (!msg && !email) {
+        setReqStatus("하고 싶은 말이나 이메일 중 하나는 적어 주세요.", "error");
+        reqForm.elements.message.classList.add("is-invalid");
+        reqForm.elements.message.focus();
+        return;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        setReqStatus("이메일 주소를 다시 확인해 주세요.", "error");
+        reqForm.elements.email.classList.add("is-invalid");
+        reqForm.elements.email.focus();
+        return;
+      }
+      if (notify && !email) {
+        setReqStatus("소식을 받으시려면 이메일을 적어 주세요.", "error");
+        reqForm.elements.email.classList.add("is-invalid");
+        reqForm.elements.email.focus();
+        return;
+      }
+
+      var subject = "[온도차스튜디오] 기능 요청·알림 신청";
+      if (picked.length) subject += " — " + picked.join(", ");
+
+      var payload = {
+        _subject: subject,
+        _template: "table",
+        _captcha: "false",
+        관심있는것: picked.length ? picked.join(", ") : "(선택 없음)",
+        하고싶은말: msg || "(없음)",
+        알림신청: notify ? "신청함" : "안 함"
+      };
+      if (email) payload.email = email;
+
+      reqBtn.disabled = true;
+      reqBtn.textContent = "보내는 중…";
+      setReqStatus("", null);
+
+      fetch(reqEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json().catch(function () { return {}; });
+        })
+        .then(function () {
+          reqForm.reset();
+          chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+          setReqStatus(
+            notify && email
+              ? "잘 받았어요! 하나씩 만들어 볼게요. 새 소식도 메일로 보내 드릴게요."
+              : "잘 받았어요! 하나씩 만들어 볼게요.",
+            "ok"
+          );
+        })
+        .catch(function () {
+          setReqStatus(reqMailFallback, "error");
+        })
+        .then(function () {
+          reqBtn.disabled = false;
+          reqBtn.textContent = "보내기";
         });
     });
   }
